@@ -1,7 +1,8 @@
 /**
  * MONO // GÖTTINGEN — Minimal High-Impact Controller
- * Pure, distraction-free flow: Living WebGL Rave Hero -> Single Upcoming Event -> Ticket Purchase.
- * Natural, fluent, native-level EN / DE / TR localization with zero untranslated leaks.
+ * Clean, distraction-free experience: Living Silk WebGL Hero -> Single Debut Event
+ * (with 1 free shot at entry) -> Direct Ticket Purchase + QR PNG Download.
+ * Natural EN / DE / TR localization with zero audio or BPM clutter.
  */
 
 (function () {
@@ -13,10 +14,6 @@
   const I18N = {
     en: {
       page_title: 'MONO // Göttingen',
-      sound_off: 'SOUND',
-      hero_hold: 'HOLD LOGO FOR BASS DROP',
-      hero_charging: 'BUILDING BASS...',
-      hero_dropped: 'BASS DROPPED',
       hero_tag: 'Student nights in Göttingen. Our first party is coming very soon.',
       hero_cta: 'Tickets & Event',
       hero_foot_left: 'MONO 01 // GÖTTINGEN',
@@ -24,8 +21,8 @@
       marquee: [
         'MONO GÖTTINGEN',
         'FIRST PARTY COMING SOON',
+        '1 FREE SHOT AT ENTRY',
         'STUDENT NIGHTS',
-        'PURE MUSIC · NO FLASH',
         'GÖTTINGEN AFTER DARK',
         'LIMITED TICKETS'
       ],
@@ -35,18 +32,18 @@
         vol: 'MONO 01',
         status: 'COMING SOON',
         dateBadge: 'DATE SOON',
-        bpm: '130 — 140 BPM',
+        perkBadge: '1 FREE SHOT',
         kicker: 'FIRST EDITION · GÖTTINGEN',
         title: 'OPENING NIGHT',
-        desc: 'Our very first student party in Göttingen. Heavy club sound, immersive lights, and an unforgettable night.',
+        desc: 'Our very first student party in Göttingen. Immersive atmosphere, unforgettable energy, and 1 free shot at entry.',
         when_k: 'DATE',
         when_v: 'Coming very soon',
         where_k: 'LOCATION',
         where_v: 'Göttingen',
         entry_k: 'ENTRY',
         entry_v: '18+ · Student ID',
-        music_k: 'MUSIC',
-        music_v: 'Techno · House · Groove',
+        perk_k: 'INCLUDED',
+        perk_v: '1 free shot at entry',
         price_from: 'TICKETS FROM',
         price_val: '€8',
         buy_btn: 'Buy Ticket'
@@ -55,9 +52,9 @@
       sheet_title: 'Buy Tickets',
       sheet_done_title: 'Ticket Ready',
       tiers: [
-        { id: 'early', name: 'Early Bird', sub: 'Limited first release · 18+ Student ID', price: 8 },
-        { id: 'student', name: 'Student Ticket', sub: 'Standard student entry · 18+ Student ID', price: 10 },
-        { id: 'regular', name: 'Regular Ticket', sub: 'General entry · 18+', price: 14 }
+        { id: 'early', name: 'Early Bird', sub: '1 free shot at entry · 18+ Student ID', price: 8 },
+        { id: 'student', name: 'Student Ticket', sub: '1 free shot at entry · 18+ Student ID', price: 10 },
+        { id: 'regular', name: 'Regular Ticket', sub: '1 free shot at entry · 18+', price: 14 }
       ],
       qty_label: 'Quantity',
       buyer_name: 'Full Name',
@@ -72,19 +69,13 @@
       rcpt_date: 'DATE',
       rcpt_date_val: 'Coming soon',
       rcpt_code: 'TICKET CODE',
-      rcpt_note: '18+ · GÖTTINGEN · MONO 01',
+      rcpt_note: '18+ · 1 FREE SHOT AT ENTRY · GÖTTINGEN',
       btn_save_ticket: 'Download Ticket (PNG)',
-      toast_sound_on: 'SOUND ON',
-      toast_sound_off: 'SOUND OFF',
       toast_ticket_saved: 'TICKET DOWNLOADED'
     },
 
     de: {
       page_title: 'MONO // Göttingen',
-      sound_off: 'TON',
-      hero_hold: 'LOGO FÜR BASS-EFFEKT HALTEN',
-      hero_charging: 'BASS BAUT SICH AUF...',
-      hero_dropped: 'BASS AUSGELÖST',
       hero_tag: 'Studierenden-Partys in Göttingen. Unsere erste Party kommt sehr bald.',
       hero_cta: 'Event & Tickets',
       hero_foot_left: 'MONO 01 // GÖTTINGEN',
@@ -92,8 +83,8 @@
       marquee: [
         'MONO GÖTTINGEN',
         'ERSTE PARTY KOMMT BALD',
+        '1 SHOT AM EINLASS GRATIS',
         'STUDIERENDEN-NÄCHTE',
-        'PURE MUSIK · KEIN BLITZLICHT',
         'GÖTTINGEN BEI NACHT',
         'LIMITIERTE TICKETS'
       ],
@@ -103,18 +94,18 @@
         vol: 'MONO 01',
         status: 'SEHR BALD',
         dateBadge: 'DATUM BALD',
-        bpm: '130 — 140 BPM',
+        perkBadge: '1 SHOT GRATIS',
         kicker: 'ERSTE AUSGABE · GÖTTINGEN',
         title: 'ERSTE NACHT',
-        desc: 'Unsere allererste Studierenden-Party in Göttingen. Druckvoller Club-Sound, starkes Licht und eine unvergessliche Nacht.',
+        desc: 'Unsere allererste Studierenden-Party in Göttingen. Besondere Atmosphäre, starkes Licht und 1 Gratis-Shot direkt am Einlass.',
         when_k: 'DATUM',
         when_v: 'Sehr bald',
         where_k: 'ORT',
         where_v: 'Göttingen',
         entry_k: 'EINLASS',
         entry_v: 'Ab 18 · Studi-Ausweis',
-        music_k: 'MUSIK',
-        music_v: 'Techno · House · Groove',
+        perk_k: 'INKLUSIVE',
+        perk_v: '1 Shot am Einlass gratis',
         price_from: 'TICKETS AB',
         price_val: '8 €',
         buy_btn: 'Ticket kaufen'
@@ -123,9 +114,9 @@
       sheet_title: 'Tickets kaufen',
       sheet_done_title: 'Ticket bereit',
       tiers: [
-        { id: 'early', name: 'Frühbucher', sub: 'Begrenztes erstes Kontingent · Ab 18 mit Studi-Ausweis', price: 8 },
-        { id: 'student', name: 'Studierenden-Ticket', sub: 'Regulärer Studi-Eintritt · Ab 18 mit Studi-Ausweis', price: 10 },
-        { id: 'regular', name: 'Reguläres Ticket', sub: 'Allgemeiner Eintritt · Ab 18', price: 14 }
+        { id: 'early', name: 'Frühbucher', sub: '1 Shot am Einlass gratis · Ab 18 mit Studi-Ausweis', price: 8 },
+        { id: 'student', name: 'Studierenden-Ticket', sub: '1 Shot am Einlass gratis · Ab 18 mit Studi-Ausweis', price: 10 },
+        { id: 'regular', name: 'Reguläres Ticket', sub: '1 Shot am Einlass gratis · Ab 18', price: 14 }
       ],
       qty_label: 'Anzahl',
       buyer_name: 'Vollständiger Name',
@@ -140,19 +131,13 @@
       rcpt_date: 'DATUM',
       rcpt_date_val: 'Sehr bald',
       rcpt_code: 'TICKET-CODE',
-      rcpt_note: 'AB 18 · GÖTTINGEN · MONO 01',
+      rcpt_note: 'AB 18 · 1 SHOT GRATIS · GÖTTINGEN',
       btn_save_ticket: 'Ticket speichern (PNG)',
-      toast_sound_on: 'TON AN',
-      toast_sound_off: 'TON AUS',
       toast_ticket_saved: 'TICKET GESPEICHERT'
     },
 
     tr: {
       page_title: 'MONO // Göttingen',
-      sound_off: 'SES',
-      hero_hold: 'BAS EFEKTİ İÇİN LOGOYA BASILI TUT',
-      hero_charging: 'BAS YÜKLENİYOR...',
-      hero_dropped: 'BAS PATLADI',
       hero_tag: 'Göttingen’de öğrenci geceleri. İlk partimiz çok yakında.',
       hero_cta: 'Etkinlik ve Bilet',
       hero_foot_left: 'MONO 01 // GÖTTİNGEN',
@@ -160,8 +145,8 @@
       marquee: [
         'MONO GÖTTİNGEN',
         'İLK PARTİMİZ ÇOK YAKINDA',
+        'GİRİŞTE 1 SHOT ÜCRETSİZ',
         'ÖĞRENCİ GECELERİ',
-        'SAF MÜZİK · FLAŞSIZ ALAN',
         'GECE YARISI GÖTTİNGEN',
         'SINIRLI BİLET'
       ],
@@ -171,18 +156,18 @@
         vol: 'MONO 01',
         status: 'ÇOK YAKINDA',
         dateBadge: 'TARİH YAKINDA',
-        bpm: '130 — 140 BPM',
+        perkBadge: '1 SHOT ÜCRETSİZ',
         kicker: 'İLK GECE · GÖTTİNGEN',
         title: 'AÇILIŞ GECESİ',
-        desc: 'Göttingen’deki ilk öğrenci partimiz. Güçlü ses sistemi, etkileyici ışık atmosferi ve sabaha kadar kesintisiz müzik.',
+        desc: 'Göttingen’deki ilk öğrenci partimiz. Etkileyici ışık atmosferi, unutulmaz bir gece ve girişte 1 shot ücretsiz.',
         when_k: 'TARİH',
         when_v: 'Çok yakında',
         where_k: 'KONUM',
         where_v: 'Göttingen',
         entry_k: 'GİRİŞ',
         entry_v: '18+ · Öğrenci Kimliği',
-        music_k: 'MÜZİK',
-        music_v: 'Techno · House · Groove',
+        perk_k: 'İKRAM',
+        perk_v: 'Girişte 1 shot ücretsiz',
         price_from: 'BİLETLER',
         price_val: '8 €’dan',
         buy_btn: 'Bilet Al'
@@ -191,9 +176,9 @@
       sheet_title: 'Bilet Al',
       sheet_done_title: 'Biletin Hazır',
       tiers: [
-        { id: 'early', name: 'Erken Dönem', sub: 'Sınırlı ilk dönem · 18+ Öğrenci Kimliği', price: 8 },
-        { id: 'student', name: 'Öğrenci Bileti', sub: 'Standart öğrenci girişi · 18+ Öğrenci Kimliği', price: 10 },
-        { id: 'regular', name: 'Genel Giriş', sub: 'Genel katılım · 18+', price: 14 }
+        { id: 'early', name: 'Erken Dönem', sub: 'Girişte 1 shot ücretsiz · 18+ Öğrenci Kimliği', price: 8 },
+        { id: 'student', name: 'Öğrenci Bileti', sub: 'Girişte 1 shot ücretsiz · 18+ Öğrenci Kimliği', price: 10 },
+        { id: 'regular', name: 'Genel Giriş', sub: 'Girişte 1 shot ücretsiz · 18+', price: 14 }
       ],
       qty_label: 'Adet',
       buyer_name: 'Ad Soyad',
@@ -208,16 +193,14 @@
       rcpt_date: 'TARİH',
       rcpt_date_val: 'Çok yakında',
       rcpt_code: 'BİLET KODU',
-      rcpt_note: '18+ · GÖTTİNGEN · MONO 01',
+      rcpt_note: '18+ · GİRİŞTE 1 SHOT ÜCRETSİZ · GÖTTİNGEN',
       btn_save_ticket: 'Bileti İndir (PNG)',
-      toast_sound_on: 'SES AÇIK',
-      toast_sound_off: 'SES KAPALI',
       toast_ticket_saved: 'BİLET İNDİRİLDİ'
     }
   };
 
   /* ========================================================================
-     2. STATE & ENGINES
+     2. STATE & SHADER ENGINE
      ======================================================================== */
   let currentLang = 'en';
 
@@ -229,7 +212,6 @@
 
   const canvas = document.getElementById('rave-canvas');
   const shader = new window.MonoShaderEngine(canvas);
-  const audio = new window.MonoAudioEngine();
 
   /* ========================================================================
      3. HELPERS
@@ -284,7 +266,7 @@
   }
 
   /* ========================================================================
-     4. PRELOADER & AUDIO-SHADER LOOP
+     4. CINEMATIC PRELOADER
      ======================================================================== */
   function runPreloader() {
     const preloader = document.getElementById('preloader');
@@ -323,14 +305,6 @@
       }
     };
     setTimeout(step, 70);
-  }
-
-  function startAudioVisualLoop() {
-    const loop = () => {
-      shader.setBass(audio.tickBass());
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
   }
 
   /* ========================================================================
@@ -402,7 +376,7 @@
   }
 
   /* ========================================================================
-     7. SINGLE UPCOMING EVENT CARD + TICKET CHECKOUT MODAL
+     6. SINGLE UPCOMING EVENT CARD + TICKET CHECKOUT MODAL
      ======================================================================== */
   function renderEventCard() {
     const wrap = document.getElementById('featured-event-wrap');
@@ -420,7 +394,7 @@
           </div>
           <div class="featured-event__overlay-foot">
             <span class="event-date">${ev.dateBadge}</span>
-            <span class="event-bpm">${ev.bpm}</span>
+            <span class="event-perk">${ev.perkBadge}</span>
           </div>
         </div>
 
@@ -445,8 +419,8 @@
               <span class="spec-cell__v">${ev.entry_v}</span>
             </div>
             <div class="spec-cell">
-              <span class="spec-cell__k">${ev.music_k}</span>
-              <span class="spec-cell__v">${ev.music_v}</span>
+              <span class="spec-cell__k">${ev.perk_k}</span>
+              <span class="spec-cell__v" style="color: var(--cyan-ice);">${ev.perk_v}</span>
             </div>
           </div>
 
@@ -520,6 +494,7 @@
     const t = checkout.lastTicket;
     if (!t) return;
     const dict = I18N[currentLang];
+    const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
 
     const c = document.createElement('canvas');
     c.width = 900;
@@ -582,7 +557,6 @@
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 22px monospace';
-      const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
       ctx.fillText(t.tierName.toLocaleUpperCase(locale), 124, 324);
 
       ctx.fillStyle = '#f5f7fb';
@@ -613,7 +587,7 @@
       ctx.fillStyle = '#a4ecfc';
       ctx.font = '700 28px monospace';
       ctx.fillText(t.code, 96, 1130);
-      ctx.fillStyle = 'rgba(215, 228, 246, 0.65)';
+      ctx.fillStyle = 'rgba(215, 228, 246, 0.72)';
       ctx.font = '600 19px monospace';
       ctx.fillText(dict.rcpt_note, 96, 1178);
 
@@ -648,7 +622,6 @@
       link.href = c.toDataURL('image/png');
       link.click();
       showToast(dict.toast_ticket_saved);
-      shader.triggerShockwave(0.5, 0.5);
     };
 
     const img = new Image();
@@ -659,16 +632,8 @@
   }
 
   /* ========================================================================
-     8. CONTROLS & LANGUAGE SWITCHER
+     7. CONTROLS & LANGUAGE SWITCHER
      ======================================================================== */
-  function syncSoundButton() {
-    const btn = document.getElementById('sound-toggle');
-    const lbl = document.getElementById('sound-label');
-    if (!btn) return;
-    btn.classList.toggle('is-playing', audio.isPlaying);
-    if (lbl) lbl.textContent = audio.isPlaying ? `${audio.bpm} BPM` : I18N[currentLang].sound_off;
-  }
-
   function applyLanguage(lang) {
     currentLang = lang;
     const dict = I18N[lang];
@@ -689,7 +654,6 @@
       b.classList.toggle('is-active', b.getAttribute('data-lang') === lang);
     });
 
-    syncSoundButton();
     renderMarquee();
     renderEventCard();
     renderTicketOptions();
@@ -700,13 +664,6 @@
       btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
     });
 
-    document.getElementById('sound-toggle').addEventListener('click', () => {
-      const playing = audio.toggle();
-      syncSoundButton();
-      showToast(playing ? I18N[currentLang].toast_sound_on : I18N[currentLang].toast_sound_off);
-    });
-
-    // Ticket modal controls
     const backdrop = document.getElementById('sheet-backdrop');
     document.getElementById('sheet-close').addEventListener('click', closeTicketSheet);
     backdrop.addEventListener('click', (e) => {
@@ -737,6 +694,7 @@
       const total = tier.price * checkout.qty;
       const hex = hashCode(`${name}-${email}-${Date.now()}`).toString(16).toUpperCase().slice(0, 4).padStart(4, '0');
       const code = `MNO-01-${hex}`;
+      const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
 
       checkout.lastTicket = {
         holder: name,
@@ -748,7 +706,6 @@
         code
       };
 
-      const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
       document.getElementById('sheet-title').textContent = dict.sheet_done_title;
       document.getElementById('success-msg').textContent = dict.success_msg;
       document.getElementById('receipt-tier').textContent = tier.name.toLocaleUpperCase(locale);
@@ -763,20 +720,18 @@
       checkout.qty = 1;
       document.getElementById('ticket-form').classList.add('is-hidden');
       document.getElementById('ticket-success').classList.remove('is-hidden');
-      shader.triggerShockwave(0.5, 0.5);
     });
 
     document.getElementById('download-ticket-btn').addEventListener('click', exportTicketPng);
   }
 
   /* ========================================================================
-     9. BOOTSTRAP
+     8. BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     applyLanguage('en');
     initControls();
     initScrollChoreography();
-    startAudioVisualLoop();
     runPreloader();
   });
 })();

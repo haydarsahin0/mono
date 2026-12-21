@@ -372,65 +372,6 @@ a {
   color: var(--bg-obsidian);
 }
 
-.sound-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: transform 0.25s var(--ease-spring), background 0.25s ease, border-color 0.25s ease;
-}
-
-.sound-btn:active {
-  transform: scale(0.94);
-}
-
-.sound-btn.is-playing {
-  background: rgba(234, 54, 79, 0.24);
-  border-color: rgba(242, 85, 102, 0.55);
-}
-
-.eq-mini {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 11px;
-}
-
-.eq-mini span {
-  width: 2px;
-  height: 3px;
-  background: var(--cyan-ice);
-  border-radius: 2px;
-}
-
-.sound-btn.is-playing .eq-mini span {
-  background: var(--crimson-warm);
-  animation: eqBounce 0.55s ease-in-out infinite alternate;
-}
-
-.sound-btn.is-playing .eq-mini span:nth-child(2) { animation-delay: 0.14s; }
-.sound-btn.is-playing .eq-mini span:nth-child(3) { animation-delay: 0.28s; }
-.sound-btn.is-playing .eq-mini span:nth-child(4) { animation-delay: 0.08s; }
-
-@keyframes eqBounce {
-  0% { height: 3px; }
-  100% { height: 11px; }
-}
-
-.sound-btn__label {
-  display: none;
-}
-
 /* ==========================================================================
    HERO — PURE ICONIC FLOATING TRANSPARENT LOGO + KINETIC TYPE
    ========================================================================== */
@@ -860,8 +801,13 @@ main {
   font-weight: 600;
 }
 
-.event-bpm {
-  color: var(--ink-secondary);
+.event-perk {
+  color: var(--ink-primary);
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(66, 200, 232, 0.18);
+  border: 1px solid rgba(164, 236, 252, 0.36);
 }
 
 .featured-event__body {
