@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MONO // Göttingen Student Rave &amp; Nightlife Collective</title>
+  <meta name="description" content="MONO — Göttingen student party &amp; underground rave organization. Industrial sound architecture, secret locations, holographic rave passes, zero compromise." />
+  <meta name="theme-color" content="#03060e" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MONO // Göttingen Student Rave Collective" />
+  <meta property="og:description" content="Göttingen after dark. Secret industrial nights, live sound architecture &amp; student passes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/mono-logo.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="assets/mono-logo.jpg" />
+
+  <!-- Editorial Rave Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Real-Time Living Thermal-Silk WebGL Rave Background -->
+  <canvas id="rave-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Rail & Bass Drop Flash Layer -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__fill" id="scroll-rail-fill"></div>
+  </div>
+  <div class="drop-flash" id="drop-flash" aria-hidden="true"></div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Cinematic Shutter Preloader with MONO Logo -->
+  <div class="preloader" id="preloader" aria-label="Loading MONO">
+    <div class="preloader__curtain preloader__curtain--top"></div>
+    <div class="preloader__curtain preloader__curtain--bottom"></div>
+    <div class="preloader__core">
+      <div class="preloader__emblem-wrap">
+        <img class="preloader__emblem" src="assets/mono-logo.jpg" alt="MONO Emblem" />
+      </div>
+      <div class="preloader__meta">
+        <span>MONO // GÖTTINGEN</span>
+        <div class="preloader__bar">
+          <div class="preloader__bar-fill" id="preloader-bar"></div>
+        </div>
+        <span class="preloader__pct" id="preloader-pct">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Top HUD -->
+  <header class="topbar" id="topbar">
+    <a class="brand-lockup" href="#hero" aria-label="MONO Home">
+      <span class="brand-lockup__avatar">
+        <img src="assets/mono-logo.jpg" alt="MONO Logo" />
+      </span>
+      <span class="brand-lockup__text">
+        <span class="brand-lockup__name">MONO</span>
+        <span class="brand-lockup__city">GÖTTINGEN</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a href="#nights" data-nav-link="nights" data-i18n="nav_nights">Nights</a>
+      <a href="#code" data-nav-link="code" data-i18n="nav_code">Code</a>
+      <a href="#sound" data-nav-link="sound" data-i18n="nav_sound">Sound</a>
+      <a href="#pass" data-nav-link="pass" data-i18n="nav_pass">Pass</a>
+      <a href="#signal" data-nav-link="signal" data-i18n="nav_signal">Signal</a>
+    </nav>
+
+    <div class="topbar__controls">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="is-active">EN</button>
+        <button type="button" data-lang="de">DE</button>
+        <button type="button" data-lang="tr">TR</button>
+      </div>
+      <button type="button" class="sound-btn" id="sound-toggle" aria-label="Toggle live rave audio">
+        <span class="eq-mini" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="sound-btn__label" id="sound-label">SOUND</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         HERO SECTION — FULL-BLEED KINETIC PORTAL
+         ================================================================ -->
+    <section class="hero" id="hero" data-nav="hero">
+      <div class="hero__top-meta">
+        <span class="hero__coords">51.5413° N · 9.9158° E</span>
+        <button type="button" class="fx-pill" id="fx-toggle" aria-label="Switch background visual mode">
+          <span>FX //</span>
+          <span class="fx-pill__mode" id="fx-mode-label">SILK</span>
+        </button>
+      </div>
+
+      <div class="hero__stage">
+        <!-- Interactive 3D Tilt + Hold-For-Drop MONO Logo Medallion -->
+        <div class="hero-portal" id="hero-portal" role="button" tabindex="0" aria-label="Hold MONO emblem for bass drop">
+          <div class="hero-portal__ring" aria-hidden="true">
+            <svg viewBox="0 0 200 246">
+              <rect class="hero-portal__ring-track" x="4" y="4" width="192" height="238" rx="96" />
+              <rect class="hero-portal__ring-charge" id="portal-charge" x="4" y="4" width="192" height="238" rx="96" />
+            </svg>
+          </div>
+          <div class="hero-portal__card" id="hero-portal-card">
+            <img class="hero-portal__img" src="assets/mono-logo.jpg" alt="MONO Collective Official Emblem" />
+            <div class="hero-portal__sheen"></div>
+          </div>
+          <span class="hero-portal__hint" id="portal-hint" data-i18n="hero_hold">HOLD EMBLEM FOR DROP</span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title" aria-label="MONO">
+          <span class="hero__char">M</span>
+          <span class="hero__char">O</span>
+          <span class="hero__char">N</span>
+          <span class="hero__char">O</span>
+        </h1>
+
+        <p class="hero__tagline" data-i18n="hero_tag">
+          Göttingen student rave collective. Industrial sound architecture, secret spaces, zero compromise.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#pass" class="btn btn--primary" data-i18n="cta_pass">Get Rave Pass</a>
+          <a href="#nights" class="btn btn--ghost" data-i18n="cta_nights">Next Nights</a>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="countdown-strip">
+          <div class="countdown-strip__event">
+            <span class="countdown-strip__label" data-i18n="next_ritual">NEXT RITUAL // GÖTTINGEN</span>
+            <span class="countdown-strip__name">VOL. 04 — THERMAL SHIFT</span>
+          </div>
+          <div class="countdown-digits" aria-label="Countdown to next event">
+            <div class="cd-unit">
+              <span class="cd-unit__num" id="cd-d">26</span>
+              <span class="cd-unit__tag" data-i18n="cd_days">DAYS</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-unit__num" id="cd-h">11</span>
+              <span class="cd-unit__tag" data-i18n="cd_hrs">HRS</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-unit__num" id="cd-m">42</span>
+              <span class="cd-unit__tag" data-i18n="cd_min">MIN</span>
+            </div>
+            <span class="cd-sep">:</span>
+            <div class="cd-unit">
+              <span class="cd-unit__num" id="cd-s">00</span>
+              <span class="cd-unit__tag" data-i18n="cd_sec">SEC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Velocity-Reactive Kinetic Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span class="marquee-item">MONO GÖTTINGEN <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--dim">51.5413° N 9.9158° E <span class="marquee-dot"></span></span>
+        <span class="marquee-item">STUDENT RAVE COLLECTIVE <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--dim">130 — 142 BPM <span class="marquee-dot"></span></span>
+        <span class="marquee-item">NO FLASH · PURE SOUND <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--dim">SECRET WAREHOUSE NIGHTS <span class="marquee-dot"></span></span>
+        <!-- Duplicate for seamless infinite loop -->
+        <span class="marquee-item">MONO GÖTTINGEN <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--dim">51.5413° N 9.9158° E <span class="marquee-dot"></span></span>
+        <span class="marquee-item">STUDENT RAVE COLLECTIVE <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--dim">130 — 142 BPM <span class="marquee-dot"></span></span>
+        <span class="marquee-item">NO FLASH · PURE SOUND <span class="marquee-dot"></span></span>
+        <span class="marquee-item marquee-item--dim">SECRET WAREHOUSE NIGHTS <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         UPCOMING NIGHTS — SWIPEABLE MOBILE DECK / DESKTOP GRID
+         ================================================================ -->
+    <section class="section" id="nights" data-nav="nights">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="nights_eyebrow">UPCOMING NIGHTS</span>
+        <h2 class="section-title" data-i18n="nights_title">Göttingen After Dark.</h2>
+        <p class="section-sub" data-i18n="nights_sub">
+          Curated student nights across hidden industrial halls and raw club rooms. Tap any night for timetable &amp; location drop.
+        </p>
+      </div>
+
+      <div class="events-deck-wrap reveal">
+        <div class="events-deck" id="events-deck"></div>
+        <div class="deck-dots" id="deck-dots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCROLL-ILLUMINATED MANIFESTO & NUMBERS
+         ================================================================ -->
+    <section class="section" id="code" data-nav="code">
+      <div class="manifesto-box reveal" id="manifesto-box">
+        <span class="eyebrow" style="margin-bottom: 22px;" data-i18n="code_eyebrow">THE MONO CODE</span>
+        <p class="manifesto-text" id="manifesto-text"></p>
+
+        <div class="stats-row reveal">
+          <div class="stat-item">
+            <span class="stat-item__val" data-count="1800" data-suffix="+">0</span>
+            <span class="stat-item__label" data-i18n="stat_students">Göttingen Students</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__val" data-count="136" data-suffix=" BPM">0</span>
+            <span class="stat-item__label" data-i18n="stat_bpm">Avg BPM Range</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__val" data-count="04" data-prefix="0">0</span>
+            <span class="stat-item__label" data-i18n="stat_nights">Sold-Out Editions</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__val" data-count="100" data-suffix="%">0</span>
+            <span class="stat-item__label" data-i18n="stat_local">Independent &amp; Raw</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         AUDIO-SYNCED RESIDENT LINEUP
+         ================================================================ -->
+    <section class="section" id="sound" data-nav="sound">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="sound_eyebrow">RESIDENT FREQUENCY</span>
+        <h2 class="section-title" data-i18n="sound_title">Sound Architecture.</h2>
+        <p class="section-sub" data-i18n="sound_sub">
+          Tap any resident to unlock their live synthesized BPM groove and feel the background react in real time.
+        </p>
+      </div>
+
+      <div class="lineup-list reveal" id="lineup-list"></div>
+    </section>
+
+    <!-- ================================================================
+         DIGITAL HOLOGRAPHIC MONO PASS STUDIO
+         ================================================================ -->
+    <section class="section" id="pass" data-nav="pass">
+      <div class="section-header reveal">
+        <span class="eyebrow" data-i18n="pass_eyebrow">DIGITAL RAVE PASS</span>
+        <h2 class="section-title" data-i18n="pass_title">Mint Your MONO Pass.</h2>
+        <p class="section-sub" data-i18n="pass_sub">
+          Generate your serialized holographic student pass for fast-lane entry or share directly on Instagram Stories.
+        </p>
+      </div>
+
+      <div class="pass-studio reveal">
+        <div class="pass-controls">
+          <div class="field">
+            <label class="field__label" for="pass-name-input" data-i18n="lbl_name">Your Name / Instagram Handle</label>
+            <input class="field__input" id="pass-name-input" type="text" maxlength="24" placeholder="e.g. @alex.goe" data-i18n-ph="ph_name" />
+          </div>
+
+          <div class="field">
+            <span class="field__label" data-i18n="lbl_event">Select Night</span>
+            <div class="chip-group" id="pass-event-chips">
+              <button type="button" class="chip is-selected" data-ev="vol04">VOL. 04 THERMAL</button>
+              <button type="button" class="chip" data-ev="vol05">VOL. 05 CAMPUS</button>
+              <button type="button" class="chip" data-ev="vol06">VOL. 06 SUBTERRANEAN</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" data-i18n="lbl_tier">Access Tier</span>
+            <div class="chip-group" id="pass-tier-chips">
+              <button type="button" class="chip is-selected" data-tier="STUDENT PASS">STUDENT PASS</button>
+              <button type="button" class="chip" data-tier="EARLY BIRD">EARLY BIRD</button>
+              <button type="button" class="chip" data-tier="CREW ACCESS">CREW ACCESS</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--crimson" id="pass-download-btn" data-i18n="btn_download">
+            Download Story Pass (PNG)
+          </button>
+        </div>
+
+        <div class="pass-stage">
+          <div class="holo-pass" id="holo-pass">
+            <div class="holo-pass__foil" id="holo-foil"></div>
+
+            <div class="holo-pass__top">
+              <div class="holo-pass__brand">
+                <span class="holo-pass__emblem">
+                  <img src="assets/mono-logo.jpg" alt="MONO Emblem" />
+                </span>
+                <div>
+                  <div class="holo-pass__wordmark">MONO</div>
+                  <div class="holo-pass__city">GÖTTINGEN</div>
+                </div>
+              </div>
+              <span class="holo-pass__tier" id="pass-tier-badge">STUDENT PASS</span>
+            </div>
+
+            <div class="holo-pass__mid">
+              <div class="holo-pass__event" id="pass-ev-title">VOL. 04 // THERMAL SHIFT</div>
+              <div class="holo-pass__grid">
+                <div>
+                  <div class="pass-meta-k">HOLDER</div>
+                  <div class="pass-meta-v" id="pass-holder">@STUDENT.GOE</div>
+                </div>
+                <div>
+                  <div class="pass-meta-k">DATE</div>
+                  <div class="pass-meta-v" id="pass-date">SAT 16 JAN · 23:00</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="holo-pass__bottom">
+              <div>
+                <div class="holo-pass__serial" id="pass-serial">MNO-GÖ-04-7F3A</div>
+                <div class="holo-pass__sub">NO FLASH · 18+ UNI ID</div>
+              </div>
+              <div class="holo-pass__qr" id="pass-qr" aria-label="Pass QR code"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECRET LOCATION DROP / SIGNAL LIST
+         ================================================================ -->
+    <section class="section" id="signal" data-nav="signal">
+      <div class="signal-card reveal">
+        <div>
+          <span class="eyebrow" data-i18n="signal_eyebrow">SECRET LOCATION DROP</span>
+          <h2 class="section-title" style="margin-top: 12px;" data-i18n="signal_title">Lock Into The Signal.</h2>
+          <p class="section-sub" style="margin-top: 14px;" data-i18n="signal_sub">
+            Venue coordinates drop 3 hours before doors open. Join the Göttingen student list for secret warehouse pins &amp; early bird drops.
+          </p>
+          <div class="signal-radar" style="margin-top: 22px;">
+            <span>GÖTTINGEN NODE // ACTIVE</span>
+          </div>
+        </div>
+
+        <form class="signal-form" id="signal-form">
+          <div class="field">
+            <label class="field__label" for="signal-contact" data-i18n="lbl_email">Uni Email or Instagram</label>
+            <input class="field__input" id="signal-contact" type="text" required placeholder="name@stud.uni-goettingen.de" data-i18n-ph="ph_email" />
+          </div>
+
+          <div class="field">
+            <span class="field__label" data-i18n="lbl_vibe">Preferred Frequency</span>
+            <div class="chip-group" id="vibe-chips">
+              <button type="button" class="chip is-selected">HARD GROOVE</button>
+              <button type="button" class="chip">HYPNOTIC TECHNO</button>
+              <button type="button" class="chip">INDIE DANCE</button>
+              <button type="button" class="chip">ACID</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary" data-i18n="btn_signal">Join Secret Drop</button>
+          <div class="signal-confirm" id="signal-confirm" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <a class="brand-lockup" href="#hero">
+        <span class="brand-lockup__avatar">
+          <img src="assets/mono-logo.jpg" alt="MONO Logo" />
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">MONO</span>
+          <span class="brand-lockup__city">GÖTTINGEN COLLECTIVE</span>
+        </span>
+      </a>
+
+      <div class="footer__links">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@MONO.GOETTINGEN</a>
+        <a href="#nights">NIGHTS</a>
+        <a href="#sound">RESIDENTS</a>
+        <a href="#pass">RAVE PASS</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 MONO GÖTTINGEN — STUDENT PARTY &amp; EVENT ARCHITECTURE</span>
+      <span>51.5413° N · 9.9158° E · SAFE SPACE</span>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Thumb Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <a href="#hero" class="mobile-dock__item is-active" data-nav-link="hero">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      <span data-i18n="dock_pulse">Pulse</span>
+    </a>
+    <a href="#nights" class="mobile-dock__item" data-nav-link="nights">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+      <span data-i18n="dock_nights">Nights</span>
+    </a>
+    <a href="#sound" class="mobile-dock__item" data-nav-link="sound">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg>
+      <span data-i18n="dock_sound">Sound</span>
+    </a>
+    <a href="#pass" class="mobile-dock__item" data-nav-link="pass">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5"/></svg>
+      <span data-i18n="dock_pass">Pass</span>
+    </a>
+  </nav>
+
+  <!-- Native-App-Style Event Detail Bottom Sheet / Modal -->
+  <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <div>
+          <span class="eyebrow" id="sheet-vol">VOL. 04</span>
+          <h3 class="section-title" id="sheet-title" style="font-size: 1.9rem; margin-top: 6px;">THERMAL SHIFT</h3>
+          <p class="event-card__venue" id="sheet-venue" style="margin-top: 4px;"></p>
+        </div>
+        <button type="button" class="sheet__close" id="sheet-close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <img class="sheet__img" id="sheet-img" src="assets/event-thermal.jpg" alt="Event visual" />
+      <p class="section-sub" id="sheet-desc" style="font-size: 0.94rem;"></p>
+
+      <div>
+        <span class="field__label" id="sheet-tt-label" style="display: block; margin-bottom: 8px;">TIMETABLE</span>
+        <div class="sheet__timetable" id="sheet-timetable"></div>
+      </div>
+
+      <div class="sheet__rules" id="sheet-rules"></div>
+
+      <button type="button" class="btn btn--primary" id="sheet-mint-btn" style="width: 100%;">
+        Create Pass For This Night
+      </button>
+    </div>
+  </div>
+
+  <script src="js/shader.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
