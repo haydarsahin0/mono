@@ -473,7 +473,7 @@
     wrap.innerHTML = `
       <article class="featured-event">
         <div class="featured-event__media">
-          <img class="featured-event__img" src="assets/mono01-poster.jpg" alt="mono01 studentenparty — MONO Göttingen" />
+          <img class="featured-event__img" src="assets/mono01-poster.jpg?v=2" alt="mono01 studentenparty — MONO Göttingen" />
           <div class="featured-event__scrim"></div>
           <div class="featured-event__overlay-foot">
             <span class="event-date">${ev.status}</span>
