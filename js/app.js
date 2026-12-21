@@ -22,7 +22,7 @@
       hero_foot_left: 'MONO 01 // GÖTTINGEN',
       hero_foot_right: 'Upcoming Event ↓',
       marquee: [
-        'MONO01 STUDENTENPARTY',
+        'MONO 01 · STUDENTENPARTY',
         'MONO × EINSB · GÖTTINGEN',
         'JAN 30 · 21:00 – 03:00',
         '1 FREE SHOT AT ENTRY',
@@ -95,7 +95,7 @@
       hero_foot_left: 'MONO 01 // GÖTTINGEN',
       hero_foot_right: 'Nächstes Event ↓',
       marquee: [
-        'MONO01 STUDENTENPARTY',
+        'MONO 01 · STUDENTENPARTY',
         'MONO × EINSB · GÖTTINGEN',
         '30. JANUAR · 21:00 – 03:00',
         '1 SHOT AM EINLASS GRATIS',
@@ -168,7 +168,7 @@
       hero_foot_left: 'MONO 01 // GÖTTİNGEN',
       hero_foot_right: 'Yaklaşan Etkinlik ↓',
       marquee: [
-        'MONO01 STUDENTENPARTY',
+        'MONO 01 · STUDENTENPARTY',
         'MONO × EINSB · GÖTTİNGEN',
         '30 OCAK · 21:00 – 03:00',
         'GİRİŞTE 1 SHOT ÜCRETSİZ',
@@ -484,7 +484,7 @@
         <div class="featured-event__body">
           <div class="featured-event__heading">
             <span class="featured-event__kicker">${ev.kicker}</span>
-            <h3 class="featured-event__title">${ev.title}</h3>
+            <h3 class="featured-event__title">${ev.title.replace(/mono01/i, 'mono<span class="event-title__num">01</span>')}</h3>
             <p class="featured-event__desc">${ev.desc}</p>
           </div>
 

@@ -846,6 +846,16 @@ main {
   overflow-wrap: break-word;
 }
 
+.event-title__num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.88em;
+  letter-spacing: -0.03em;
+  color: var(--cyan-ice);
+  margin-left: 0.14em;
+  font-variant-numeric: slashed-zero;
+}
+
 .featured-event__desc {
   font-size: clamp(0.92rem, 2.8vw, 1.02rem);
   color: var(--ink-secondary);
