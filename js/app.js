@@ -13,8 +13,6 @@
   const I18N = {
     en: {
       page_title: 'MONO // Göttingen',
-      fx_prefix: 'BG //',
-      fx_modes: ['SILK', 'PULSE', 'HEAT', 'ENERGY'],
       sound_off: 'SOUND',
       hero_hold: 'HOLD LOGO FOR BASS DROP',
       hero_charging: 'BUILDING BASS...',
@@ -76,7 +74,6 @@
       rcpt_code: 'TICKET CODE',
       rcpt_note: '18+ · GÖTTINGEN · MONO 01',
       btn_save_ticket: 'Download Ticket (PNG)',
-      toast_fx: 'BACKGROUND:',
       toast_sound_on: 'SOUND ON',
       toast_sound_off: 'SOUND OFF',
       toast_ticket_saved: 'TICKET DOWNLOADED'
@@ -84,8 +81,6 @@
 
     de: {
       page_title: 'MONO // Göttingen',
-      fx_prefix: 'OPTIK //',
-      fx_modes: ['SEIDE', 'PULS', 'GLÜHEN', 'ENERGIE'],
       sound_off: 'TON',
       hero_hold: 'LOGO FÜR BASS-EFFEKT HALTEN',
       hero_charging: 'BASS BAUT SICH AUF...',
@@ -110,7 +105,7 @@
         dateBadge: 'DATUM BALD',
         bpm: '130 — 140 BPM',
         kicker: 'ERSTE AUSGABE · GÖTTINGEN',
-        title: 'ERÖFFNUNGSNACHT',
+        title: 'ERSTE NACHT',
         desc: 'Unsere allererste Studierenden-Party in Göttingen. Druckvoller Club-Sound, starkes Licht und eine unvergessliche Nacht.',
         when_k: 'DATUM',
         when_v: 'Sehr bald',
@@ -147,7 +142,6 @@
       rcpt_code: 'TICKET-CODE',
       rcpt_note: 'AB 18 · GÖTTINGEN · MONO 01',
       btn_save_ticket: 'Ticket speichern (PNG)',
-      toast_fx: 'HINTERGRUND:',
       toast_sound_on: 'TON AN',
       toast_sound_off: 'TON AUS',
       toast_ticket_saved: 'TICKET GESPEICHERT'
@@ -155,8 +149,6 @@
 
     tr: {
       page_title: 'MONO // Göttingen',
-      fx_prefix: 'EFEKT //',
-      fx_modes: ['İPEK', 'NABIZ', 'KOR', 'ENERJİ'],
       sound_off: 'SES',
       hero_hold: 'BAS EFEKTİ İÇİN LOGOYA BASILI TUT',
       hero_charging: 'BAS YÜKLENİYOR...',
@@ -218,7 +210,6 @@
       rcpt_code: 'BİLET KODU',
       rcpt_note: '18+ · GÖTTİNGEN · MONO 01',
       btn_save_ticket: 'Bileti İndir (PNG)',
-      toast_fx: 'ARKA PLAN:',
       toast_sound_on: 'SES AÇIK',
       toast_sound_off: 'SES KAPALI',
       toast_ticket_saved: 'BİLET İNDİRİLDİ'
@@ -229,7 +220,6 @@
      2. STATE & ENGINES
      ======================================================================== */
   let currentLang = 'en';
-  let currentFxMode = 0;
 
   const checkout = {
     tierIdx: 0,
@@ -344,115 +334,7 @@
   }
 
   /* ========================================================================
-     5. INTERACTIVE TRANSPARENT MONO LOGO PORTAL
-     ======================================================================== */
-  function initHeroPortal() {
-    const portal = document.getElementById('hero-portal');
-    const card = document.getElementById('hero-portal-card');
-    const chargeCircle = document.getElementById('portal-charge');
-    const hintEl = document.getElementById('portal-hint');
-    const flashEl = document.getElementById('drop-flash');
-    if (!portal || !card) return;
-
-    const circumference = 640;
-    let holding = false;
-    let holdStart = 0;
-    let holdRaf = null;
-
-    portal.addEventListener('pointermove', (e) => {
-      const r = portal.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      if (!holding) {
-        card.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg) scale(1.02)`;
-      }
-    });
-
-    portal.addEventListener('pointerleave', () => {
-      if (!holding) card.style.transform = '';
-    });
-
-    const triggerDrop = (autoAudio) => {
-      const rect = portal.getBoundingClientRect();
-      const nx = (rect.left + rect.width / 2) / window.innerWidth;
-      const ny = 1 - (rect.top + rect.height / 2) / window.innerHeight;
-      shader.triggerShockwave(nx, ny);
-
-      if (flashEl) {
-        flashEl.classList.add('is-active');
-        setTimeout(() => flashEl.classList.remove('is-active'), 110);
-      }
-      if (navigator.vibrate) navigator.vibrate([30, 40, 80]);
-      if (hintEl) hintEl.textContent = I18N[currentLang].hero_dropped;
-      setTimeout(() => {
-        if (hintEl) hintEl.textContent = I18N[currentLang].hero_hold;
-      }, 1500);
-
-      if (autoAudio && !audio.isPlaying) {
-        audio.start();
-        syncSoundButton();
-      }
-    };
-
-    const updateHold = () => {
-      if (!holding) return;
-      const progress = Math.min(1, (performance.now() - holdStart) / 1100);
-      shader.setHold(progress);
-      if (chargeCircle) {
-        chargeCircle.style.strokeDashoffset = String(circumference * (1 - progress));
-      }
-      if (progress >= 1) {
-        releaseHold(true);
-        return;
-      }
-      holdRaf = requestAnimationFrame(updateHold);
-    };
-
-    const startHold = (e) => {
-      e.preventDefault();
-      holding = true;
-      holdStart = performance.now();
-      portal.classList.add('is-holding');
-      if (hintEl) hintEl.textContent = I18N[currentLang].hero_charging;
-      audio.startRiser();
-      holdRaf = requestAnimationFrame(updateHold);
-    };
-
-    const releaseHold = (autoDropped = false) => {
-      if (!holding) return;
-      holding = false;
-      cancelAnimationFrame(holdRaf);
-      const elapsed = performance.now() - holdStart;
-      const triggered = autoDropped || elapsed > 360;
-
-      portal.classList.remove('is-holding');
-      card.style.transform = '';
-      shader.setHold(0);
-      if (chargeCircle) chargeCircle.style.strokeDashoffset = String(circumference);
-      audio.stopRiser(triggered);
-
-      if (triggered) {
-        triggerDrop(autoDropped);
-      } else {
-        if (hintEl) hintEl.textContent = I18N[currentLang].hero_hold;
-      }
-    };
-
-    portal.addEventListener('pointerdown', startHold);
-    portal.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        audio.init();
-        audio.stopRiser(true);
-        triggerDrop(false);
-      }
-    });
-    window.addEventListener('pointerup', () => releaseHold(false));
-    window.addEventListener('pointercancel', () => releaseHold(false));
-  }
-
-  /* ========================================================================
-     6. MARQUEE & SCROLL CHOREOGRAPHY
+     5. MARQUEE & SCROLL CHOREOGRAPHY
      ======================================================================== */
   function renderMarquee() {
     const track = document.getElementById('marquee-track');
@@ -807,9 +689,6 @@
       b.classList.toggle('is-active', b.getAttribute('data-lang') === lang);
     });
 
-    const fxLabel = document.getElementById('fx-mode-label');
-    if (fxLabel) fxLabel.textContent = dict.fx_modes[currentFxMode];
-
     syncSoundButton();
     renderMarquee();
     renderEventCard();
@@ -825,15 +704,6 @@
       const playing = audio.toggle();
       syncSoundButton();
       showToast(playing ? I18N[currentLang].toast_sound_on : I18N[currentLang].toast_sound_off);
-    });
-
-    document.getElementById('fx-toggle').addEventListener('click', () => {
-      currentFxMode = (currentFxMode + 1) % 4;
-      shader.setMode(currentFxMode);
-      shader.triggerShockwave(0.5, 0.3);
-      const name = I18N[currentLang].fx_modes[currentFxMode];
-      document.getElementById('fx-mode-label').textContent = name;
-      showToast(`${I18N[currentLang].toast_fx} ${name}`);
     });
 
     // Ticket modal controls
@@ -905,7 +775,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     applyLanguage('en');
     initControls();
-    initHeroPortal();
     initScrollChoreography();
     startAudioVisualLoop();
     runPreloader();

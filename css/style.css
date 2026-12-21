@@ -48,7 +48,7 @@ html {
   font-size: 16px;
   line-height: 1.5;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -57,7 +57,7 @@ body {
   background: transparent;
   color: var(--ink-primary);
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.no-scroll {
@@ -197,24 +197,31 @@ a {
 }
 
 .preloader__emblem-wrap {
-  width: 118px;
-  height: 152px;
-  border-radius: 999px;
-  overflow: hidden;
+  position: relative;
+  width: 132px;
+  height: 176px;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 42%, rgba(220, 245, 255, 0.42) 0%, rgba(66, 200, 232, 0.14) 56%, rgba(4, 10, 22, 0.25) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 65px rgba(66, 200, 232, 0.22);
   animation: emblemPulse 1.3s ease-in-out infinite alternate;
 }
 
+.preloader__emblem-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  background: radial-gradient(circle at 50% 42%, rgba(200, 238, 255, 0.36) 0%, rgba(66, 200, 232, 0.12) 45%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
 .preloader__emblem {
-  width: 96%;
-  height: 96%;
+  position: relative;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 0 18px rgba(164, 236, 252, 0.35));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  filter: drop-shadow(0 0 22px rgba(164, 236, 252, 0.28));
 }
 
 .preloader__meta {
@@ -446,39 +453,13 @@ main {
 .hero__top-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-secondary);
-}
-
-.fx-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--ink-primary);
-  transition: transform 0.25s var(--ease-spring);
-}
-
-.fx-pill:active {
-  transform: scale(0.94);
-}
-
-.fx-pill__mode {
-  color: var(--cyan-ice);
-  font-weight: 600;
+  opacity: 0.85;
 }
 
 .hero__stage {
@@ -489,138 +470,70 @@ main {
   gap: clamp(14px, 2.8vh, 24px);
   margin: auto 0;
   padding: 16px 0;
-}
-
-/* Floating Transparent MONO Logo Medallion */
-.hero-portal {
-  position: relative;
-  width: clamp(150px, 42vw, 208px);
-  aspect-ratio: 200 / 246;
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
-  perspective: 900px;
-}
-
-.hero-portal__ring {
-  position: absolute;
-  inset: -8px;
-  pointer-events: none;
-}
-
-.hero-portal__ring svg {
   width: 100%;
-  height: 100%;
-  display: block;
+  min-width: 0;
 }
 
-.hero-portal__ring-track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 1.4;
-}
-
-.hero-portal__ring-charge {
-  fill: none;
-  stroke: var(--crimson-warm);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 640;
-  stroke-dashoffset: 640;
-  transition: stroke-dashoffset 0.08s linear;
-}
-
-.hero-portal__card {
+/* Frameless Free-Floating MONO Silhouette with Smooth Downward Fade */
+.hero-emblem {
   position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  overflow: hidden;
+  width: clamp(164px, 46vw, 240px);
+  aspect-ratio: 2 / 2.7;
   display: grid;
   place-items: center;
-  background: radial-gradient(
-    circle at 50% 42%,
-    rgba(225, 245, 255, 0.48) 0%,
-    rgba(116, 214, 240, 0.2) 48%,
-    rgba(6, 13, 28, 0.26) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow:
-    0 28px 65px rgba(0, 0, 0, 0.48),
-    inset 0 0 36px rgba(164, 236, 252, 0.16);
-  transform-style: preserve-3d;
-  transition: transform 0.22s var(--ease-expo), box-shadow 0.3s ease, background 0.35s ease;
-  will-change: transform;
-}
-
-.hero-portal.is-holding .hero-portal__card {
-  transform: scale(0.93);
-  background: radial-gradient(
-    circle at 50% 42%,
-    rgba(255, 224, 230, 0.54) 0%,
-    rgba(234, 54, 79, 0.3) 54%,
-    rgba(6, 13, 28, 0.32) 100%
-  );
-  box-shadow:
-    0 12px 50px rgba(234, 54, 79, 0.48),
-    0 0 0 1px rgba(164, 236, 252, 0.55);
-}
-
-.hero-portal__img {
-  width: 96%;
-  height: 96%;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 8px 24px rgba(164, 236, 252, 0.32));
-  transition: transform 0.5s var(--ease-expo), filter 0.3s ease;
-}
-
-.hero-portal.is-holding .hero-portal__img {
-  transform: scale(1.06);
-  filter: drop-shadow(0 0 28px rgba(242, 85, 102, 0.65)) contrast(1.14);
-}
-
-.hero-portal__sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%, rgba(234, 54, 79, 0.14) 100%);
+  margin-bottom: -14px;
   pointer-events: none;
+  animation: emblemFloat 5.5s ease-in-out infinite alternate;
 }
 
-.hero-portal__hint {
+.hero-emblem::before {
+  content: '';
   position: absolute;
-  left: 50%;
-  bottom: -26px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--cyan-ice);
-  opacity: 0.92;
-  transition: color 0.2s ease;
+  inset: -12% -22% 8%;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(220, 245, 255, 0.42) 0%,
+    rgba(96, 208, 238, 0.18) 42%,
+    transparent 74%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.hero-portal.is-holding .hero-portal__hint {
-  color: var(--crimson-warm);
+.hero-emblem__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.42) 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.42) 78%, transparent 100%);
+  filter: drop-shadow(0 0 26px rgba(164, 236, 252, 0.28));
+  transition: transform 0.6s var(--ease-expo);
+}
+
+@keyframes emblemFloat {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-7px); }
 }
 
 .hero__title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.9rem, 17vw, 8.6rem);
-  line-height: 0.84;
+  font-size: clamp(3.2rem, 14.5vw, 8.2rem);
+  line-height: 0.86;
   letter-spacing: -0.055em;
   color: var(--ink-primary);
-  margin-top: 18px;
+  margin-top: 0;
   display: inline-flex;
   justify-content: center;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
   will-change: transform;
-  text-shadow: 0 20px 60px rgba(2, 6, 16, 0.58);
+  text-shadow: 0 20px 60px rgba(2, 6, 16, 0.62);
 }
 
 .hero__char {
@@ -846,6 +759,9 @@ main {
 
 .featured-event {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--surface-glass-strong);
@@ -853,7 +769,7 @@ main {
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--hairline-strong);
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.52);
   transition: transform 0.45s var(--ease-expo), border-color 0.35s ease;
 }
@@ -864,6 +780,8 @@ main {
 
 .featured-event__media {
   position: relative;
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #060d1c;
@@ -947,14 +865,17 @@ main {
 }
 
 .featured-event__body {
-  padding: clamp(24px, 5vw, 40px);
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(20px, 5vw, 38px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .featured-event__heading {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -963,7 +884,7 @@ main {
 .featured-event__kicker {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--crimson-warm);
 }
@@ -971,27 +892,31 @@ main {
 .featured-event__title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.85rem, 6.2vw, 2.85rem);
-  line-height: 1.02;
+  font-size: clamp(1.5rem, 6.2vw, 2.65rem);
+  line-height: 1.04;
   letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .featured-event__desc {
-  font-size: clamp(0.95rem, 2.8vw, 1.04rem);
+  font-size: clamp(0.92rem, 2.8vw, 1.02rem);
   color: var(--ink-secondary);
-  line-height: 1.6;
+  line-height: 1.58;
+  overflow-wrap: break-word;
 }
 
 .featured-event__specs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  padding: 18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+  padding: 16px 0;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
 
 .spec-cell {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -1000,15 +925,16 @@ main {
 .spec-cell__k {
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 .spec-cell__v {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-primary);
+  overflow-wrap: break-word;
 }
 
 .featured-event__cta-row {
@@ -1410,7 +1336,7 @@ main {
   }
 
   .featured-event {
-    grid-template-columns: 1.05fr 1fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: stretch;
   }
 
