@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "neon-nexus-448914-b8",
+    "production": "neon-nexus-448914-b8"
+  }
+}

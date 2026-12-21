@@ -1,12 +1,15 @@
 /**
- * MONO // GÖTTINGEN — Minimal High-Impact Controller
- * Clean, distraction-free experience: Living Silk WebGL Hero -> Single Debut Event
- * (with 1 free shot at entry) -> Direct Ticket Purchase + QR PNG Download.
- * Natural EN / DE / TR localization with zero audio or BPM clutter.
+ * MONO // GÖTTINGEN — Live Stripe Checkout + Real Single-Use QR Ticket Frontend
+ * Connects to Cloud Run backend (monogoe-tickets-api in europe-west3):
+ *  - Live 30 Early Bird (7 €) quota -> automatic switch to Student Ticket (8 €)
+ *  - Real Stripe Checkout redirect (Apple Pay, Google Pay, Card, Klarna, SEPA)
+ *  - Cryptographically signed ISO/IEC 18004 scannable QR tickets on return
  */
 
 (function () {
   'use strict';
+
+  const API_BASE = 'https://monogoe-tickets-api-279240768921.europe-west3.run.app';
 
   /* ========================================================================
      1. NATURAL, IDIOMATIC TRILINGUAL DICTIONARY (EN / DE / TR)
@@ -23,8 +26,8 @@
         'MONO × EINSB · GÖTTINGEN',
         'JAN 30 · 21:00 – 03:00',
         '1 FREE SHOT AT ENTRY',
-        'STUDENT NIGHTS GÖTTINGEN',
-        'LIMITED TICKETS'
+        'EARLY BIRD €7 (30 TICKETS)',
+        'STUDENT TICKET €8'
       ],
       ev_eyebrow: 'UPCOMING EVENT',
       ev_heading: 'Our First Party.',
@@ -44,28 +47,35 @@
         entry_v: '18+ · Student ID',
         perk_k: 'INCLUDED',
         perk_v: '1 free shot at entry',
-        price_from: 'TICKETS FROM',
-        price_val: '€8',
+        price_early: 'EARLY BIRD',
+        price_student: 'STUDENT TICKET',
         buy_btn: 'Buy Ticket'
       },
       sheet_eyebrow: 'MONO × EINSB · JAN 30',
       sheet_title: 'Buy Tickets',
-      sheet_done_title: 'Ticket Ready',
-      tiers: [
-        { id: 'early', name: 'Early Bird', sub: '1 free shot at entry · 18+ Student ID', price: 8 },
-        { id: 'student', name: 'Student Ticket', sub: '1 free shot at entry · 18+ Student ID', price: 10 },
-        { id: 'regular', name: 'Regular Ticket', sub: '1 free shot at entry · 18+', price: 14 }
-      ],
+      sheet_done_title: 'Your QR Ticket',
+      sheet_verifying: 'Verifying payment...',
+      tier_early_name: 'Early Bird',
+      tier_early_left: (rem, lim) => `${rem} of ${lim} left · 1 free shot included`,
+      tier_early_soldout: 'Sold out (30/30)',
+      tier_student_name: 'Student Ticket',
+      tier_student_active: '1 free shot at entry · 18+ Student ID',
+      tier_student_next: 'Opens automatically after 30 Early Bird tickets',
+      split_note: (eQty, sQty) => `${eQty} × Early Bird (€7) + ${sQty} × Student (€8)`,
       qty_label: 'Quantity',
       buyer_name: 'Full Name',
       buyer_name_ph: 'Alex Müller',
       buyer_email: 'Email',
       buyer_email_ph: 'name@stud.uni-goettingen.de',
       total_label: 'Total',
-      buy_confirm: 'Get Ticket',
-      success_msg: 'Your ticket for mono01 studentenparty at einsB is ready! Save it to your phone for quick entry.',
+      buy_confirm: 'Pay with Stripe',
+      buy_loading: 'Opening Stripe...',
+      err_checkout: 'Could not start Stripe checkout. Please try again.',
+      err_order: 'Could not verify your ticket yet. Please refresh in a moment.',
+      canceled_toast: 'PAYMENT CANCELED',
+      success_msg: 'Payment confirmed! Show this single-use QR code at the einsB entrance. Save it to your phone now.',
       rcpt_name: 'NAME',
-      rcpt_qty: 'TICKETS',
+      rcpt_qty: 'TICKET',
       rcpt_date: 'DATE',
       rcpt_date_val: 'Jan 30 · 21:00 – 03:00',
       rcpt_code: 'TICKET CODE',
@@ -85,8 +95,8 @@
         'MONO × EINSB · GÖTTINGEN',
         '30. JANUAR · 21:00 – 03:00',
         '1 SHOT AM EINLASS GRATIS',
-        'STUDIERENDEN-NÄCHTE GÖTTINGEN',
-        'LIMITIERTE TICKETS'
+        'FRÜHBUCHER 7 € (30 TICKETS)',
+        'STUDI-TARIF 8 €'
       ],
       ev_eyebrow: 'NÄCHSTES EVENT',
       ev_heading: 'Unsere erste Party.',
@@ -106,28 +116,35 @@
         entry_v: 'Ab 18 · Studi-Ausweis',
         perk_k: 'INKLUSIVE',
         perk_v: '1 Shot am Einlass gratis',
-        price_from: 'TICKETS AB',
-        price_val: '8 €',
+        price_early: 'FRÜHBUCHER',
+        price_student: 'STUDI-TARIF',
         buy_btn: 'Ticket kaufen'
       },
       sheet_eyebrow: 'MONO × EINSB · 30. JANUAR',
       sheet_title: 'Tickets kaufen',
-      sheet_done_title: 'Ticket bereit',
-      tiers: [
-        { id: 'early', name: 'Frühbucher', sub: '1 Shot am Einlass gratis · Ab 18 mit Studi-Ausweis', price: 8 },
-        { id: 'student', name: 'Studierenden-Ticket', sub: '1 Shot am Einlass gratis · Ab 18 mit Studi-Ausweis', price: 10 },
-        { id: 'regular', name: 'Reguläres Ticket', sub: '1 Shot am Einlass gratis · Ab 18', price: 14 }
-      ],
+      sheet_done_title: 'Dein QR-Ticket',
+      sheet_verifying: 'Zahlung wird geprüft...',
+      tier_early_name: 'Frühbucher (Early Bird)',
+      tier_early_left: (rem, lim) => `Noch ${rem} von ${lim} verfügbar · 1 Shot gratis`,
+      tier_early_soldout: 'Ausverkauft (30/30)',
+      tier_student_name: 'Studierenden-Tarif',
+      tier_student_active: '1 Shot am Einlass gratis · Ab 18 mit Studi-Ausweis',
+      tier_student_next: 'Startet automatisch nach den ersten 30 Frühbucher-Tickets',
+      split_note: (eQty, sQty) => `${eQty} × Frühbucher (7 €) + ${sQty} × Studi-Tarif (8 €)`,
       qty_label: 'Anzahl',
       buyer_name: 'Vollständiger Name',
       buyer_name_ph: 'Lena Weber',
       buyer_email: 'E-Mail-Adresse',
       buyer_email_ph: 'name@stud.uni-goettingen.de',
       total_label: 'Gesamt',
-      buy_confirm: 'Ticket sichern',
-      success_msg: 'Dein Ticket für die mono01 studentenparty im einsB ist fertig! Speichere es direkt auf deinem Handy.',
+      buy_confirm: 'Mit Stripe bezahlen',
+      buy_loading: 'Stripe wird geöffnet...',
+      err_checkout: 'Stripe-Checkout konnte nicht gestartet werden. Bitte versuche es erneut.',
+      err_order: 'Ticket wird noch geprüft. Bitte lade die Seite kurz neu.',
+      canceled_toast: 'ZAHLUNG ABGEBROCHEN',
+      success_msg: 'Zahlung bestätigt! Zeige diesen einmaligen QR-Code am einsB-Einlass und speichere ihn direkt auf deinem Handy.',
       rcpt_name: 'NAME',
-      rcpt_qty: 'TICKETS',
+      rcpt_qty: 'TICKET',
       rcpt_date: 'DATUM',
       rcpt_date_val: '30. Jan · 21:00 – 03:00',
       rcpt_code: 'TICKET-CODE',
@@ -147,8 +164,8 @@
         'MONO × EINSB · GÖTTİNGEN',
         '30 OCAK · 21:00 – 03:00',
         'GİRİŞTE 1 SHOT ÜCRETSİZ',
-        'GÖTTİNGEN ÖĞRENCİ GECELERİ',
-        'SINIRLI BİLET'
+        'EARLY BIRD 7 € (30 BİLET)',
+        'ÖĞRENCİ TARİFESİ 8 €'
       ],
       ev_eyebrow: 'YAKLAŞAN ETKİNLİK',
       ev_heading: 'İlk Partimiz.',
@@ -168,26 +185,33 @@
         entry_v: '18+ · Öğrenci Kimliği',
         perk_k: 'İKRAM',
         perk_v: 'Girişte 1 shot ücretsiz',
-        price_from: 'BİLETLER',
-        price_val: '8 €’dan',
+        price_early: 'EARLY BIRD',
+        price_student: 'ÖĞRENCİ TARİFESİ',
         buy_btn: 'Bilet Al'
       },
       sheet_eyebrow: 'MONO × EINSB · 30 OCAK',
       sheet_title: 'Bilet Al',
-      sheet_done_title: 'Biletin Hazır',
-      tiers: [
-        { id: 'early', name: 'Erken Dönem', sub: 'Girişte 1 shot ücretsiz · 18+ Öğrenci Kimliği', price: 8 },
-        { id: 'student', name: 'Öğrenci Bileti', sub: 'Girişte 1 shot ücretsiz · 18+ Öğrenci Kimliği', price: 10 },
-        { id: 'regular', name: 'Genel Giriş', sub: 'Girişte 1 shot ücretsiz · 18+', price: 14 }
-      ],
+      sheet_done_title: 'QR Biletin Hazır',
+      sheet_verifying: 'Ödeme doğrulanıyor...',
+      tier_early_name: 'Early Bird (Erken Alım)',
+      tier_early_left: (rem, lim) => `${lim} biletten ${rem} adet kaldı · 1 shot ücretsiz`,
+      tier_early_soldout: 'Tükendi (30/30)',
+      tier_student_name: 'Öğrenci Tarifesi',
+      tier_student_active: 'Girişte 1 shot ücretsiz · 18+ Öğrenci Kimliği',
+      tier_student_next: 'İlk 30 Early Bird bileti bitince otomatik açılır',
+      split_note: (eQty, sQty) => `${eQty} × Early Bird (7 €) + ${sQty} × Öğrenci (8 €)`,
       qty_label: 'Adet',
       buyer_name: 'Ad Soyad',
       buyer_name_ph: 'Haydar Şahin',
       buyer_email: 'E-posta',
       buyer_email_ph: 'isim@stud.uni-goettingen.de',
       total_label: 'Toplam',
-      buy_confirm: 'Bileti Al',
-      success_msg: 'einsB’deki mono01 studentenparty biletin hazır! Hızlı giriş için telefonuna kaydedebilirsin.',
+      buy_confirm: 'STRIPE İLE ÖDE',
+      buy_loading: 'STRIPE AÇILIYOR...',
+      err_checkout: 'Stripe ödeme ekranı açılamadı. Lütfen tekrar dene.',
+      err_order: 'Biletin henüz doğrulanamadı. Lütfen birkaç saniye sonra yenile.',
+      canceled_toast: 'ÖDEME İPTAL EDİLDİ',
+      success_msg: 'Ödemen onaylandı! Bu tek kullanımlık QR kodu einsB girişinde göster ve hemen telefonuna kaydet.',
       rcpt_name: 'AD SOYAD',
       rcpt_qty: 'BİLET',
       rcpt_date: 'TARİH',
@@ -200,21 +224,33 @@
   };
 
   /* ========================================================================
-     2. STATE & SHADER ENGINE
+     2. LIVE STATE & SHADER ENGINE
      ======================================================================== */
   let currentLang = 'en';
 
+  const liveEvent = {
+    earlyBirdLimit: 30,
+    earlyBirdSold: 0,
+    earlyBirdRemaining: 30,
+    earlyBirdPriceEur: 7,
+    studentPriceEur: 8,
+    activeTier: 'early_bird',
+    activePriceEur: 7,
+    loaded: false
+  };
+
   const checkout = {
-    tierIdx: 0,
     qty: 1,
-    lastTicket: null
+    submitting: false,
+    issuedTickets: [],
+    activeTicketIdx: 0
   };
 
   const canvas = document.getElementById('rave-canvas');
   const shader = new window.MonoShaderEngine(canvas);
 
   /* ========================================================================
-     3. HELPERS
+     3. HELPERS & REAL ISO/IEC 18004 QR CODE GENERATOR
      ======================================================================== */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -223,50 +259,87 @@
     toastEl.textContent = msg;
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2100);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
   }
 
   function formatPrice(amount) {
     return currentLang === 'en' ? `€${amount}` : `${amount} €`;
   }
 
-  function hashCode(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
+  function buildRealQrSvg(payload) {
+    if (typeof window.qrcode === 'function') {
+      const qr = window.qrcode(0, 'M');
+      qr.addData(String(payload));
+      qr.make();
+      const count = qr.getModuleCount();
+      const cells = [];
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            cells.push(`<rect x="${c}" y="${r}" width="1" height="1" fill="#03060e"/>`);
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${count} ${count}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="${count}" height="${count}" fill="#f5f7fb"/>${cells.join('')}</svg>`;
     }
-    return h >>> 0;
+    return `<div style="font-family:monospace;font-size:10px;color:#03060e;padding:6px;word-break:break-all;">${payload}</div>`;
   }
 
-  function buildQrSvg(seedStr) {
-    const size = 9;
-    let h = hashCode(seedStr);
-    const cells = [];
-    const isFinder = (r, c) =>
-      (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+  function drawRealQrOnCanvas(ctx, payload, x, y, boxSize) {
+    ctx.fillStyle = '#f5f7fb';
+    ctx.beginPath();
+    ctx.roundRect(x, y, boxSize, boxSize, 16);
+    ctx.fill();
 
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        let on = false;
-        if (isFinder(r, c)) {
-          const lr = r < 3 ? r : r - (size - 3);
-          const lc = c < 3 ? c : c - (size - 3);
-          on = !(lr === 1 && lc === 1);
-        } else {
-          h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
-          on = (h & 3) !== 0;
-        }
-        if (on) {
-          cells.push(`<rect x="${c * 10}" y="${r * 10}" width="8.6" height="8.6" rx="1.2" fill="#03060e"/>`);
+    if (typeof window.qrcode !== 'function') return;
+    const qr = window.qrcode(0, 'M');
+    qr.addData(String(payload));
+    qr.make();
+    const count = qr.getModuleCount();
+    const pad = 14;
+    const cell = (boxSize - pad * 2) / count;
+    ctx.fillStyle = '#03060e';
+    for (let r = 0; r < count; r++) {
+      for (let c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) {
+          ctx.fillRect(x + pad + c * cell, y + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
         }
       }
     }
-    return `<svg viewBox="0 0 ${size * 10} ${size * 10}" xmlns="http://www.w3.org/2000/svg">${cells.join('')}</svg>`;
   }
 
   /* ========================================================================
-     4. CINEMATIC PRELOADER
+     4. LIVE BACKEND SYNC (30 EARLY BIRD @ 7€ -> STUDENT @ 8€)
+     ======================================================================== */
+  async function fetchLiveEvent() {
+    try {
+      const res = await fetch(`${API_BASE}/api/event`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      liveEvent.earlyBirdLimit = Number(data.earlyBirdLimit || 30);
+      liveEvent.earlyBirdSold = Number(data.earlyBirdSold || 0);
+      liveEvent.earlyBirdRemaining = Number(data.earlyBirdRemaining ?? Math.max(0, liveEvent.earlyBirdLimit - liveEvent.earlyBirdSold));
+      liveEvent.earlyBirdPriceEur = Number(data.earlyBirdPriceEur || 7);
+      liveEvent.studentPriceEur = Number(data.studentPriceEur || 8);
+      liveEvent.activeTier = data.activeTier || (liveEvent.earlyBirdRemaining > 0 ? 'early_bird' : 'student');
+      liveEvent.activePriceEur = Number(data.activePriceEur || (liveEvent.activeTier === 'early_bird' ? 7 : 8));
+      liveEvent.loaded = true;
+      renderEventCard();
+      renderTicketOptions();
+    } catch (err) {
+      // Keep default 7 € Early Bird (30) fallback if offline
+    }
+  }
+
+  function computeOrderSplit(qty) {
+    const earlyQty = Math.min(qty, liveEvent.earlyBirdRemaining);
+    const studentQty = qty - earlyQty;
+    const total = earlyQty * liveEvent.earlyBirdPriceEur + studentQty * liveEvent.studentPriceEur;
+    return { earlyQty, studentQty, total };
+  }
+
+  /* ========================================================================
+     5. CINEMATIC PRELOADER & SCROLL CHOREOGRAPHY
      ======================================================================== */
   function runPreloader() {
     const preloader = document.getElementById('preloader');
@@ -307,9 +380,6 @@
     setTimeout(step, 70);
   }
 
-  /* ========================================================================
-     5. MARQUEE & SCROLL CHOREOGRAPHY
-     ======================================================================== */
   function renderMarquee() {
     const track = document.getElementById('marquee-track');
     if (!track) return;
@@ -376,12 +446,17 @@
   }
 
   /* ========================================================================
-     6. SINGLE UPCOMING EVENT CARD + TICKET CHECKOUT MODAL
+     6. EVENT CARD & REAL STRIPE CHECKOUT SHEET
      ======================================================================== */
   function renderEventCard() {
     const wrap = document.getElementById('featured-event-wrap');
     if (!wrap) return;
     const ev = I18N[currentLang].ev;
+    const isEarly = liveEvent.earlyBirdRemaining > 0;
+    const priceLabel = isEarly
+      ? `${ev.price_early} · ${liveEvent.earlyBirdRemaining}/${liveEvent.earlyBirdLimit}`
+      : ev.price_student;
+    const priceVal = formatPrice(liveEvent.activePriceEur);
 
     wrap.innerHTML = `
       <article class="featured-event">
@@ -422,8 +497,8 @@
 
           <div class="featured-event__cta-row">
             <div class="featured-event__price-block">
-              <span class="featured-event__price-label">${ev.price_from}</span>
-              <span class="featured-event__price">${ev.price_val}</span>
+              <span class="featured-event__price-label">${priceLabel}</span>
+              <span class="featured-event__price">${priceVal}</span>
             </div>
             <button type="button" class="btn btn--crimson" id="open-ticket-btn">
               ${ev.buy_btn}
@@ -440,39 +515,50 @@
   function renderTicketOptions() {
     const wrap = document.getElementById('ticket-options');
     if (!wrap) return;
-    const tiers = I18N[currentLang].tiers;
+    const dict = I18N[currentLang];
+    const hasEarly = liveEvent.earlyBirdRemaining > 0;
 
-    wrap.innerHTML = tiers.map((t, idx) => `
-      <button type="button" class="ticket-option ${checkout.tierIdx === idx ? 'is-selected' : ''}" data-tier-idx="${idx}">
+    wrap.innerHTML = `
+      <div class="ticket-option ${hasEarly ? 'is-selected' : ''}" style="${hasEarly ? '' : 'opacity: 0.48;'}">
         <div>
-          <div class="ticket-option__name">${t.name}</div>
-          <div class="ticket-option__sub">${t.sub}</div>
+          <div class="ticket-option__name">${dict.tier_early_name}</div>
+          <div class="ticket-option__sub">${hasEarly ? dict.tier_early_left(liveEvent.earlyBirdRemaining, liveEvent.earlyBirdLimit) : dict.tier_early_soldout}</div>
         </div>
-        <span class="ticket-option__price">${formatPrice(t.price)}</span>
-      </button>
-    `).join('');
-
-    wrap.querySelectorAll('.ticket-option').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        checkout.tierIdx = Number(btn.getAttribute('data-tier-idx'));
-        renderTicketOptions();
-        updateCheckoutTotal();
-      });
-    });
+        <span class="ticket-option__price" style="${hasEarly ? '' : 'text-decoration: line-through; color: var(--ink-muted);'}">${formatPrice(liveEvent.earlyBirdPriceEur)}</span>
+      </div>
+      <div class="ticket-option ${!hasEarly ? 'is-selected' : ''}" style="${!hasEarly ? '' : 'opacity: 0.65;'}">
+        <div>
+          <div class="ticket-option__name">${dict.tier_student_name}</div>
+          <div class="ticket-option__sub">${!hasEarly ? dict.tier_student_active : dict.tier_student_next}</div>
+        </div>
+        <span class="ticket-option__price">${formatPrice(liveEvent.studentPriceEur)}</span>
+      </div>
+    `;
 
     updateCheckoutTotal();
   }
 
   function updateCheckoutTotal() {
-    const tier = I18N[currentLang].tiers[checkout.tierIdx] || I18N[currentLang].tiers[0];
+    const dict = I18N[currentLang];
+    const { earlyQty, studentQty, total } = computeOrderSplit(checkout.qty);
     document.getElementById('qty-val').textContent = String(checkout.qty);
-    document.getElementById('checkout-total').textContent = formatPrice(tier.price * checkout.qty);
+    const totalEl = document.getElementById('checkout-total');
+    totalEl.textContent = formatPrice(total);
+
+    const lblEl = document.querySelector('[data-i18n="total_label"]');
+    if (lblEl) {
+      lblEl.textContent = (earlyQty > 0 && studentQty > 0)
+        ? dict.split_note(earlyQty, studentQty)
+        : dict.total_label;
+    }
   }
 
   function openTicketSheet() {
+    fetchLiveEvent();
     const dict = I18N[currentLang];
     document.getElementById('sheet-eyebrow').textContent = dict.sheet_eyebrow;
     document.getElementById('sheet-title').textContent = dict.sheet_title;
+    document.getElementById('checkout-error').classList.add('is-hidden');
     document.getElementById('ticket-form').classList.remove('is-hidden');
     document.getElementById('ticket-success').classList.add('is-hidden');
     renderTicketOptions();
@@ -486,11 +572,82 @@
     document.body.classList.remove('no-scroll');
   }
 
+  /* ========================================================================
+     7. REAL PAID QR TICKET DISPLAY & PNG EXPORT
+     ======================================================================== */
+  function renderActiveIssuedTicket() {
+    const tickets = checkout.issuedTickets;
+    if (!tickets.length) return;
+    const dict = I18N[currentLang];
+    const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
+    const t = tickets[checkout.activeTicketIdx] || tickets[0];
+    const tierName = t.tier === 'early_bird' ? dict.tier_early_name : dict.tier_student_name;
+
+    document.getElementById('sheet-eyebrow').textContent = dict.sheet_eyebrow;
+    document.getElementById('sheet-title').textContent = dict.sheet_done_title;
+    document.getElementById('success-msg').textContent = dict.success_msg;
+    document.getElementById('receipt-tier').textContent = tierName.toLocaleUpperCase(locale);
+    document.getElementById('receipt-name').textContent = t.holderName;
+    document.getElementById('receipt-qty').textContent = `${t.ticketIndex}/${t.ticketTotal} · ${formatPrice(t.priceEur)}`;
+    document.getElementById('receipt-date').textContent = dict.rcpt_date_val;
+    document.getElementById('receipt-code').textContent = t.code;
+    document.getElementById('receipt-note').textContent = dict.rcpt_note;
+    document.getElementById('receipt-qr').innerHTML = buildRealQrSvg(t.qrPayload);
+
+    const pager = document.getElementById('ticket-pager');
+    if (tickets.length > 1) {
+      pager.classList.remove('is-hidden');
+      document.getElementById('ticket-pager-label').textContent = `${checkout.activeTicketIdx + 1} / ${tickets.length}`;
+    } else {
+      pager.classList.add('is-hidden');
+    }
+  }
+
+  async function handleReturnFromStripe() {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('session_id');
+    const canceled = params.get('canceled');
+
+    if (canceled) {
+      showToast(I18N[currentLang].canceled_toast);
+      window.history.replaceState({}, '', window.location.pathname + '#event');
+      return;
+    }
+
+    if (!sessionId || !sessionId.startsWith('cs_')) return;
+
+    const dict = I18N[currentLang];
+    document.getElementById('sheet-eyebrow').textContent = dict.sheet_eyebrow;
+    document.getElementById('sheet-title').textContent = dict.sheet_verifying;
+    document.getElementById('ticket-form').classList.add('is-hidden');
+    document.getElementById('ticket-success').classList.remove('is-hidden');
+    document.getElementById('success-msg').textContent = dict.sheet_verifying;
+    document.getElementById('sheet-backdrop').classList.add('is-open');
+    document.body.classList.add('no-scroll');
+
+    try {
+      const res = await fetch(`${API_BASE}/api/order?session_id=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok || !data.paid || !Array.isArray(data.tickets) || !data.tickets.length) {
+        throw new Error(data.error || 'ORDER_PENDING');
+      }
+      checkout.issuedTickets = data.tickets;
+      checkout.activeTicketIdx = 0;
+      renderActiveIssuedTicket();
+      fetchLiveEvent();
+      // Keep session_id in URL so user can reload their ticket safely!
+    } catch (err) {
+      document.getElementById('sheet-title').textContent = dict.sheet_title;
+      document.getElementById('success-msg').textContent = dict.err_order;
+    }
+  }
+
   function exportTicketPng() {
-    const t = checkout.lastTicket;
+    const t = checkout.issuedTickets[checkout.activeTicketIdx];
     if (!t) return;
     const dict = I18N[currentLang];
     const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
+    const tierName = t.tier === 'early_bird' ? dict.tier_early_name : dict.tier_student_name;
 
     const c = document.createElement('canvas');
     c.width = 900;
@@ -545,76 +702,52 @@
 
       ctx.fillStyle = '#a4ecfc';
       ctx.font = '600 22px monospace';
-      ctx.fillText('GÖTTINGEN // 51.5413° N', 238, 206);
+      ctx.fillText('MONO × EINSB · GÖTTINGEN', 238, 206);
 
       ctx.fillStyle = 'rgba(234, 54, 79, 0.9)';
       ctx.beginPath();
-      ctx.roundRect(96, 290, 340, 52, 26);
+      ctx.roundRect(96, 286, 400, 52, 26);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 22px monospace';
-      ctx.fillText(t.tierName.toLocaleUpperCase(locale), 124, 324);
+      ctx.font = '700 21px monospace';
+      ctx.fillText(tierName.toLocaleUpperCase(locale), 124, 320);
 
       ctx.fillStyle = '#f5f7fb';
-      ctx.font = '800 62px sans-serif';
-      ctx.fillText(dict.ev.vol, 96, 445);
-      ctx.fillText(dict.ev.title, 96, 520);
+      ctx.font = '800 52px sans-serif';
+      ctx.fillText('mono01 studentenparty', 96, 445);
 
       ctx.strokeStyle = 'rgba(255,255,255,0.22)';
       ctx.setLineDash([10, 10]);
       ctx.beginPath();
-      ctx.moveTo(96, 585);
-      ctx.lineTo(804, 585);
+      ctx.moveTo(96, 515);
+      ctx.lineTo(804, 515);
       ctx.stroke();
       ctx.setLineDash([]);
 
       ctx.fillStyle = 'rgba(215, 228, 246, 0.6)';
       ctx.font = '600 20px monospace';
-      ctx.fillText(dict.rcpt_name, 96, 650);
-      ctx.fillText(dict.rcpt_qty, 96, 780);
-      ctx.fillText(dict.rcpt_date, 96, 910);
+      ctx.fillText(dict.rcpt_name, 96, 580);
+      ctx.fillText(dict.rcpt_qty, 96, 700);
+      ctx.fillText(dict.rcpt_date, 96, 820);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 38px monospace';
-      ctx.fillText(t.holder.toLocaleUpperCase(locale), 96, 704);
-      ctx.fillText(`${t.qty} × ${formatPrice(t.unitPrice)} (${formatPrice(t.total)})`, 96, 834);
-      ctx.fillText(dict.rcpt_date_val.toLocaleUpperCase(locale), 96, 964);
+      ctx.font = '700 36px monospace';
+      ctx.fillText(t.holderName.toLocaleUpperCase(locale), 96, 632);
+      ctx.fillText(`${t.ticketIndex}/${t.ticketTotal} · ${formatPrice(t.priceEur)}`, 96, 752);
+      ctx.fillText(dict.rcpt_date_val.toLocaleUpperCase(locale), 96, 872);
 
       ctx.fillStyle = '#a4ecfc';
       ctx.font = '700 28px monospace';
-      ctx.fillText(t.code, 96, 1130);
-      ctx.fillStyle = 'rgba(215, 228, 246, 0.72)';
-      ctx.font = '600 19px monospace';
-      ctx.fillText(dict.rcpt_note, 96, 1178);
+      ctx.fillText(t.code, 96, 1110);
+      ctx.fillStyle = 'rgba(215, 228, 246, 0.78)';
+      ctx.font = '600 18px monospace';
+      ctx.fillText(dict.rcpt_note, 96, 1158);
 
-      ctx.fillStyle = '#f5f7fb';
-      ctx.beginPath();
-      ctx.roundRect(654, 1044, 150, 150, 16);
-      ctx.fill();
-
-      let h = hashCode(t.code);
-      const cell = 14;
-      for (let r = 0; r < 9; r++) {
-        for (let col = 0; col < 9; col++) {
-          const isF = (r < 3 && col < 3) || (r < 3 && col >= 6) || (r >= 6 && col < 3);
-          let on = false;
-          if (isF) {
-            const lr = r < 3 ? r : r - 6;
-            const lc = col < 3 ? col : col - 6;
-            on = !(lr === 1 && lc === 1);
-          } else {
-            h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
-            on = (h & 3) !== 0;
-          }
-          if (on) {
-            ctx.fillStyle = '#03060e';
-            ctx.fillRect(666 + col * cell, 1056 + r * cell, 12, 12);
-          }
-        }
-      }
+      // Draw REAL scannable ISO/IEC 18004 QR code (260x260px for instant club door scanning!)
+      drawRealQrOnCanvas(ctx, t.qrPayload, 550, 945, 260);
 
       const link = document.createElement('a');
-      link.download = `MONO-01-TICKET-${t.code}.png`;
+      link.download = `MONO01-${t.code}.png`;
       link.href = c.toDataURL('image/png');
       link.click();
       showToast(dict.toast_ticket_saved);
@@ -628,7 +761,7 @@
   }
 
   /* ========================================================================
-     7. CONTROLS & LANGUAGE SWITCHER
+     8. CONTROLS & LANGUAGE SWITCHER
      ======================================================================== */
   function applyLanguage(lang) {
     currentLang = lang;
@@ -653,6 +786,7 @@
     renderMarquee();
     renderEventCard();
     renderTicketOptions();
+    if (checkout.issuedTickets.length) renderActiveIssuedTicket();
   }
 
   function initControls() {
@@ -679,55 +813,72 @@
       updateCheckoutTotal();
     });
 
-    document.getElementById('ticket-form').addEventListener('submit', (e) => {
+    document.getElementById('ticket-prev').addEventListener('click', () => {
+      if (!checkout.issuedTickets.length) return;
+      checkout.activeTicketIdx = (checkout.activeTicketIdx - 1 + checkout.issuedTickets.length) % checkout.issuedTickets.length;
+      renderActiveIssuedTicket();
+    });
+
+    document.getElementById('ticket-next').addEventListener('click', () => {
+      if (!checkout.issuedTickets.length) return;
+      checkout.activeTicketIdx = (checkout.activeTicketIdx + 1) % checkout.issuedTickets.length;
+      renderActiveIssuedTicket();
+    });
+
+    // Real Stripe Checkout Submit
+    document.getElementById('ticket-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (checkout.submitting) return;
       const name = document.getElementById('buyer-name').value.trim();
       const email = document.getElementById('buyer-email').value.trim();
       if (!name || !email) return;
 
       const dict = I18N[currentLang];
-      const tier = dict.tiers[checkout.tierIdx] || dict.tiers[0];
-      const total = tier.price * checkout.qty;
-      const hex = hashCode(`${name}-${email}-${Date.now()}`).toString(16).toUpperCase().slice(0, 4).padStart(4, '0');
-      const code = `MNO-01-${hex}`;
-      const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
+      const submitBtn = document.getElementById('buy-submit-btn');
+      const errBox = document.getElementById('checkout-error');
+      errBox.classList.add('is-hidden');
 
-      checkout.lastTicket = {
-        holder: name,
-        email,
-        tierName: tier.name,
-        qty: checkout.qty,
-        unitPrice: tier.price,
-        total,
-        code
-      };
+      checkout.submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.buy_loading;
 
-      document.getElementById('sheet-title').textContent = dict.sheet_done_title;
-      document.getElementById('success-msg').textContent = dict.success_msg;
-      document.getElementById('receipt-tier').textContent = tier.name.toLocaleUpperCase(locale);
-      document.getElementById('receipt-name').textContent = name;
-      document.getElementById('receipt-qty').textContent = `${checkout.qty} × ${formatPrice(tier.price)}`;
-      document.getElementById('receipt-date').textContent = dict.rcpt_date_val;
-      document.getElementById('receipt-code').textContent = code;
-      document.getElementById('receipt-note').textContent = dict.rcpt_note;
-      document.getElementById('receipt-qr').innerHTML = buildQrSvg(code);
-
-      document.getElementById('ticket-form').reset();
-      checkout.qty = 1;
-      document.getElementById('ticket-form').classList.add('is-hidden');
-      document.getElementById('ticket-success').classList.remove('is-hidden');
+      try {
+        const res = await fetch(`${API_BASE}/api/checkout`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            qty: checkout.qty,
+            lang: currentLang
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.url) {
+          throw new Error(data.detail || data.error || 'CHECKOUT_FAILED');
+        }
+        window.location.href = data.url;
+      } catch (err) {
+        errBox.textContent = `${dict.err_checkout} (${err.message})`;
+        errBox.classList.remove('is-hidden');
+        checkout.submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = dict.buy_confirm;
+      }
     });
 
     document.getElementById('download-ticket-btn').addEventListener('click', exportTicketPng);
   }
 
   /* ========================================================================
-     8. BOOTSTRAP
+     9. BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     applyLanguage('en');
     initControls();
     initScrollChoreography();
     runPreloader();
+    fetchLiveEvent();
+    handleReturnFromStripe();
   });
 })();

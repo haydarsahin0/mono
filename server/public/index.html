@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MONO // Kapı QR Okuyucu</title>
+  <meta name="theme-color" content="#03060e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #03060e;
+      --card: rgba(11, 20, 38, 0.9);
+      --border: rgba(244, 247, 252, 0.14);
+      --ink: #f5f7fb;
+      --muted: rgba(215, 228, 246, 0.62);
+      --cyan: #42c8e8;
+      --green: #16c784;
+      --red: #ea364f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 20% 0%, rgba(66, 200, 232, 0.18), transparent 45%),
+                  radial-gradient(circle at 85% 90%, rgba(234, 54, 79, 0.2), transparent 50%),
+                  var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.12em; }
+    .sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--cyan); text-transform: uppercase; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 48px; padding: 0 20px; border-radius: 999px; border: none; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--ink); color: var(--bg);
+    }
+    .btn--ghost { background: rgba(255,255,255,0.08); color: var(--ink); border: 1px solid var(--border); height: 38px; padding: 0 14px; font-size: 10px; }
+    .btn--crimson { background: var(--red); color: #fff; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .stat__v { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .stat__k { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+    #reader { width: 100%; border-radius: 14px; overflow: hidden; background: #000; min-height: 240px; }
+    .input-row { display: flex; gap: 8px; }
+    .input {
+      flex: 1; height: 46px; padding: 0 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    }
+    .result-banner {
+      border-radius: 18px; padding: 20px; display: none; flex-direction: column; gap: 8px;
+      animation: pop 0.25s ease-out;
+    }
+    .result-banner.is-show { display: flex; }
+    .result-banner--valid { background: rgba(22, 199, 132, 0.2); border: 2px solid var(--green); }
+    .result-banner--used { background: rgba(234, 54, 79, 0.24); border: 2px solid var(--red); }
+    .result-banner--invalid { background: rgba(234, 54, 79, 0.24); border: 2px solid var(--red); }
+    .result-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; }
+    .result-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink); line-height: 1.6; }
+    .scan-list { display: flex; flex-direction: column; gap: 8px; }
+    .scan-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .hidden { display: none !important; }
+    @keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="brand">MONO</div>
+        <div class="sub">KAPI QR OKUYUCU · EINSB</div>
+      </div>
+      <button id="signout-btn" class="btn btn--ghost hidden" type="button">Çıkış</button>
+    </header>
+
+    <!-- Login Card -->
+    <section id="login-card" class="card">
+      <div style="font-size: 18px; font-weight: 700;">Yetkili Girişi</div>
+      <p style="font-size: 14px; color: var(--muted); line-height: 1.5;">
+        Sadece yetkili MONO kapı ekibi QR biletleri okutabilir. Devam etmek için Google hesabınla giriş yap.
+      </p>
+      <button id="signin-btn" class="btn" type="button">Google ile Giriş Yap</button>
+      <p id="auth-error" style="font-size: 12px; color: var(--red); display: none;"></p>
+    </section>
+
+    <!-- Authenticated Scanner Workspace -->
+    <div id="scanner-app" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
+      <!-- Live Stats -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__v" id="st-checked">0</div>
+          <div class="stat__k">Giriş Yaptı</div>
+        </div>
+        <div class="stat">
+          <div class="stat__v" id="st-sold">0</div>
+          <div class="stat__k">Satılan Bilet</div>
+        </div>
+        <div class="stat">
+          <div class="stat__v" id="st-early">0/30</div>
+          <div class="stat__k">Early Bird</div>
+        </div>
+      </div>
+
+      <!-- Instant Scan Result -->
+      <div id="result-banner" class="result-banner" role="alert">
+        <div class="result-title" id="result-title">—</div>
+        <div class="result-meta" id="result-meta">—</div>
+        <button id="resume-btn" class="btn" style="margin-top: 8px; height: 42px;" type="button">Sonraki Bileti Okut</button>
+      </div>
+
+      <!-- Live Camera QR Reader -->
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="sub">KAMERA QR TARAMA</span>
+          <button id="cam-toggle-btn" class="btn btn--ghost" type="button">Kamerayı Başlat</button>
+        </div>
+        <div id="reader"></div>
+
+        <form id="manual-form" class="input-row">
+          <input id="manual-code" class="input" type="text" placeholder="MNO1-XXXXXXXX" autocomplete="off" />
+          <button class="btn btn--crimson" type="submit" style="height: 46px; padding: 0 18px;">Kontrol</button>
+        </form>
+      </section>
+
+      <!-- Recent Scans -->
+      <section class="card">
+        <span class="sub">SON GİRİŞLER</span>
+        <div id="recent-list" class="scan-list">
+          <span style="font-size: 12px; color: var(--muted);">Henüz giriş yapılmadı.</span>
+        </div>
+      </section>
+
+      <!-- Owner-only Staff Management -->
+      <section id="staff-card" class="card hidden">
+        <span class="sub">KAPI EKİBİ YÖNETİMİ (SADECE YÖNETİCİ)</span>
+        <form id="staff-form" class="input-row">
+          <input id="staff-email" class="input" type="email" placeholder="ekip@gmail.com" required />
+          <button class="btn" type="submit" style="height: 46px; padding: 0 16px;">Ekle</button>
+        </form>
+        <div id="staff-list" class="scan-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.5.0/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.5.0/firebase-auth.js';
+
+    let auth = null;
+    let currentUser = null;
+    let qrScanner = null;
+    let camRunning = false;
+    let scanLocked = false;
+
+    const loginCard = document.getElementById('login-card');
+    const scannerApp = document.getElementById('scanner-app');
+    const signoutBtn = document.getElementById('signout-btn');
+    const authError = document.getElementById('auth-error');
+    const resultBanner = document.getElementById('result-banner');
+    const resultTitle = document.getElementById('result-title');
+    const resultMeta = document.getElementById('result-meta');
+
+    async function authFetch(url, opts = {}) {
+      const token = await currentUser.getIdToken();
+      const res = await fetch(url, {
+        ...opts,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+          ...(opts.headers || {})
+        }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP_${res.status}`);
+      return data;
+    }
+
+    async function refreshStats() {
+      const data = await authFetch('/api/scanner/stats');
+      document.getElementById('st-checked').textContent = String(data.checkedIn);
+      document.getElementById('st-sold').textContent = String(data.totalSold);
+      document.getElementById('st-early').textContent = `${data.earlyBirdSold}/${data.earlyBirdLimit}`;
+
+      const recentEl = document.getElementById('recent-list');
+      if (!data.recentScans.length) {
+        recentEl.innerHTML = '<span style="font-size: 12px; color: var(--muted);">Henüz giriş yapılmadı.</span>';
+      } else {
+        recentEl.innerHTML = data.recentScans.map((s) => {
+          const time = s.scannedAt ? new Date(s.scannedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+          return `<div class="scan-row"><span>${s.holderName} · ${s.code}</span><span style="color: var(--green);">${time}</span></div>`;
+        }).join('');
+      }
+
+      const staffCard = document.getElementById('staff-card');
+      if (data.isOwner) {
+        staffCard.classList.remove('hidden');
+        document.getElementById('staff-list').innerHTML = data.staffEmails.map((em) => `
+          <div class="scan-row">
+            <span>${em}</span>
+            ${em !== data.currentUser ? `<button type="button" class="btn btn--ghost" data-remove="${em}" style="height:28px;padding:0 10px;">Sil</button>` : '<span style="color:var(--cyan);">Yönetici</span>'}
+          </div>
+        `).join('');
+        staffCard.querySelectorAll('[data-remove]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await authFetch('/api/scanner/staff', {
+              method: 'POST',
+              body: JSON.stringify({ email: btn.getAttribute('data-remove'), action: 'remove' })
+            });
+            refreshStats();
+          });
+        });
+      }
+    }
+
+    async function verifyTicket(payload) {
+      if (scanLocked) return;
+      scanLocked = true;
+      try {
+        const res = await authFetch('/api/scanner/verify', {
+          method: 'POST',
+          body: JSON.stringify({ qrPayload: payload })
+        });
+        resultBanner.className = 'result-banner is-show';
+
+        if (res.result === 'VALID') {
+          resultBanner.classList.add('result-banner--valid');
+          resultTitle.textContent = 'GEÇERLİ BİLET ✓';
+          const tierTxt = res.ticket.tier === 'early_bird' ? 'Early Bird (7 €)' : 'Öğrenci Tarifesi (8 €)';
+          resultMeta.innerHTML =
+            `<strong>${res.ticket.holderName}</strong> (${res.ticket.ticketIndex}/${res.ticket.ticketTotal})<br/>` +
+            `Kod: ${res.ticket.code} · ${tierTxt}<br/>` +
+            `<span style="color: var(--cyan);">GİRİŞTE 1 SHOT ÜCRETSİZ</span>`;
+          if (navigator.vibrate) navigator.vibrate(120);
+        } else if (res.result === 'ALREADY_USED') {
+          resultBanner.classList.add('result-banner--used');
+          resultTitle.textContent = 'DAHA ÖNCE KULLANILDI ✕';
+          const when = res.ticket.scannedAt ? new Date(res.ticket.scannedAt).toLocaleTimeString('de-DE') : '—';
+          resultMeta.innerHTML =
+            `<strong>${res.ticket.holderName}</strong> · ${res.ticket.code}<br/>` +
+            `Okutulma: ${when} (${res.ticket.scannedBy || 'ekip'})`;
+          if (navigator.vibrate) navigator.vibrate([120, 80, 180]);
+        } else {
+          resultBanner.classList.add('result-banner--invalid');
+          resultTitle.textContent = 'GEÇERSİZ / SAHTE ✕';
+          resultMeta.textContent = `Bu QR kodu sistemde bulunamadı (${res.reason || 'INVALID'}).`;
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        }
+
+        refreshStats();
+      } catch (err) {
+        resultBanner.className = 'result-banner is-show result-banner--invalid';
+        resultTitle.textContent = 'HATA';
+        resultMeta.textContent = err.message;
+      }
+    }
+
+    document.getElementById('resume-btn').addEventListener('click', () => {
+      resultBanner.classList.remove('is-show');
+      scanLocked = false;
+    });
+
+    document.getElementById('manual-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('manual-code');
+      const val = input.value.trim();
+      if (!val) return;
+      scanLocked = false;
+      verifyTicket(val);
+      input.value = '';
+    });
+
+    document.getElementById('staff-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('staff-email');
+      const email = input.value.trim();
+      if (!email) return;
+      await authFetch('/api/scanner/staff', {
+        method: 'POST',
+        body: JSON.stringify({ email, action: 'add' })
+      });
+      input.value = '';
+      refreshStats();
+    });
+
+    document.getElementById('cam-toggle-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('cam-toggle-btn');
+      if (camRunning && qrScanner) {
+        await qrScanner.stop();
+        camRunning = false;
+        btn.textContent = 'Kamerayı Başlat';
+        return;
+      }
+      qrScanner = new Html5Qrcode('reader');
+      try {
+        await qrScanner.start(
+          { facingMode: 'environment' },
+          { fps: 12, qrbox: { width: 240, height: 240 } },
+          (decodedText) => verifyTicket(decodedText),
+          () => {}
+        );
+        camRunning = true;
+        btn.textContent = 'Kamerayı Durdur';
+      } catch (err) {
+        alert('Kamera açılamadı: ' + err.message);
+      }
+    });
+
+    async function boot() {
+      const cfg = await (await fetch('/api/scanner/config')).json();
+      const app = initializeApp(cfg);
+      auth = getAuth(app);
+      const provider = new GoogleAuthProvider();
+
+      document.getElementById('signin-btn').addEventListener('click', async () => {
+        authError.style.display = 'none';
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          authError.textContent = err.message;
+          authError.style.display = 'block';
+        }
+      });
+
+      signoutBtn.addEventListener('click', () => signOut(auth));
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        if (!user) {
+          loginCard.classList.remove('hidden');
+          scannerApp.classList.add('hidden');
+          signoutBtn.classList.add('hidden');
+          return;
+        }
+        try {
+          await refreshStats();
+          loginCard.classList.add('hidden');
+          scannerApp.classList.remove('hidden');
+          signoutBtn.classList.remove('hidden');
+        } catch (err) {
+          authError.textContent = err.message === 'FORBIDDEN_NOT_STAFF'
+            ? `Bu hesap (${user.email}) kapı ekibinde yetkili değil.`
+            : err.message;
+          authError.style.display = 'block';
+          await signOut(auth);
+        }
+      });
+    }
+
+    boot();
+  </script>
+</body>
+</html>

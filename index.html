@@ -187,14 +187,21 @@
           <span class="checkout-total-v" id="checkout-total">€8</span>
         </div>
 
+        <div id="checkout-error" class="is-hidden" style="padding: 12px 14px; border-radius: 12px; background: rgba(234, 54, 79, 0.18); border: 1px solid rgba(242, 85, 102, 0.5); font-size: 13px; color: #ffd4db;"></div>
+
         <button type="submit" class="btn btn--crimson" id="buy-submit-btn" style="width: 100%;" data-i18n="buy_confirm">
           Buy Ticket
         </button>
       </form>
 
-      <!-- Step 2: Instant Digital Ticket Confirmation -->
+      <!-- Step 2: Real Paid Digital QR Ticket(s) -->
       <div id="ticket-success" class="is-hidden" style="display: flex; flex-direction: column; gap: 16px;">
         <p style="font-size: 0.94rem; color: var(--ink-secondary); line-height: 1.55;" id="success-msg"></p>
+        <div id="ticket-pager" class="is-hidden" style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+          <button type="button" class="qty-btn" id="ticket-prev" aria-label="Previous">‹</button>
+          <span id="ticket-pager-label" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--cyan-ice);">1 / 1</span>
+          <button type="button" class="qty-btn" id="ticket-next" aria-label="Next">›</button>
+        </div>
 
         <div class="ticket-pass">
           <div class="ticket-pass__top">
@@ -204,7 +211,7 @@
               </span>
               <div class="brand-lockup__text">
                 <span class="brand-lockup__name">MONO 01</span>
-                <span class="brand-lockup__city">GÖTTINGEN</span>
+                <span class="brand-lockup__city">EINSB · GÖTTINGEN</span>
               </div>
             </div>
             <span class="event-status" id="receipt-tier">EARLY BIRD</span>
@@ -216,8 +223,8 @@
               <span class="spec-cell__v" id="receipt-name">—</span>
             </div>
             <div class="spec-cell">
-              <span class="spec-cell__k" data-i18n="rcpt_qty">TICKETS</span>
-              <span class="spec-cell__v" id="receipt-qty">1 × €8</span>
+              <span class="spec-cell__k" data-i18n="rcpt_qty">TICKET</span>
+              <span class="spec-cell__v" id="receipt-qty">1 / 1 · €7</span>
             </div>
             <div class="spec-cell">
               <span class="spec-cell__k" data-i18n="rcpt_date">DATE</span>
@@ -230,8 +237,8 @@
           </div>
 
           <div class="ticket-pass__bottom">
-            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-muted);" id="receipt-note">18+ · GÖTTINGEN</span>
-            <div class="ticket-pass__qr" id="receipt-qr"></div>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-muted);" id="receipt-note">18+ · EINSB GÖTTINGEN</span>
+            <div class="ticket-pass__qr" id="receipt-qr" style="width: 112px; height: 112px; padding: 6px;"></div>
           </div>
         </div>
 
@@ -242,6 +249,7 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="js/shader.js"></script>
   <script src="js/app.js"></script>
 </body>
