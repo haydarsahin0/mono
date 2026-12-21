@@ -205,15 +205,6 @@ a {
   animation: emblemPulse 1.3s ease-in-out infinite alternate;
 }
 
-.preloader__emblem-wrap::before {
-  content: '';
-  position: absolute;
-  inset: -18px;
-  background: radial-gradient(circle at 50% 42%, rgba(200, 238, 255, 0.36) 0%, rgba(66, 200, 232, 0.12) 45%, transparent 72%);
-  filter: blur(18px);
-  pointer-events: none;
-}
-
 .preloader__emblem {
   position: relative;
   width: 100%;
@@ -221,7 +212,6 @@ a {
   object-fit: contain;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 56%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
-  filter: drop-shadow(0 0 22px rgba(164, 236, 252, 0.28));
 }
 
 .preloader__meta {
@@ -427,21 +417,6 @@ main {
   animation: emblemFloat 5.5s ease-in-out infinite alternate;
 }
 
-.hero-emblem::before {
-  content: '';
-  position: absolute;
-  inset: -12% -22% 8%;
-  background: radial-gradient(
-    ellipse at 50% 42%,
-    rgba(220, 245, 255, 0.42) 0%,
-    rgba(96, 208, 238, 0.18) 42%,
-    transparent 74%
-  );
-  filter: blur(24px);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .hero-emblem__img {
   position: relative;
   z-index: 1;
@@ -451,7 +426,6 @@ main {
   object-position: center top;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.42) 78%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 54%, rgba(0, 0, 0, 0.42) 78%, transparent 100%);
-  filter: drop-shadow(0 0 26px rgba(164, 236, 252, 0.28));
   transition: transform 0.6s var(--ease-expo);
 }
 
