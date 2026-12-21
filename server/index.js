@@ -13,6 +13,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { qrToPngBuffer } = require('./qr-png.js');
 
 /* ==========================================================================
    CONFIG
@@ -35,6 +36,9 @@ const MAX_QTY_PER_ORDER = 6;
 const STRIPE_SECRET_KEY = (process.env.STRIPE_SECRET_KEY || '').trim();
 const TICKET_SIGNING_SECRET = (process.env.TICKET_SIGNING_SECRET || '').trim();
 const STRIPE_WEBHOOK_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
+const RESEND_API_KEY = (process.env.RESEND_API_KEY || '').trim();
+const RESEND_FROM = (process.env.RESEND_FROM || 'MONO Göttingen <tickets@monogoe.com>').trim();
+const RESEND_REPLY_TO = (process.env.RESEND_REPLY_TO || OWNER_EMAIL).trim();
 
 const FS_DB_PATH = `projects/${PROJECT_ID}/databases/${DATABASE_ID}`;
 const FS_BASE = `https://firestore.googleapis.com/v1/${FS_DB_PATH}/documents`;
@@ -501,6 +505,8 @@ async function fulfillPaidSession(session) {
     return { order: orderDoc, tickets };
   });
 
+  const emailResult = await ensureOrderEmailSent(result.order, result.tickets);
+
   return {
     paid: true,
     orderId: result.order.orderId,
@@ -508,8 +514,328 @@ async function fulfillPaidSession(session) {
     holderEmail: result.order.holderEmail,
     totalEur: result.order.amountTotalEur,
     totalQty: result.order.totalQty,
+    emailSent: Boolean(emailResult.sent),
     tickets: result.tickets
   };
+}
+
+/* ==========================================================================
+   RESEND TRANSACTIONAL QR TICKET EMAILS (ZERO DEPENDENCIES, IDEMPOTENT)
+   ========================================================================== */
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const EMAIL_COPY = {
+  de: {
+    subject: (qty) => qty > 1
+      ? `Deine ${qty} Tickets für mono01 studentenparty`
+      : 'Dein Ticket für mono01 studentenparty',
+    eyebrow: 'MONO × EINSB · GÖTTINGEN',
+    headline: (qty) => qty > 1 ? 'Deine Tickets sind bereit.' : 'Dein Ticket ist bereit.',
+    intro: (name) => `Hey ${name}, danke für deine Buchung! Zeig diesen QR-Code am Einlass vor — dein 1 Gratis-Shot wartet am Eingang auf dich.`,
+    dateLabel: 'DATUM & ZEIT',
+    dateVal: '30. Jan · 21:00 – 03:00',
+    venueLabel: 'LOCATION',
+    venueVal: 'einsB · Göttingen',
+    perkLabel: 'INKLUSIVE',
+    perkVal: '1 Shot am Einlass gratis',
+    holderLabel: 'NAME',
+    tierEarly: 'Early Bird · 7 €',
+    tierStudent: 'Studierenden-Tarif · 8 €',
+    ticketBadge: (idx, total) => total > 1 ? `TICKET ${idx} / ${total}` : 'EINLASSTICKET',
+    warning: 'Einmalig gültiger QR-Code — bitte nicht öffentlich teilen. Nach dem ersten Scan am Einlass wird das Ticket entwertet.',
+    footer: 'Bis bald auf dem Floor · monogoe.com'
+  },
+  tr: {
+    subject: (qty) => qty > 1
+      ? `mono01 studentenparty için ${qty} biletin hazır`
+      : 'mono01 studentenparty biletin hazır',
+    eyebrow: 'MONO × EINSB · GÖTTINGEN',
+    headline: (qty) => qty > 1 ? 'Biletlerin hazır.' : 'Biletin hazır.',
+    intro: (name) => `Selam ${name}, biletin onaylandı! Kapıda bu QR kodu göstermen yeterli — girişte 1 ücretsiz shot seni bekliyor.`,
+    dateLabel: 'TARİH & SAAT',
+    dateVal: '30 Ocak · 21:00 – 03:00',
+    venueLabel: 'MEKAN',
+    venueVal: 'einsB · Göttingen',
+    perkLabel: 'İKRAM',
+    perkVal: 'Girişte 1 shot ücretsiz',
+    holderLabel: 'AD SOYAD',
+    tierEarly: 'Early Bird · 7 €',
+    tierStudent: 'Öğrenci Tarifesi · 8 €',
+    ticketBadge: (idx, total) => total > 1 ? `BİLET ${idx} / ${total}` : 'GİRİŞ BİLETİ',
+    warning: 'Bu QR kod tek kullanımlıktır — lütfen kimseyle paylaşma. Kapıda okutulduğu anda bilet kullanıldı olarak işaretlenir.',
+    footer: 'Pistte görüşürüz · monogoe.com'
+  },
+  en: {
+    subject: (qty) => qty > 1
+      ? `Your ${qty} tickets for mono01 studentenparty`
+      : 'Your ticket for mono01 studentenparty',
+    eyebrow: 'MONO × EINSB · GÖTTINGEN',
+    headline: (qty) => qty > 1 ? 'Your tickets are ready.' : 'Your ticket is ready.',
+    intro: (name) => `Hey ${name}, thanks for booking! Just show this QR code at the door — your 1 free welcome shot is included at entry.`,
+    dateLabel: 'DATE & TIME',
+    dateVal: '30 Jan · 21:00 – 03:00',
+    venueLabel: 'VENUE',
+    venueVal: 'einsB · Göttingen',
+    perkLabel: 'INCLUDED',
+    perkVal: '1 free shot at entry',
+    holderLabel: 'GUEST',
+    tierEarly: 'Early Bird · €7',
+    tierStudent: 'Student Ticket · €8',
+    ticketBadge: (idx, total) => total > 1 ? `TICKET ${idx} / ${total}` : 'ENTRY PASS',
+    warning: 'Single-use QR code — please do not share publicly. Once scanned at the door, the ticket cannot be reused.',
+    footer: 'See you on the floor · monogoe.com'
+  }
+};
+
+function buildTicketEmail(order, tickets) {
+  const lang = EMAIL_COPY[order.lang] ? order.lang : 'de';
+  const c = EMAIL_COPY[lang];
+  const attachments = [];
+  const ticketCardsHtml = [];
+  const textLines = [
+    `${EVENT_TITLE} (${c.eyebrow})`,
+    '',
+    c.intro(order.holderName || 'Guest'),
+    '',
+    `${c.dateLabel}: ${c.dateVal}`,
+    `${c.venueLabel}: ${c.venueVal}`,
+    `${c.perkLabel}: ${c.perkVal}`,
+    ''
+  ];
+
+  for (let i = 0; i < tickets.length; i++) {
+    const t = tickets[i];
+    const cid = `qr-${t.code}`;
+    const pngBase64 = qrToPngBuffer(t.qrPayload, { scale: 10, quietZone: 4 }).toString('base64');
+    attachments.push({
+      filename: `mono01-${t.code}.png`,
+      content: pngBase64,
+      content_type: 'image/png',
+      content_id: cid
+    });
+
+    const tierLabel = t.tier === 'early_bird' ? c.tierEarly : c.tierStudent;
+    const badge = c.ticketBadge(t.ticketIndex || i + 1, t.ticketTotal || tickets.length);
+
+    textLines.push(`${badge} — ${tierLabel} — Code: ${t.code}`);
+
+    ticketCardsHtml.push(`
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0d1424;border:1px solid #24324d;border-radius:18px;margin-bottom:18px;overflow:hidden;">
+        <tr>
+          <td style="padding:20px 22px 14px 22px;border-bottom:1px dashed #253452;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+              <tr>
+                <td style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.14em;color:#42c8e8;font-weight:700;">
+                  ${escapeHtml(badge)}
+                </td>
+                <td align="right" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13px;font-weight:700;color:#ffffff;">
+                  ${escapeHtml(tierLabel)}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:24px 22px 18px 22px;">
+            <div style="display:inline-block;background:#ffffff;padding:14px;border-radius:14px;">
+              <img src="cid:${escapeHtml(cid)}" width="210" height="210" alt="${escapeHtml(t.code)}" style="display:block;width:210px;height:210px;border:0;" />
+            </div>
+            <div style="margin-top:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;letter-spacing:0.16em;color:#ffffff;font-weight:700;">
+              ${escapeHtml(t.code)}
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:0 22px 20px 22px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#080d18;border-radius:12px;">
+              <tr>
+                <td style="padding:12px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                  <div style="font-size:10px;letter-spacing:0.14em;color:#8fa3c7;text-transform:uppercase;">${escapeHtml(c.holderLabel)}</div>
+                  <div style="font-size:14px;color:#ffffff;font-weight:600;margin-top:2px;">${escapeHtml(t.holderName)}</div>
+                </td>
+                <td align="right" style="padding:12px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+                  <div style="font-size:10px;letter-spacing:0.14em;color:#8fa3c7;text-transform:uppercase;">${escapeHtml(c.perkLabel)}</div>
+                  <div style="font-size:13px;color:#42c8e8;font-weight:600;margin-top:2px;">${escapeHtml(c.perkVal)}</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    `);
+  }
+
+  textLines.push('', c.warning, '', c.footer);
+
+  const html = `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${escapeHtml(c.subject(tickets.length))}</title>
+</head>
+<body style="margin:0;padding:0;background:#050811;color:#f4f7ff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#050811;padding:28px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;">
+          <tr>
+            <td style="padding:6px 4px 20px 4px;">
+              <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:0.2em;color:#42c8e8;font-weight:700;">
+                ${escapeHtml(c.eyebrow)}
+              </div>
+              <h1 style="margin:10px 0 6px 0;font-size:28px;line-height:1.15;color:#ffffff;font-weight:800;letter-spacing:-0.02em;">
+                ${escapeHtml(EVENT_TITLE)}
+              </h1>
+              <div style="font-size:17px;color:#e3ecff;font-weight:600;margin-bottom:10px;">
+                ${escapeHtml(c.headline(tickets.length))}
+              </div>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#a9b8d4;">
+                ${escapeHtml(c.intro(order.holderName || 'Guest'))}
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding-bottom:18px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0d1424;border:1px solid #1e2a42;border-radius:14px;">
+                <tr>
+                  <td width="50%" style="padding:14px 16px;border-right:1px solid #1e2a42;">
+                    <div style="font-size:10px;letter-spacing:0.14em;color:#8fa3c7;">${escapeHtml(c.dateLabel)}</div>
+                    <div style="font-size:14px;color:#ffffff;font-weight:700;margin-top:4px;">${escapeHtml(c.dateVal)}</div>
+                  </td>
+                  <td width="50%" style="padding:14px 16px;">
+                    <div style="font-size:10px;letter-spacing:0.14em;color:#8fa3c7;">${escapeHtml(c.venueLabel)}</div>
+                    <div style="font-size:14px;color:#ffffff;font-weight:700;margin-top:4px;">${escapeHtml(c.venueVal)}</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              ${ticketCardsHtml.join('\n')}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:6px 6px 18px 6px;font-size:12px;line-height:1.55;color:#8fa3c7;">
+              ${escapeHtml(c.warning)}
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:16px 6px 4px 6px;border-top:1px solid #182238;font-size:12px;color:#6c7fa3;">
+              ${escapeHtml(c.footer)}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return {
+    from: RESEND_FROM,
+    to: [order.holderEmail],
+    reply_to: RESEND_REPLY_TO,
+    subject: c.subject(tickets.length),
+    html,
+    text: textLines.join('\n'),
+    attachments
+  };
+}
+
+async function sendResendEmail(payload, idempotencyKey = '') {
+  if (!RESEND_API_KEY) throw new Error('RESEND_NOT_CONFIGURED');
+  const headers = {
+    'Authorization': `Bearer ${RESEND_API_KEY}`,
+    'Content-Type': 'application/json'
+  };
+  if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload)
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (_) {}
+  if (!res.ok) {
+    throw new Error(data?.message || data?.name || `RESEND_HTTP_${res.status}`);
+  }
+  return data;
+}
+
+async function ensureOrderEmailSent(order, tickets) {
+  if (!RESEND_API_KEY || !order?.holderEmail || !Array.isArray(tickets) || !tickets.length) {
+    return { sent: false, status: 'skipped' };
+  }
+  if (order.emailStatus === 'sent') {
+    return { sent: true, status: 'sent', emailId: order.emailId || null };
+  }
+
+  try {
+    const claim = await runFsTransaction(async (tx) => {
+      const fresh = await tx.get('orders', order.orderId);
+      if (!fresh) return { shouldSend: false, alreadySent: false };
+      if (fresh.emailStatus === 'sent') return { shouldSend: false, alreadySent: true };
+
+      if (fresh.emailStatus === 'sending' && fresh.emailAttemptAt) {
+        const elapsedMs = Date.now() - Date.parse(fresh.emailAttemptAt);
+        if (!Number.isNaN(elapsedMs) && elapsedMs < 60000) {
+          return { shouldSend: false, alreadySent: false, inProgress: true };
+        }
+      }
+
+      const nowIso = new Date().toISOString();
+      tx.set('orders', order.orderId, {
+        ...fresh,
+        emailStatus: 'sending',
+        emailAttemptAt: nowIso
+      });
+      return { shouldSend: true, orderDoc: fresh };
+    });
+
+    if (claim.alreadySent) return { sent: true, status: 'sent' };
+    if (!claim.shouldSend) return { sent: false, status: 'in_progress' };
+
+    const emailPayload = buildTicketEmail(claim.orderDoc || order, tickets);
+    const resp = await sendResendEmail(emailPayload, `mono-order-${order.orderId}`);
+
+    await runFsTransaction(async (tx) => {
+      const fresh = await tx.get('orders', order.orderId);
+      if (!fresh) return;
+      tx.set('orders', order.orderId, {
+        ...fresh,
+        emailStatus: 'sent',
+        emailId: resp?.id || null,
+        emailSentAt: new Date().toISOString(),
+        emailError: null
+      });
+    });
+
+    console.log(`Ticket email sent via Resend (order=${order.orderId}, id=${resp?.id || 'ok'})`);
+    return { sent: true, status: 'sent', emailId: resp?.id || null };
+  } catch (err) {
+    console.error(`Resend email failed for order ${order.orderId}:`, err.message);
+    await runFsTransaction(async (tx) => {
+      const fresh = await tx.get('orders', order.orderId);
+      if (!fresh || fresh.emailStatus === 'sent') return;
+      tx.set('orders', order.orderId, {
+        ...fresh,
+        emailStatus: 'failed',
+        emailError: String(err.message || 'SEND_FAILED').slice(0, 240)
+      });
+    }).catch(() => {});
+    return { sent: false, status: 'failed', error: err.message };
+  }
 }
 
 async function getAllowedStaffEmails() {
@@ -611,7 +937,9 @@ const server = http.createServer(async (req, res) => {
         stripeConfigured: Boolean(STRIPE_SECRET_KEY),
         stripeMode: STRIPE_SECRET_KEY.startsWith('sk_live_')
           ? 'live'
-          : (STRIPE_SECRET_KEY.startsWith('sk_test_') ? 'test' : 'unknown')
+          : (STRIPE_SECRET_KEY.startsWith('sk_test_') ? 'test' : 'unknown'),
+        emailConfigured: Boolean(RESEND_API_KEY),
+        emailFrom: RESEND_FROM
       });
     }
 

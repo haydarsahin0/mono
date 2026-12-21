@@ -74,6 +74,7 @@
       err_order: 'Could not verify your ticket yet. Please refresh in a moment.',
       canceled_toast: 'PAYMENT CANCELED',
       success_msg: 'Payment confirmed! Show this single-use QR code at the einsB entrance. Save it to your phone now.',
+      success_msg_emailed: (email) => `Payment confirmed! Your QR ticket has also been emailed to ${email}. Show it at the einsB entrance.`,
       rcpt_name: 'NAME',
       rcpt_qty: 'TICKET',
       rcpt_date: 'DATE',
@@ -143,6 +144,7 @@
       err_order: 'Ticket wird noch geprüft. Bitte lade die Seite kurz neu.',
       canceled_toast: 'ZAHLUNG ABGEBROCHEN',
       success_msg: 'Zahlung bestätigt! Zeige diesen einmaligen QR-Code am einsB-Einlass und speichere ihn direkt auf deinem Handy.',
+      success_msg_emailed: (email) => `Zahlung bestätigt! Dein QR-Ticket wurde auch per E-Mail an ${email} gesendet. Zeige es einfach am einsB-Einlass vor.`,
       rcpt_name: 'NAME',
       rcpt_qty: 'TICKET',
       rcpt_date: 'DATUM',
@@ -212,6 +214,7 @@
       err_order: 'Biletin henüz doğrulanamadı. Lütfen birkaç saniye sonra yenile.',
       canceled_toast: 'ÖDEME İPTAL EDİLDİ',
       success_msg: 'Ödemen onaylandı! Bu tek kullanımlık QR kodu einsB girişinde göster ve hemen telefonuna kaydet.',
+      success_msg_emailed: (email) => `Ödemen onaylandı! QR biletin ${email} adresine de gönderildi. einsB girişinde göstermen yeterli.`,
       rcpt_name: 'AD SOYAD',
       rcpt_qty: 'BİLET',
       rcpt_date: 'TARİH',
@@ -585,7 +588,9 @@
 
     document.getElementById('sheet-eyebrow').textContent = dict.sheet_eyebrow;
     document.getElementById('sheet-title').textContent = dict.sheet_done_title;
-    document.getElementById('success-msg').textContent = dict.success_msg;
+    document.getElementById('success-msg').textContent = (checkout.emailSent && checkout.holderEmail)
+      ? dict.success_msg_emailed(checkout.holderEmail)
+      : dict.success_msg;
     document.getElementById('receipt-tier').textContent = tierName.toLocaleUpperCase(locale);
     document.getElementById('receipt-name').textContent = t.holderName;
     document.getElementById('receipt-qty').textContent = `${t.ticketIndex}/${t.ticketTotal} · ${formatPrice(t.priceEur)}`;
@@ -633,6 +638,8 @@
       }
       checkout.issuedTickets = data.tickets;
       checkout.activeTicketIdx = 0;
+      checkout.emailSent = Boolean(data.emailSent);
+      checkout.holderEmail = data.holderEmail || '';
       renderActiveIssuedTicket();
       fetchLiveEvent();
       // Keep session_id in URL so user can reload their ticket safely!
