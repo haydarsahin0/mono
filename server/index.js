@@ -595,8 +595,8 @@ const EMAIL_COPY = {
 };
 
 function buildTicketEmail(order, tickets) {
-  const lang = EMAIL_COPY[order.lang] ? order.lang : 'de';
-  const c = EMAIL_COPY[lang];
+  const lang = 'en';
+  const c = EMAIL_COPY.en;
   const attachments = [];
   const ticketCardsHtml = [];
   const textLines = [
