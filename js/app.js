@@ -19,27 +19,27 @@
       hero_foot_left: 'MONO 01 // GÖTTINGEN',
       hero_foot_right: 'Upcoming Event ↓',
       marquee: [
-        'MONO GÖTTINGEN',
-        'FIRST PARTY COMING SOON',
+        'MONO01 STUDENTENPARTY',
+        'MONO × EINSB · GÖTTINGEN',
+        'JAN 30 · 21:00 – 03:00',
         '1 FREE SHOT AT ENTRY',
-        'STUDENT NIGHTS',
-        'GÖTTINGEN AFTER DARK',
+        'STUDENT NIGHTS GÖTTINGEN',
         'LIMITED TICKETS'
       ],
       ev_eyebrow: 'UPCOMING EVENT',
-      ev_heading: 'Our First Party Is Coming Soon.',
+      ev_heading: 'Our First Party.',
       ev: {
         vol: 'MONO 01',
-        status: 'COMING SOON',
-        dateBadge: 'DATE SOON',
+        status: 'JAN 30',
+        dateBadge: '21:00 – 03:00',
         perkBadge: '1 FREE SHOT',
-        kicker: 'FIRST EDITION · GÖTTINGEN',
-        title: 'OPENING NIGHT',
-        desc: 'Our very first student party in Göttingen. Immersive atmosphere, unforgettable energy, and 1 free shot at entry.',
-        when_k: 'DATE',
-        when_v: 'Coming very soon',
+        kicker: 'MONO × EINSB · GÖTTINGEN',
+        title: 'mono01 studentenparty',
+        desc: 'Our very first student party in Göttingen together with einsB. Immersive atmosphere, unforgettable energy, and 1 free shot at entry.',
+        when_k: 'DATE & TIME',
+        when_v: 'Jan 30 · 21:00 – 03:00',
         where_k: 'LOCATION',
-        where_v: 'Göttingen',
+        where_v: 'einsB · Göttingen',
         entry_k: 'ENTRY',
         entry_v: '18+ · Student ID',
         perk_k: 'INCLUDED',
@@ -48,7 +48,7 @@
         price_val: '€8',
         buy_btn: 'Buy Ticket'
       },
-      sheet_eyebrow: 'MONO 01 · GÖTTINGEN',
+      sheet_eyebrow: 'MONO × EINSB · JAN 30',
       sheet_title: 'Buy Tickets',
       sheet_done_title: 'Ticket Ready',
       tiers: [
@@ -63,13 +63,13 @@
       buyer_email_ph: 'name@stud.uni-goettingen.de',
       total_label: 'Total',
       buy_confirm: 'Get Ticket',
-      success_msg: 'Your ticket is ready! Save it to your phone — we will also email you as soon as the exact date and doors open.',
+      success_msg: 'Your ticket for mono01 studentenparty at einsB is ready! Save it to your phone for quick entry.',
       rcpt_name: 'NAME',
       rcpt_qty: 'TICKETS',
       rcpt_date: 'DATE',
-      rcpt_date_val: 'Coming soon',
+      rcpt_date_val: 'Jan 30 · 21:00 – 03:00',
       rcpt_code: 'TICKET CODE',
-      rcpt_note: '18+ · 1 FREE SHOT AT ENTRY · GÖTTINGEN',
+      rcpt_note: 'EINSB GÖTTINGEN · 1 FREE SHOT · 18+',
       btn_save_ticket: 'Download Ticket (PNG)',
       toast_ticket_saved: 'TICKET DOWNLOADED'
     },
@@ -81,27 +81,27 @@
       hero_foot_left: 'MONO 01 // GÖTTINGEN',
       hero_foot_right: 'Nächstes Event ↓',
       marquee: [
-        'MONO GÖTTINGEN',
-        'ERSTE PARTY KOMMT BALD',
+        'MONO01 STUDENTENPARTY',
+        'MONO × EINSB · GÖTTINGEN',
+        '30. JANUAR · 21:00 – 03:00',
         '1 SHOT AM EINLASS GRATIS',
-        'STUDIERENDEN-NÄCHTE',
-        'GÖTTINGEN BEI NACHT',
+        'STUDIERENDEN-NÄCHTE GÖTTINGEN',
         'LIMITIERTE TICKETS'
       ],
       ev_eyebrow: 'NÄCHSTES EVENT',
-      ev_heading: 'Unsere erste Party kommt bald.',
+      ev_heading: 'Unsere erste Party.',
       ev: {
         vol: 'MONO 01',
-        status: 'SEHR BALD',
-        dateBadge: 'DATUM BALD',
+        status: '30. JAN',
+        dateBadge: '21:00 – 03:00',
         perkBadge: '1 SHOT GRATIS',
-        kicker: 'ERSTE AUSGABE · GÖTTINGEN',
-        title: 'ERSTE NACHT',
-        desc: 'Unsere allererste Studierenden-Party in Göttingen. Besondere Atmosphäre, starkes Licht und 1 Gratis-Shot direkt am Einlass.',
-        when_k: 'DATUM',
-        when_v: 'Sehr bald',
+        kicker: 'MONO × EINSB · GÖTTINGEN',
+        title: 'mono01 studentenparty',
+        desc: 'Unsere allererste Studierenden-Party in Göttingen gemeinsam mit dem einsB. Besondere Atmosphäre, starkes Licht und 1 Gratis-Shot direkt am Einlass.',
+        when_k: 'DATUM & ZEIT',
+        when_v: '30. Jan · 21:00 – 03:00',
         where_k: 'ORT',
-        where_v: 'Göttingen',
+        where_v: 'einsB · Göttingen',
         entry_k: 'EINLASS',
         entry_v: 'Ab 18 · Studi-Ausweis',
         perk_k: 'INKLUSIVE',
@@ -110,7 +110,7 @@
         price_val: '8 €',
         buy_btn: 'Ticket kaufen'
       },
-      sheet_eyebrow: 'MONO 01 · GÖTTINGEN',
+      sheet_eyebrow: 'MONO × EINSB · 30. JANUAR',
       sheet_title: 'Tickets kaufen',
       sheet_done_title: 'Ticket bereit',
       tiers: [
@@ -125,13 +125,13 @@
       buyer_email_ph: 'name@stud.uni-goettingen.de',
       total_label: 'Gesamt',
       buy_confirm: 'Ticket sichern',
-      success_msg: 'Dein Ticket ist fertig! Speichere es direkt auf deinem Handy – wir informieren dich per E-Mail, sobald Datum und Ort feststehen.',
+      success_msg: 'Dein Ticket für die mono01 studentenparty im einsB ist fertig! Speichere es direkt auf deinem Handy.',
       rcpt_name: 'NAME',
       rcpt_qty: 'TICKETS',
       rcpt_date: 'DATUM',
-      rcpt_date_val: 'Sehr bald',
+      rcpt_date_val: '30. Jan · 21:00 – 03:00',
       rcpt_code: 'TICKET-CODE',
-      rcpt_note: 'AB 18 · 1 SHOT GRATIS · GÖTTINGEN',
+      rcpt_note: 'EINSB GÖTTINGEN · 1 SHOT GRATIS · AB 18',
       btn_save_ticket: 'Ticket speichern (PNG)',
       toast_ticket_saved: 'TICKET GESPEICHERT'
     },
@@ -143,27 +143,27 @@
       hero_foot_left: 'MONO 01 // GÖTTİNGEN',
       hero_foot_right: 'Yaklaşan Etkinlik ↓',
       marquee: [
-        'MONO GÖTTİNGEN',
-        'İLK PARTİMİZ ÇOK YAKINDA',
+        'MONO01 STUDENTENPARTY',
+        'MONO × EINSB · GÖTTİNGEN',
+        '30 OCAK · 21:00 – 03:00',
         'GİRİŞTE 1 SHOT ÜCRETSİZ',
-        'ÖĞRENCİ GECELERİ',
-        'GECE YARISI GÖTTİNGEN',
+        'GÖTTİNGEN ÖĞRENCİ GECELERİ',
         'SINIRLI BİLET'
       ],
       ev_eyebrow: 'YAKLAŞAN ETKİNLİK',
-      ev_heading: 'İlk Partimiz Çok Yakında.',
+      ev_heading: 'İlk Partimiz.',
       ev: {
         vol: 'MONO 01',
-        status: 'ÇOK YAKINDA',
-        dateBadge: 'TARİH YAKINDA',
+        status: '30 OCAK',
+        dateBadge: '21:00 – 03:00',
         perkBadge: '1 SHOT ÜCRETSİZ',
-        kicker: 'İLK GECE · GÖTTİNGEN',
-        title: 'AÇILIŞ GECESİ',
-        desc: 'Göttingen’deki ilk öğrenci partimiz. Etkileyici ışık atmosferi, unutulmaz bir gece ve girişte 1 shot ücretsiz.',
-        when_k: 'TARİH',
-        when_v: 'Çok yakında',
-        where_k: 'KONUM',
-        where_v: 'Göttingen',
+        kicker: 'MONO × EINSB · GÖTTİNGEN',
+        title: 'mono01 studentenparty',
+        desc: 'einsB iş birliğiyle Göttingen’deki ilk öğrenci partimiz. Etkileyici ışık atmosferi, unutulmaz bir gece ve girişte 1 shot ücretsiz.',
+        when_k: 'TARİH VE SAAT',
+        when_v: '30 Ocak · 21:00 – 03:00',
+        where_k: 'MEKAN',
+        where_v: 'einsB · Göttingen',
         entry_k: 'GİRİŞ',
         entry_v: '18+ · Öğrenci Kimliği',
         perk_k: 'İKRAM',
@@ -172,7 +172,7 @@
         price_val: '8 €’dan',
         buy_btn: 'Bilet Al'
       },
-      sheet_eyebrow: 'MONO 01 · GÖTTİNGEN',
+      sheet_eyebrow: 'MONO × EINSB · 30 OCAK',
       sheet_title: 'Bilet Al',
       sheet_done_title: 'Biletin Hazır',
       tiers: [
@@ -187,13 +187,13 @@
       buyer_email_ph: 'isim@stud.uni-goettingen.de',
       total_label: 'Toplam',
       buy_confirm: 'Bileti Al',
-      success_msg: 'Biletin hazır! Telefonuna kaydedebilirsin — kesin tarih ve mekan açıklandığında e-posta ile de haber vereceğiz.',
+      success_msg: 'einsB’deki mono01 studentenparty biletin hazır! Hızlı giriş için telefonuna kaydedebilirsin.',
       rcpt_name: 'AD SOYAD',
       rcpt_qty: 'BİLET',
       rcpt_date: 'TARİH',
-      rcpt_date_val: 'Çok yakında',
+      rcpt_date_val: '30 Ocak · 21:00 – 03:00',
       rcpt_code: 'BİLET KODU',
-      rcpt_note: '18+ · GİRİŞTE 1 SHOT ÜCRETSİZ · GÖTTİNGEN',
+      rcpt_note: 'EINSB GÖTTİNGEN · 1 SHOT ÜCRETSİZ · 18+',
       btn_save_ticket: 'Bileti İndir (PNG)',
       toast_ticket_saved: 'BİLET İNDİRİLDİ'
     }
@@ -386,14 +386,10 @@
     wrap.innerHTML = `
       <article class="featured-event">
         <div class="featured-event__media">
-          <img class="featured-event__img" src="assets/event-thermal.jpg" alt="MONO 01 — ${ev.title}" />
+          <img class="featured-event__img" src="assets/mono01-poster.jpg" alt="mono01 studentenparty — mono × einsB Göttingen" />
           <div class="featured-event__scrim"></div>
-          <div class="featured-event__top">
-            <span class="event-vol">${ev.vol}</span>
-            <span class="event-status">${ev.status}</span>
-          </div>
           <div class="featured-event__overlay-foot">
-            <span class="event-date">${ev.dateBadge}</span>
+            <span class="event-date">${ev.status}</span>
             <span class="event-perk">${ev.perkBadge}</span>
           </div>
         </div>
