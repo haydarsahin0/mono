@@ -242,7 +242,23 @@ async function fsQueryUsedTickets() {
             value: { stringValue: 'used' }
           }
         },
-        limit: 30
+        limit: 500
+      }
+    })
+  });
+  if (!r.ok || !Array.isArray(r.data)) return [];
+  return r.data
+    .filter((row) => row.document && row.document.fields)
+    .map((row) => fromFsFields(row.document.fields));
+}
+
+async function fsListAllTickets(limit = 500) {
+  const r = await fsFetch(':runQuery', {
+    method: 'POST',
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'tickets' }],
+        limit
       }
     })
   });
@@ -1185,6 +1201,69 @@ const server = http.createServer(async (req, res) => {
       }
       await fsSetDoc('config', 'staff', { emails: updated, updatedAt: new Date().toISOString() });
       return sendJson(res, 200, { staffEmails: [OWNER_EMAIL, ...updated] });
+    }
+
+    // 9b. Door Staff Guest Search (Name / Email / Code)
+    if (req.method === 'GET' && pathname === '/api/scanner/search') {
+      const authRes = await authenticateStaff(req);
+      if (authRes.error) return sendJson(res, authRes.status, { error: authRes.error });
+
+      const q = String(url.searchParams.get('q') || '').trim().toLowerCase();
+      if (q.length < 2) return sendJson(res, 200, { results: [] });
+
+      const allTickets = await fsListAllTickets(500);
+      const matches = allTickets
+        .filter((t) =>
+          String(t.holderName || '').toLowerCase().includes(q) ||
+          String(t.holderEmail || '').toLowerCase().includes(q) ||
+          String(t.code || '').toLowerCase().includes(q)
+        )
+        .sort((a, b) => {
+          if (a.status !== b.status) return a.status === 'valid' ? -1 : 1;
+          return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+        })
+        .slice(0, 20)
+        .map((t) => ({
+          code: t.code,
+          holderName: t.holderName,
+          holderEmail: t.holderEmail,
+          tier: t.tier,
+          status: t.status,
+          ticketIndex: t.ticketIndex,
+          ticketTotal: t.ticketTotal,
+          scannedAt: t.scannedAt || null
+        }));
+
+      return sendJson(res, 200, { results: matches });
+    }
+
+    // 9c. Door Staff Resend QR Ticket Email (supports fixing typo in email)
+    if (req.method === 'POST' && pathname === '/api/scanner/resend') {
+      const authRes = await authenticateStaff(req);
+      if (authRes.error) return sendJson(res, authRes.status, { error: authRes.error });
+
+      const raw = await readBody(req);
+      const body = JSON.parse(raw || '{}');
+      const code = String(body.code || '').trim().toUpperCase();
+      const overrideEmail = String(body.toEmail || '').trim().toLowerCase();
+      if (!code) return sendJson(res, 400, { error: 'MISSING_CODE' });
+
+      const ticket = await fsGetDoc('tickets', code);
+      if (!ticket) return sendJson(res, 404, { error: 'TICKET_NOT_FOUND' });
+
+      const targetEmail = (overrideEmail && overrideEmail.includes('@'))
+        ? overrideEmail
+        : String(ticket.holderEmail || '').trim().toLowerCase();
+      if (!targetEmail || !targetEmail.includes('@')) {
+        return sendJson(res, 400, { error: 'INVALID_EMAIL' });
+      }
+
+      const payload = buildTicketEmail(
+        { orderId: ticket.orderId || code, holderName: ticket.holderName, holderEmail: targetEmail, lang: 'en' },
+        [ticket]
+      );
+      const resp = await sendResendEmail(payload);
+      return sendJson(res, 200, { ok: true, sentTo: targetEmail, emailId: resp?.id || null });
     }
 
     // 10. Door QR Scanner Web App

@@ -140,8 +140,16 @@
     </a>
 
     <div class="footer__meta">
-      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@MONO.GOETTINGEN</a>
+      <a href="https://instagram.com/monogoettingen" target="_blank" rel="noopener noreferrer">@MONOGOETTINGEN</a>
       <span>© 2026 MONO</span>
+    </div>
+
+    <div class="footer__legal" aria-label="Legal">
+      <button type="button" class="footer__legal-btn" data-legal-tab="imprint" data-i18n="legal_imprint">Legal Notice</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="footer__legal-btn" data-legal-tab="privacy" data-i18n="legal_privacy">Privacy</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" class="footer__legal-btn" data-legal-tab="disclaimer" data-i18n="legal_disclaimer">Disclaimer &amp; Terms</button>
     </div>
   </footer>
 
@@ -246,6 +254,30 @@
           Download Ticket (PNG)
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Legal / Impressum / Privacy / Disclaimer Modal -->
+  <div class="sheet-backdrop" id="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="sheet">
+      <div class="sheet__handle" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <div>
+          <span class="eyebrow">MONO // GÖTTINGEN</span>
+          <h3 class="section-title" id="legal-title" style="font-size: 1.5rem; margin-top: 6px;">Legal</h3>
+        </div>
+        <button type="button" class="sheet__close" id="legal-close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="legal-tabs" role="tablist">
+        <button type="button" class="legal-tab is-active" data-legal-switch="imprint" data-i18n="legal_imprint">Legal Notice</button>
+        <button type="button" class="legal-tab" data-legal-switch="privacy" data-i18n="legal_privacy">Privacy</button>
+        <button type="button" class="legal-tab" data-legal-switch="disclaimer" data-i18n="legal_disclaimer">Disclaimer &amp; Terms</button>
+      </div>
+
+      <div class="legal-body" id="legal-body"></div>
     </div>
   </div>
 

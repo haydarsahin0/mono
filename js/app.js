@@ -82,7 +82,10 @@
       rcpt_code: 'TICKET CODE',
       rcpt_note: 'EINSB GÖTTINGEN · 1 FREE SHOT · 18+',
       btn_save_ticket: 'Download Ticket (PNG)',
-      toast_ticket_saved: 'TICKET DOWNLOADED'
+      toast_ticket_saved: 'TICKET DOWNLOADED',
+      legal_imprint: 'Legal Notice',
+      legal_privacy: 'Privacy',
+      legal_disclaimer: 'Disclaimer & Terms'
     },
 
     de: {
@@ -152,7 +155,10 @@
       rcpt_code: 'TICKET-CODE',
       rcpt_note: 'EINSB GÖTTINGEN · 1 SHOT GRATIS · AB 18',
       btn_save_ticket: 'Ticket speichern (PNG)',
-      toast_ticket_saved: 'TICKET GESPEICHERT'
+      toast_ticket_saved: 'TICKET GESPEICHERT',
+      legal_imprint: 'Impressum',
+      legal_privacy: 'Datenschutz',
+      legal_disclaimer: 'Haftungsausschluss & AGB'
     },
 
     tr: {
@@ -222,7 +228,10 @@
       rcpt_code: 'BİLET KODU',
       rcpt_note: 'EINSB GÖTTİNGEN · 1 SHOT ÜCRETSİZ · 18+',
       btn_save_ticket: 'Bileti İndir (PNG)',
-      toast_ticket_saved: 'BİLET İNDİRİLDİ'
+      toast_ticket_saved: 'BİLET İNDİRİLDİ',
+      legal_imprint: 'Künye (Impressum)',
+      legal_privacy: 'Gizlilik (DSGVO)',
+      legal_disclaimer: 'Sorumluluk Reddi & Şartlar'
     }
   };
 
@@ -875,6 +884,170 @@
     });
 
     document.getElementById('download-ticket-btn').addEventListener('click', exportTicketPng);
+
+    // Legal / Impressum / Privacy / Disclaimer Modal
+    document.querySelectorAll('[data-legal-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => openLegalModal(btn.getAttribute('data-legal-tab')));
+    });
+    document.querySelectorAll('[data-legal-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => renderLegalTab(btn.getAttribute('data-legal-switch')));
+    });
+    document.getElementById('legal-close').addEventListener('click', closeLegalModal);
+    document.getElementById('legal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'legal-backdrop') closeLegalModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTicketSheet();
+        closeLegalModal();
+      }
+    });
+  }
+
+  /* ========================================================================
+     8b. LEGAL / IMPRESSUM / PRIVACY / DISCLAIMER MODAL (EN / DE / TR)
+     ======================================================================== */
+  let activeLegalTab = 'imprint';
+
+  const LEGAL_DOCS = {
+    en: {
+      imprint: {
+        title: 'Legal Notice (Impressum)',
+        html: `
+          <h4>Organizer &amp; Operator (§ 5 DDG)</h4>
+          <p>MONO Göttingen — Student Event &amp; Party Collective<br/>Göttingen, Germany</p>
+          <h4>Contact</h4>
+          <p>Email: tickets@monogoe.com<br/>Instagram: @monogoettingen<br/>Website: https://monogoe.com</p>
+          <h4>Venue Cooperation</h4>
+          <p>Event location for mono01 studentenparty: einsB, Göttingen. Venue operations, bar service, and on-site house rules are carried out by einsB.</p>
+          <h4>Dispute Resolution</h4>
+          <p>We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+        `
+      },
+      privacy: {
+        title: 'Privacy Policy (GDPR)',
+        html: `
+          <h4>Data We Process</h4>
+          <p>When you buy a ticket, we process only the name, email address, ticket quantity, and check-in status required to issue your single-use QR ticket and verify admission at the door (Art. 6(1)(b) GDPR).</p>
+          <h4>Payment &amp; Delivery Providers</h4>
+          <p>Payments are processed securely by Stripe Payments Europe Ltd. (Ireland). We never see or store your card or bank details. Ticket emails are sent via Resend Inc. Ticket records are stored on Google Cloud Firestore in Frankfurt, Germany (europe-west3, EU).</p>
+          <h4>Retention &amp; Your Rights</h4>
+          <p>Ticket records are deleted once statutory retention periods expire. You have the right to access, rectify, or erase your personal data at any time by emailing tickets@monogoe.com.</p>
+        `
+      },
+      disclaimer: {
+        title: 'Disclaimer & Ticket Terms',
+        html: `
+          <h4>Liability Disclaimer</h4>
+          <p>Attendance at MONO events is at the guest's own risk and responsibility. MONO assumes no liability for lost, stolen, or damaged personal items (such as coats, bags, or phones) or for slight negligence. Statutory liability for intent, gross negligence, or injury to life, body, or health remains unaffected under German law.</p>
+          <h4>Admission &amp; House Rules</h4>
+          <p>Entry is strictly 18+ with valid photo ID (and student ID where applicable). The venue (einsB) and security staff retain full house rights (Hausrecht) and may deny entry to visibly intoxicated or disruptive guests without refund.</p>
+          <h4>Tickets &amp; Cancellation</h4>
+          <p>Each QR code is valid for a single entry and must not be shared publicly. Under § 312g Abs. 2 Nr. 9 BGB, there is no statutory 14-day right of withdrawal for dated event tickets. If an event is canceled by the organizer, the ticket price will be refunded via Stripe.</p>
+          <h4>External Links &amp; Content</h4>
+          <p>Despite careful review, we assume no liability for the content of external links (such as Instagram or payment providers). Lineup, schedule, or venue adjustments may occur for organizational reasons.</p>
+        `
+      }
+    },
+    de: {
+      imprint: {
+        title: 'Impressum',
+        html: `
+          <h4>Angaben gemäß § 5 DDG</h4>
+          <p>MONO Göttingen — Studierenden-Party- &amp; Event-Kollektiv<br/>Göttingen, Deutschland</p>
+          <h4>Kontakt</h4>
+          <p>E-Mail: tickets@monogoe.com<br/>Instagram: @monogoettingen<br/>Website: https://monogoe.com</p>
+          <h4>Veranstaltungsort</h4>
+          <p>Location für mono01 studentenparty: einsB, Göttingen. Der Club- und Barbetrieb sowie das Hausrecht vor Ort liegen beim einsB.</p>
+          <h4>Verbraucherstreitbeilegung</h4>
+          <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        `
+      },
+      privacy: {
+        title: 'Datenschutzerklärung (DSGVO)',
+        html: `
+          <h4>Erhobene Daten</h4>
+          <p>Beim Ticketkauf verarbeiten wir ausschließlich Name, E-Mail-Adresse, Ticketanzahl und Einlassstatus zur Erstellung deines einmaligen QR-Tickets und zur Einlasskontrolle (Art. 6 Abs. 1 lit. b DSGVO).</p>
+          <h4>Zahlung, E-Mail &amp; Hosting</h4>
+          <p>Die Zahlungsabwicklung erfolgt über Stripe Payments Europe Ltd. (Irland); Zahlungsdaten werden von uns nicht gespeichert. Der Ticketversand erfolgt per Resend Inc. Ticketdaten werden in Google Cloud Firestore in Frankfurt am Main (europe-west3, EU) gespeichert.</p>
+          <h4>Speicherdauer &amp; Rechte</h4>
+          <p>Daten werden nach Ablauf gesetzlicher Aufbewahrungsfristen gelöscht. Auskunft, Berichtigung oder Löschung kannst du jederzeit per E-Mail an tickets@monogoe.com anfordern.</p>
+        `
+      },
+      disclaimer: {
+        title: 'Haftungsausschluss & Ticketbedingungen',
+        html: `
+          <h4>Haftungsausschluss</h4>
+          <p>Die Teilnahme an MONO-Veranstaltungen erfolgt auf eigene Verantwortung. Für verlorene, gestohlene oder beschädigte persönliche Gegenstände sowie für einfache Fahrlässigkeit wird keine Haftung übernommen. Die gesetzliche Haftung bei Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit bleibt unberührt.</p>
+          <h4>Einlass &amp; Hausrecht</h4>
+          <p>Einlass ausschließlich ab 18 Jahren mit gültigem Lichtbildausweis (sowie ggf. Studierendenausweis). Das Hausrecht liegt beim einsB und dem Sicherheitspersonal; stark alkoholisierten oder störenden Personen kann der Einlass ohne Erstattungsanspruch verweigert werden.</p>
+          <h4>Tickets &amp; Ausschluss des Widerrufsrechts</h4>
+          <p>Jeder QR-Code gilt nur für einen einmaligen Einlass und darf nicht öffentlich geteilt werden. Gemäß § 312g Abs. 2 Nr. 9 BGB besteht bei termingebundenen Veranstaltungstickets kein 14-tägiges Widerrufsrecht. Bei Absage der Veranstaltung durch den Veranstalter wird der Ticketpreis über Stripe erstattet.</p>
+          <h4>Haftung für Inhalte &amp; externe Links</h4>
+          <p>Für Inhalte verlinkter externer Websites (z. B. Instagram oder Zahlungsdienstleister) übernehmen wir keine Haftung. Kurzfristige organisatorische Änderungen bleiben vorbehalten.</p>
+        `
+      }
+    },
+    tr: {
+      imprint: {
+        title: 'Künye (Impressum)',
+        html: `
+          <h4>Organizatör (§ 5 DDG)</h4>
+          <p>MONO Göttingen — Öğrenci Parti ve Etkinlik Kolektifi<br/>Göttingen, Almanya</p>
+          <h4>İletişim</h4>
+          <p>E-posta: tickets@monogoe.com<br/>Instagram: @monogoettingen<br/>Web: https://monogoe.com</p>
+          <h4>Mekan İş Birliği</h4>
+          <p>mono01 studentenparty mekanı: einsB, Göttingen. Mekan işletmesi, bar servisi ve kapı/mekan kuralları (Hausrecht) einsB tarafından yürütülür.</p>
+        `
+      },
+      privacy: {
+        title: 'Gizlilik Politikası (DSGVO)',
+        html: `
+          <h4>İşlenen Veriler</h4>
+          <p>Bilet alımında yalnızca tek kullanımlık QR biletini oluşturmak ve kapıda doğrulamak için gereken ad-soyad, e-posta, bilet adedi ve giriş durumu işlenir (DSGVO Mad. 6/1-b).</p>
+          <h4>Ödeme ve Altyapı Sağlayıcıları</h4>
+          <p>Ödemeler Stripe Payments Europe Ltd. (İrlanda) üzerinden güvenle alınır; kart bilgilerin tarafımızca görülmez ve saklanmaz. Bilet e-postaları Resend üzerinden gönderilir, bilet kayıtları Google Cloud Firestore Frankfurt (europe-west3, AB) sunucularında tutulur.</p>
+          <h4>Hakların</h4>
+          <p>Kişisel verilerine erişim veya silinmesi talebin için dilediğin zaman tickets@monogoe.com adresine yazabilirsin.</p>
+        `
+      },
+      disclaimer: {
+        title: 'Sorumluluk Reddi & Bilet Şartları',
+        html: `
+          <h4>Sorumluluk Reddi (Haftungsausschluss)</h4>
+          <p>MONO etkinliklerine katılım misafirin kendi sorumluluğundadır. Etkinlik sırasında kaybolan, çalınan veya hasar gören kişisel eşyalardan (mont, çanta, telefon vb.) ve hafif ihmal kaynaklı durumlardan organizatör sorumlu tutulamaz. Alman yasaları gereği kasıt, ağır ihmal ve can/sağlık zararına ilişkin yasal sorumluluklar saklıdır.</p>
+          <h4>Giriş ve Mekan Kuralları (18+)</h4>
+          <p>Giriş yalnızca 18 yaş ve üzeri için geçerli kimlik (ve öğrenci tarifesinde öğrenci kimliği) ile yapılır. Mekan kuralları (Hausrecht) einsB ve güvenlik ekibine aittir; aşırı alkollü veya düzeni bozan kişilerin girişi ücret iadesiz reddedilebilir.</p>
+          <h4>Bilet ve İptal Koşulları</h4>
+          <p>Her QR kod yalnızca tek giriş için geçerlidir, başkasıyla paylaşılmamalıdır. Alman Medeni Kanunu (§ 312g Abs. 2 Nr. 9 BGB) gereği belirli tarihli etkinlik biletlerinde 14 günlük cayma hakkı bulunmaz. Etkinlik organizatör tarafından iptal edilirse bilet bedeli Stripe üzerinden iade edilir.</p>
+          <h4>Dış Bağlantılar</h4>
+          <p>Instagram ve ödeme sağlayıcıları gibi dış bağlantıların içeriğinden sorumluluk kabul edilmez; programda zorunlu organizasyonel değişiklik yapılabilir.</p>
+        `
+      }
+    }
+  };
+
+  function renderLegalTab(tab) {
+    activeLegalTab = LEGAL_DOCS[currentLang][tab] ? tab : 'imprint';
+    const doc = LEGAL_DOCS[currentLang][activeLegalTab];
+    document.getElementById('legal-title').textContent = doc.title;
+    document.getElementById('legal-body').innerHTML = doc.html;
+    document.querySelectorAll('[data-legal-switch]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.getAttribute('data-legal-switch') === activeLegalTab);
+    });
+  }
+
+  function openLegalModal(tab) {
+    renderLegalTab(tab || 'imprint');
+    document.getElementById('legal-backdrop').classList.add('is-open');
+    document.body.classList.add('no-scroll');
+  }
+
+  function closeLegalModal() {
+    document.getElementById('legal-backdrop').classList.remove('is-open');
+    if (!document.getElementById('sheet-backdrop').classList.contains('is-open')) {
+      document.body.classList.remove('no-scroll');
+    }
   }
 
   /* ========================================================================
