@@ -1055,6 +1055,9 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'INVALID_SESSION_ID' });
       }
       const session = await stripeRequest('GET', `/checkout/sessions/${encodeURIComponent(sessionId)}`);
+      if (session.metadata?.eventId !== EVENT_ID) {
+        return sendJson(res, 404, { error: 'ORDER_NOT_FOR_THIS_EVENT' });
+      }
       if (session.payment_status !== 'paid') {
         return sendJson(res, 200, { paid: false, status: session.payment_status });
       }
@@ -1078,7 +1081,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (event.type === 'checkout.session.completed' && event.data?.object?.id) {
         const fresh = await stripeRequest('GET', `/checkout/sessions/${encodeURIComponent(event.data.object.id)}`);
-        if (fresh.payment_status === 'paid') {
+        if (fresh.payment_status === 'paid' && fresh.metadata?.eventId === EVENT_ID) {
           await fulfillPaidSession(fresh);
         }
       }
