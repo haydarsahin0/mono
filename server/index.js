@@ -26,7 +26,7 @@ const OWNER_EMAIL = (process.env.OWNER_EMAIL || 'sahinhaydar545@gmail.com').toLo
 
 const EVENT_ID = 'mono01';
 const EVENT_TITLE = 'mono01 studentenparty';
-const EVENT_VENUE = 'einsB · Göttingen';
+const EVENT_VENUE = 'Göttingen · TBA';
 const EVENT_DATE_LABEL = '30.01 · 21:00 – 03:00';
 const EARLY_BIRD_LIMIT = 30;
 const EARLY_BIRD_CENTS = 700; // 7,00 €
@@ -552,13 +552,13 @@ const EMAIL_COPY = {
     subject: (qty) => qty > 1
       ? `Deine ${qty} Tickets für mono01 studentenparty`
       : 'Dein Ticket für mono01 studentenparty',
-    eyebrow: 'MONO × EINSB · GÖTTINGEN',
+    eyebrow: 'MONO 01 · GÖTTINGEN',
     headline: (qty) => qty > 1 ? 'Deine Tickets sind bereit.' : 'Dein Ticket ist bereit.',
     intro: (name) => `Hey ${name}, danke für deine Buchung! Zeig diesen QR-Code am Einlass vor — dein 1 Gratis-Shot wartet am Eingang auf dich.`,
     dateLabel: 'DATUM & ZEIT',
     dateVal: '30. Jan · 21:00 – 03:00',
     venueLabel: 'LOCATION',
-    venueVal: 'einsB · Göttingen',
+    venueVal: 'Göttingen · Folgt bald',
     perkLabel: 'INKLUSIVE',
     perkVal: '1 Shot am Einlass gratis',
     holderLabel: 'NAME',
@@ -572,13 +572,13 @@ const EMAIL_COPY = {
     subject: (qty) => qty > 1
       ? `mono01 studentenparty için ${qty} biletin hazır`
       : 'mono01 studentenparty biletin hazır',
-    eyebrow: 'MONO × EINSB · GÖTTINGEN',
+    eyebrow: 'MONO 01 · GÖTTİNGEN',
     headline: (qty) => qty > 1 ? 'Biletlerin hazır.' : 'Biletin hazır.',
     intro: (name) => `Selam ${name}, biletin onaylandı! Kapıda bu QR kodu göstermen yeterli — girişte 1 ücretsiz shot seni bekliyor.`,
     dateLabel: 'TARİH & SAAT',
     dateVal: '30 Ocak · 21:00 – 03:00',
     venueLabel: 'MEKAN',
-    venueVal: 'einsB · Göttingen',
+    venueVal: 'Göttingen · Yakında',
     perkLabel: 'İKRAM',
     perkVal: 'Girişte 1 shot ücretsiz',
     holderLabel: 'AD SOYAD',
@@ -592,13 +592,13 @@ const EMAIL_COPY = {
     subject: (qty) => qty > 1
       ? `Your ${qty} tickets for mono01 studentenparty`
       : 'Your ticket for mono01 studentenparty',
-    eyebrow: 'MONO × EINSB · GÖTTINGEN',
+    eyebrow: 'MONO 01 · GÖTTINGEN',
     headline: (qty) => qty > 1 ? 'Your tickets are ready.' : 'Your ticket is ready.',
     intro: (name) => `Hey ${name}, thanks for booking! Just show this QR code at the door — your 1 free welcome shot is included at entry.`,
     dateLabel: 'DATE & TIME',
     dateVal: '30 Jan · 21:00 – 03:00',
     venueLabel: 'VENUE',
-    venueVal: 'einsB · Göttingen',
+    venueVal: 'Göttingen · TBA',
     perkLabel: 'INCLUDED',
     perkVal: '1 free shot at entry',
     holderLabel: 'GUEST',

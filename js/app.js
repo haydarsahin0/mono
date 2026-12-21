@@ -23,7 +23,7 @@
       hero_foot_right: 'Upcoming Event ↓',
       marquee: [
         'MONO 01 · STUDENTENPARTY',
-        'MONO × EINSB · GÖTTINGEN',
+        'GÖTTINGEN · STUDENT NIGHTS',
         'JAN 30 · 21:00 – 03:00',
         '1 FREE SHOT AT ENTRY',
         'EARLY BIRD €7 (30 TICKETS)',
@@ -36,13 +36,13 @@
         status: 'JAN 30',
         dateBadge: '21:00 – 03:00',
         perkBadge: '1 FREE SHOT',
-        kicker: 'MONO × EINSB · GÖTTINGEN',
+        kicker: 'MONO 01 · GÖTTINGEN',
         title: 'mono01 studentenparty',
-        desc: 'Our very first student party in Göttingen together with einsB. Immersive atmosphere, unforgettable energy, and 1 free shot at entry.',
+        desc: 'Our very first student party in Göttingen. Immersive atmosphere, unforgettable energy, and 1 free shot at entry.',
         when_k: 'DATE & TIME',
         when_v: 'Jan 30 · 21:00 – 03:00',
         where_k: 'LOCATION',
-        where_v: 'einsB · Göttingen',
+        where_v: 'Göttingen · Announced soon',
         entry_k: 'ENTRY',
         entry_v: '18+ · Student ID',
         perk_k: 'INCLUDED',
@@ -51,7 +51,7 @@
         price_student: 'STUDENT TICKET',
         buy_btn: 'Buy Ticket'
       },
-      sheet_eyebrow: 'MONO × EINSB · JAN 30',
+      sheet_eyebrow: 'MONO 01 · JAN 30',
       sheet_title: 'Buy Tickets',
       sheet_done_title: 'Your QR Ticket',
       sheet_verifying: 'Verifying payment...',
@@ -73,14 +73,14 @@
       err_checkout: 'Could not start Stripe checkout. Please try again.',
       err_order: 'Could not verify your ticket yet. Please refresh in a moment.',
       canceled_toast: 'PAYMENT CANCELED',
-      success_msg: 'Payment confirmed! Show this single-use QR code at the einsB entrance. Save it to your phone now.',
-      success_msg_emailed: (email) => `Payment confirmed! Your QR ticket has also been emailed to ${email}. Show it at the einsB entrance.`,
+      success_msg: 'Payment confirmed! Show this single-use QR code at the entrance. Save it to your phone now.',
+      success_msg_emailed: (email) => `Payment confirmed! Your QR ticket has also been emailed to ${email}. Show it at the entrance.`,
       rcpt_name: 'NAME',
       rcpt_qty: 'TICKET',
       rcpt_date: 'DATE',
       rcpt_date_val: 'Jan 30 · 21:00 – 03:00',
       rcpt_code: 'TICKET CODE',
-      rcpt_note: 'EINSB GÖTTINGEN · 1 FREE SHOT · 18+',
+      rcpt_note: 'GÖTTINGEN · 1 FREE SHOT · 18+',
       btn_save_ticket: 'Download Ticket (PNG)',
       toast_ticket_saved: 'TICKET DOWNLOADED',
       legal_imprint: 'Legal Notice',
@@ -96,7 +96,7 @@
       hero_foot_right: 'Nächstes Event ↓',
       marquee: [
         'MONO 01 · STUDENTENPARTY',
-        'MONO × EINSB · GÖTTINGEN',
+        'GÖTTINGEN · STUDI-NIGHTS',
         '30. JANUAR · 21:00 – 03:00',
         '1 SHOT AM EINLASS GRATIS',
         'FRÜHBUCHER 7 € (30 TICKETS)',
@@ -109,13 +109,13 @@
         status: '30. JAN',
         dateBadge: '21:00 – 03:00',
         perkBadge: '1 SHOT GRATIS',
-        kicker: 'MONO × EINSB · GÖTTINGEN',
+        kicker: 'MONO 01 · GÖTTINGEN',
         title: 'mono01 studentenparty',
-        desc: 'Unsere allererste Studierenden-Party in Göttingen gemeinsam mit dem einsB. Besondere Atmosphäre, starkes Licht und 1 Gratis-Shot direkt am Einlass.',
+        desc: 'Unsere allererste Studierenden-Party in Göttingen. Besondere Atmosphäre, starkes Licht und 1 Gratis-Shot direkt am Einlass.',
         when_k: 'DATUM & ZEIT',
         when_v: '30. Jan · 21:00 – 03:00',
         where_k: 'ORT',
-        where_v: 'einsB · Göttingen',
+        where_v: 'Göttingen · Folgt bald',
         entry_k: 'EINLASS',
         entry_v: 'Ab 18 · Studi-Ausweis',
         perk_k: 'INKLUSIVE',
@@ -124,7 +124,7 @@
         price_student: 'STUDI-TARIF',
         buy_btn: 'Ticket kaufen'
       },
-      sheet_eyebrow: 'MONO × EINSB · 30. JANUAR',
+      sheet_eyebrow: 'MONO 01 · 30. JANUAR',
       sheet_title: 'Tickets kaufen',
       sheet_done_title: 'Dein QR-Ticket',
       sheet_verifying: 'Zahlung wird geprüft...',
@@ -146,14 +146,14 @@
       err_checkout: 'Stripe-Checkout konnte nicht gestartet werden. Bitte versuche es erneut.',
       err_order: 'Ticket wird noch geprüft. Bitte lade die Seite kurz neu.',
       canceled_toast: 'ZAHLUNG ABGEBROCHEN',
-      success_msg: 'Zahlung bestätigt! Zeige diesen einmaligen QR-Code am einsB-Einlass und speichere ihn direkt auf deinem Handy.',
-      success_msg_emailed: (email) => `Zahlung bestätigt! Dein QR-Ticket wurde auch per E-Mail an ${email} gesendet. Zeige es einfach am einsB-Einlass vor.`,
+      success_msg: 'Zahlung bestätigt! Zeige diesen einmaligen QR-Code am Einlass und speichere ihn direkt auf deinem Handy.',
+      success_msg_emailed: (email) => `Zahlung bestätigt! Dein QR-Ticket wurde auch per E-Mail an ${email} gesendet. Zeige es einfach am Einlass vor.`,
       rcpt_name: 'NAME',
       rcpt_qty: 'TICKET',
       rcpt_date: 'DATUM',
       rcpt_date_val: '30. Jan · 21:00 – 03:00',
       rcpt_code: 'TICKET-CODE',
-      rcpt_note: 'EINSB GÖTTINGEN · 1 SHOT GRATIS · AB 18',
+      rcpt_note: 'GÖTTINGEN · 1 SHOT GRATIS · AB 18',
       btn_save_ticket: 'Ticket speichern (PNG)',
       toast_ticket_saved: 'TICKET GESPEICHERT',
       legal_imprint: 'Impressum',
@@ -169,7 +169,7 @@
       hero_foot_right: 'Yaklaşan Etkinlik ↓',
       marquee: [
         'MONO 01 · STUDENTENPARTY',
-        'MONO × EINSB · GÖTTİNGEN',
+        'GÖTTİNGEN · ÖĞRENCİ GECELERİ',
         '30 OCAK · 21:00 – 03:00',
         'GİRİŞTE 1 SHOT ÜCRETSİZ',
         'EARLY BIRD 7 € (30 BİLET)',
@@ -182,13 +182,13 @@
         status: '30 OCAK',
         dateBadge: '21:00 – 03:00',
         perkBadge: '1 SHOT ÜCRETSİZ',
-        kicker: 'MONO × EINSB · GÖTTİNGEN',
+        kicker: 'MONO 01 · GÖTTİNGEN',
         title: 'mono01 studentenparty',
-        desc: 'einsB iş birliğiyle Göttingen’deki ilk öğrenci partimiz. Etkileyici ışık atmosferi, unutulmaz bir gece ve girişte 1 shot ücretsiz.',
+        desc: 'Göttingen’deki ilk öğrenci partimiz. Etkileyici ışık atmosferi, unutulmaz bir gece ve girişte 1 shot ücretsiz.',
         when_k: 'TARİH VE SAAT',
         when_v: '30 Ocak · 21:00 – 03:00',
         where_k: 'MEKAN',
-        where_v: 'einsB · Göttingen',
+        where_v: 'Göttingen · Yakında açıklanacak',
         entry_k: 'GİRİŞ',
         entry_v: '18+ · Öğrenci Kimliği',
         perk_k: 'İKRAM',
@@ -197,7 +197,7 @@
         price_student: 'ÖĞRENCİ TARİFESİ',
         buy_btn: 'Bilet Al'
       },
-      sheet_eyebrow: 'MONO × EINSB · 30 OCAK',
+      sheet_eyebrow: 'MONO 01 · 30 OCAK',
       sheet_title: 'Bilet Al',
       sheet_done_title: 'QR Biletin Hazır',
       sheet_verifying: 'Ödeme doğrulanıyor...',
@@ -219,14 +219,14 @@
       err_checkout: 'Stripe ödeme ekranı açılamadı. Lütfen tekrar dene.',
       err_order: 'Biletin henüz doğrulanamadı. Lütfen birkaç saniye sonra yenile.',
       canceled_toast: 'ÖDEME İPTAL EDİLDİ',
-      success_msg: 'Ödemen onaylandı! Bu tek kullanımlık QR kodu einsB girişinde göster ve hemen telefonuna kaydet.',
-      success_msg_emailed: (email) => `Ödemen onaylandı! QR biletin ${email} adresine de gönderildi. einsB girişinde göstermen yeterli.`,
+      success_msg: 'Ödemen onaylandı! Bu tek kullanımlık QR kodu girişte göster ve hemen telefonuna kaydet.',
+      success_msg_emailed: (email) => `Ödemen onaylandı! QR biletin ${email} adresine de gönderildi. Girişte göstermen yeterli.`,
       rcpt_name: 'AD SOYAD',
       rcpt_qty: 'BİLET',
       rcpt_date: 'TARİH',
       rcpt_date_val: '30 Ocak · 21:00 – 03:00',
       rcpt_code: 'BİLET KODU',
-      rcpt_note: 'EINSB GÖTTİNGEN · 1 SHOT ÜCRETSİZ · 18+',
+      rcpt_note: 'GÖTTİNGEN · 1 SHOT ÜCRETSİZ · 18+',
       btn_save_ticket: 'Bileti İndir (PNG)',
       toast_ticket_saved: 'BİLET İNDİRİLDİ',
       legal_imprint: 'Künye (Impressum)',
@@ -473,7 +473,7 @@
     wrap.innerHTML = `
       <article class="featured-event">
         <div class="featured-event__media">
-          <img class="featured-event__img" src="assets/mono01-poster.jpg" alt="mono01 studentenparty — mono × einsB Göttingen" />
+          <img class="featured-event__img" src="assets/mono01-poster.jpg" alt="mono01 studentenparty — MONO Göttingen" />
           <div class="featured-event__scrim"></div>
           <div class="featured-event__overlay-foot">
             <span class="event-date">${ev.status}</span>
@@ -718,7 +718,7 @@
 
       ctx.fillStyle = '#a4ecfc';
       ctx.font = '600 22px monospace';
-      ctx.fillText('MONO × EINSB · GÖTTINGEN', 238, 206);
+      ctx.fillText('MONO 01 · GÖTTINGEN', 238, 206);
 
       ctx.fillStyle = 'rgba(234, 54, 79, 0.9)';
       ctx.beginPath();
@@ -918,8 +918,8 @@
           <p>MONO Göttingen — Student Event &amp; Party Collective<br/>Göttingen, Germany</p>
           <h4>Contact</h4>
           <p>Email: tickets@monogoe.com<br/>Instagram: @monogoettingen<br/>Website: https://monogoe.com</p>
-          <h4>Venue Cooperation</h4>
-          <p>Event location for mono01 studentenparty: einsB, Göttingen. Venue operations, bar service, and on-site house rules are carried out by einsB.</p>
+          <h4>Venue</h4>
+          <p>The event venue in Göttingen for mono01 studentenparty will be announced shortly. Venue operations, bar service, and on-site house rules are carried out by the respective venue operator.</p>
           <h4>Dispute Resolution</h4>
           <p>We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
         `
@@ -941,7 +941,7 @@
           <h4>Liability Disclaimer</h4>
           <p>Attendance at MONO events is at the guest's own risk and responsibility. MONO assumes no liability for lost, stolen, or damaged personal items (such as coats, bags, or phones) or for slight negligence. Statutory liability for intent, gross negligence, or injury to life, body, or health remains unaffected under German law.</p>
           <h4>Admission &amp; House Rules</h4>
-          <p>Entry is strictly 18+ with valid photo ID (and student ID where applicable). The venue (einsB) and security staff retain full house rights (Hausrecht) and may deny entry to visibly intoxicated or disruptive guests without refund.</p>
+          <p>Entry is strictly 18+ with valid photo ID (and student ID where applicable). The respective venue and security staff retain full house rights (Hausrecht) and may deny entry to visibly intoxicated or disruptive guests without refund.</p>
           <h4>Tickets &amp; Cancellation</h4>
           <p>Each QR code is valid for a single entry and must not be shared publicly. Under § 312g Abs. 2 Nr. 9 BGB, there is no statutory 14-day right of withdrawal for dated event tickets. If an event is canceled by the organizer, the ticket price will be refunded via Stripe.</p>
           <h4>External Links &amp; Content</h4>
@@ -958,7 +958,7 @@
           <h4>Kontakt</h4>
           <p>E-Mail: tickets@monogoe.com<br/>Instagram: @monogoettingen<br/>Website: https://monogoe.com</p>
           <h4>Veranstaltungsort</h4>
-          <p>Location für mono01 studentenparty: einsB, Göttingen. Der Club- und Barbetrieb sowie das Hausrecht vor Ort liegen beim einsB.</p>
+          <p>Die Location in Göttingen für mono01 studentenparty wird in Kürze bekannt gegeben. Der Club- und Barbetrieb sowie das Hausrecht vor Ort liegen beim jeweiligen Veranstaltungsbetrieb.</p>
           <h4>Verbraucherstreitbeilegung</h4>
           <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
         `
@@ -980,7 +980,7 @@
           <h4>Haftungsausschluss</h4>
           <p>Die Teilnahme an MONO-Veranstaltungen erfolgt auf eigene Verantwortung. Für verlorene, gestohlene oder beschädigte persönliche Gegenstände sowie für einfache Fahrlässigkeit wird keine Haftung übernommen. Die gesetzliche Haftung bei Vorsatz, grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit bleibt unberührt.</p>
           <h4>Einlass &amp; Hausrecht</h4>
-          <p>Einlass ausschließlich ab 18 Jahren mit gültigem Lichtbildausweis (sowie ggf. Studierendenausweis). Das Hausrecht liegt beim einsB und dem Sicherheitspersonal; stark alkoholisierten oder störenden Personen kann der Einlass ohne Erstattungsanspruch verweigert werden.</p>
+          <p>Einlass ausschließlich ab 18 Jahren mit gültigem Lichtbildausweis (sowie ggf. Studierendenausweis). Das Hausrecht liegt beim jeweiligen Veranstaltungsort und dem Sicherheitspersonal; stark alkoholisierten oder störenden Personen kann der Einlass ohne Erstattungsanspruch verweigert werden.</p>
           <h4>Tickets &amp; Ausschluss des Widerrufsrechts</h4>
           <p>Jeder QR-Code gilt nur für einen einmaligen Einlass und darf nicht öffentlich geteilt werden. Gemäß § 312g Abs. 2 Nr. 9 BGB besteht bei termingebundenen Veranstaltungstickets kein 14-tägiges Widerrufsrecht. Bei Absage der Veranstaltung durch den Veranstalter wird der Ticketpreis über Stripe erstattet.</p>
           <h4>Haftung für Inhalte &amp; externe Links</h4>
@@ -996,8 +996,8 @@
           <p>MONO Göttingen — Öğrenci Parti ve Etkinlik Kolektifi<br/>Göttingen, Almanya</p>
           <h4>İletişim</h4>
           <p>E-posta: tickets@monogoe.com<br/>Instagram: @monogoettingen<br/>Web: https://monogoe.com</p>
-          <h4>Mekan İş Birliği</h4>
-          <p>mono01 studentenparty mekanı: einsB, Göttingen. Mekan işletmesi, bar servisi ve kapı/mekan kuralları (Hausrecht) einsB tarafından yürütülür.</p>
+          <h4>Etkinlik Mekanı</h4>
+          <p>mono01 studentenparty mekanı Göttingen içinde yakında duyurulacaktır. Mekan işletmesi, bar servisi ve kapı/mekan kuralları (Hausrecht) ilgili mekan işletmesi tarafından yürütülür.</p>
         `
       },
       privacy: {
@@ -1017,7 +1017,7 @@
           <h4>Sorumluluk Reddi (Haftungsausschluss)</h4>
           <p>MONO etkinliklerine katılım misafirin kendi sorumluluğundadır. Etkinlik sırasında kaybolan, çalınan veya hasar gören kişisel eşyalardan (mont, çanta, telefon vb.) ve hafif ihmal kaynaklı durumlardan organizatör sorumlu tutulamaz. Alman yasaları gereği kasıt, ağır ihmal ve can/sağlık zararına ilişkin yasal sorumluluklar saklıdır.</p>
           <h4>Giriş ve Mekan Kuralları (18+)</h4>
-          <p>Giriş yalnızca 18 yaş ve üzeri için geçerli kimlik (ve öğrenci tarifesinde öğrenci kimliği) ile yapılır. Mekan kuralları (Hausrecht) einsB ve güvenlik ekibine aittir; aşırı alkollü veya düzeni bozan kişilerin girişi ücret iadesiz reddedilebilir.</p>
+          <p>Giriş yalnızca 18 yaş ve üzeri için geçerli kimlik (ve öğrenci tarifesinde öğrenci kimliği) ile yapılır. Mekan kuralları (Hausrecht) etkinlik mekanı ve güvenlik ekibine aittir; aşırı alkollü veya düzeni bozan kişilerin girişi ücret iadesiz reddedilebilir.</p>
           <h4>Bilet ve İptal Koşulları</h4>
           <p>Her QR kod yalnızca tek giriş için geçerlidir, başkasıyla paylaşılmamalıdır. Alman Medeni Kanunu (§ 312g Abs. 2 Nr. 9 BGB) gereği belirli tarihli etkinlik biletlerinde 14 günlük cayma hakkı bulunmaz. Etkinlik organizatör tarafından iptal edilirse bilet bedeli Stripe üzerinden iade edilir.</p>
           <h4>Dış Bağlantılar</h4>
