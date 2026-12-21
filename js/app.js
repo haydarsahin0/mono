@@ -1,351 +1,240 @@
 /**
- * MONO // GÖTTINGEN — Interactive Kinetic Controller
- * Handles preloader shutters, trilingual EN/DE/TR switching, Hold-to-Drop portal,
- * velocity-reactive marquee, scroll-lit manifesto, swipeable event deck + bottom sheet,
- * live audio-synced resident lineup, and Holographic MONO Pass PNG generator.
+ * MONO // GÖTTINGEN — Minimal High-Impact Controller
+ * Pure, distraction-free flow: Living WebGL Rave Hero -> Single Upcoming Event -> Ticket Purchase.
+ * Natural, fluent, native-level EN / DE / TR localization with zero untranslated leaks.
  */
 
 (function () {
   'use strict';
 
   /* ========================================================================
-     1. TRILINGUAL DICTIONARY (EN / DE / TR)
+     1. NATURAL, IDIOMATIC TRILINGUAL DICTIONARY (EN / DE / TR)
      ======================================================================== */
   const I18N = {
     en: {
-      nav_nights: 'Nights',
-      nav_code: 'Code',
-      nav_sound: 'Sound',
-      nav_pass: 'Pass',
-      nav_signal: 'Signal',
-      dock_pulse: 'Pulse',
-      dock_nights: 'Nights',
-      dock_sound: 'Sound',
-      dock_pass: 'Pass',
-      hero_tag: 'Göttingen student rave collective. Industrial sound architecture, secret spaces, zero compromise.',
-      hero_hold: 'HOLD EMBLEM FOR DROP',
-      hero_charging: 'CHARGING DROP...',
-      hero_dropped: 'FREQUENCY UNLOCKED',
-      cta_pass: 'Get Rave Pass',
-      cta_nights: 'Next Nights',
-      next_ritual: 'NEXT RITUAL // GÖTTINGEN',
-      cd_days: 'DAYS',
-      cd_hrs: 'HRS',
-      cd_min: 'MIN',
-      cd_sec: 'SEC',
-      nights_eyebrow: 'UPCOMING NIGHTS',
-      nights_title: 'Göttingen After Dark.',
-      nights_sub: 'Curated student nights across hidden industrial halls and raw club rooms. Tap any night for timetable & location drop.',
-      status_selling: 'FINAL TIER',
-      status_open: 'TICKETS LIVE',
-      status_soon: 'SECRET DROP',
-      event_cta: 'Inspect Night',
-      code_eyebrow: 'THE MONO CODE',
-      manifesto: [
-        ['No', ''], ['flash.', 'accent'], ['No', ''], ['VIP', ''], ['velvet', ''], ['ropes.', ''],
-        ['Built', 'cyan'], ['by', ''], ['Göttingen', 'cyan'], ['students,', ''],
-        ['for', ''], ['those', ''], ['who', ''], ['lose', ''], ['track', ''], ['of', ''],
-        ['time', 'accent'], ['between', ''], ['130', 'cyan'], ['and', ''], ['142', 'cyan'], ['BPM.', 'accent']
+      page_title: 'MONO // Göttingen',
+      fx_prefix: 'BG //',
+      fx_modes: ['SILK', 'PULSE', 'HEAT', 'ENERGY'],
+      sound_off: 'SOUND',
+      hero_hold: 'HOLD LOGO FOR BASS DROP',
+      hero_charging: 'BUILDING BASS...',
+      hero_dropped: 'BASS DROPPED',
+      hero_tag: 'Student nights in Göttingen. Our first party is coming very soon.',
+      hero_cta: 'Tickets & Event',
+      hero_foot_left: 'MONO 01 // GÖTTINGEN',
+      hero_foot_right: 'Upcoming Event ↓',
+      marquee: [
+        'MONO GÖTTINGEN',
+        'FIRST PARTY COMING SOON',
+        'STUDENT NIGHTS',
+        'PURE MUSIC · NO FLASH',
+        'GÖTTINGEN AFTER DARK',
+        'LIMITED TICKETS'
       ],
-      stat_students: 'Göttingen Students',
-      stat_bpm: 'Avg BPM Range',
-      stat_nights: 'Sold-Out Editions',
-      stat_local: 'Independent & Raw',
-      sound_eyebrow: 'RESIDENT FREQUENCY',
-      sound_title: 'Sound Architecture.',
-      sound_sub: 'Tap any resident to unlock their live synthesized BPM groove and feel the background react in real time.',
-      pass_eyebrow: 'DIGITAL RAVE PASS',
-      pass_title: 'Mint Your MONO Pass.',
-      pass_sub: 'Generate your serialized holographic student pass for fast-lane entry or share directly on Instagram Stories.',
-      lbl_name: 'Your Name / Instagram Handle',
-      ph_name: 'e.g. @alex.goe',
-      lbl_event: 'Select Night',
-      lbl_tier: 'Access Tier',
-      btn_download: 'Download Story Pass (PNG)',
-      signal_eyebrow: 'SECRET LOCATION DROP',
-      signal_title: 'Lock Into The Signal.',
-      signal_sub: 'Venue coordinates drop 3 hours before doors open. Join the Göttingen student list for secret warehouse pins & early bird drops.',
-      lbl_email: 'Uni Email or Instagram',
-      ph_email: 'name@stud.uni-goettingen.de',
-      lbl_vibe: 'Preferred Frequency',
-      btn_signal: 'Join Secret Drop',
-      signal_ok: 'SIGNAL LOCKED // You are on the Göttingen drop list. Coordinates will arrive 3h before doors open.',
-      sheet_timetable: 'TIMETABLE',
-      sheet_mint: 'Create Pass For This Night',
-      toast_fx: 'VISUAL MODE:',
-      toast_sound_on: 'LIVE 132 BPM AUDIO ON',
-      toast_sound_off: 'AUDIO MUTED',
-      toast_pass_saved: 'MONO PASS DOWNLOADED'
+      ev_eyebrow: 'UPCOMING EVENT',
+      ev_heading: 'Our First Party Is Coming Soon.',
+      ev: {
+        vol: 'MONO 01',
+        status: 'COMING SOON',
+        dateBadge: 'DATE SOON',
+        bpm: '130 — 140 BPM',
+        kicker: 'FIRST EDITION · GÖTTINGEN',
+        title: 'OPENING NIGHT',
+        desc: 'Our very first student party in Göttingen. Heavy club sound, immersive lights, and an unforgettable night.',
+        when_k: 'DATE',
+        when_v: 'Coming very soon',
+        where_k: 'LOCATION',
+        where_v: 'Göttingen',
+        entry_k: 'ENTRY',
+        entry_v: '18+ · Student ID',
+        music_k: 'MUSIC',
+        music_v: 'Techno · House · Groove',
+        price_from: 'TICKETS FROM',
+        price_val: '€8',
+        buy_btn: 'Buy Ticket'
+      },
+      sheet_eyebrow: 'MONO 01 · GÖTTINGEN',
+      sheet_title: 'Buy Tickets',
+      sheet_done_title: 'Ticket Ready',
+      tiers: [
+        { id: 'early', name: 'Early Bird', sub: 'Limited first release · 18+ Student ID', price: 8 },
+        { id: 'student', name: 'Student Ticket', sub: 'Standard student entry · 18+ Student ID', price: 10 },
+        { id: 'regular', name: 'Regular Ticket', sub: 'General entry · 18+', price: 14 }
+      ],
+      qty_label: 'Quantity',
+      buyer_name: 'Full Name',
+      buyer_name_ph: 'Alex Müller',
+      buyer_email: 'Email',
+      buyer_email_ph: 'name@stud.uni-goettingen.de',
+      total_label: 'Total',
+      buy_confirm: 'Get Ticket',
+      success_msg: 'Your ticket is ready! Save it to your phone — we will also email you as soon as the exact date and doors open.',
+      rcpt_name: 'NAME',
+      rcpt_qty: 'TICKETS',
+      rcpt_date: 'DATE',
+      rcpt_date_val: 'Coming soon',
+      rcpt_code: 'TICKET CODE',
+      rcpt_note: '18+ · GÖTTINGEN · MONO 01',
+      btn_save_ticket: 'Download Ticket (PNG)',
+      toast_fx: 'BACKGROUND:',
+      toast_sound_on: 'SOUND ON',
+      toast_sound_off: 'SOUND OFF',
+      toast_ticket_saved: 'TICKET DOWNLOADED'
     },
+
     de: {
-      nav_nights: 'Nächte',
-      nav_code: 'Kodex',
-      nav_sound: 'Sound',
-      nav_pass: 'Pass',
-      nav_signal: 'Signal',
-      dock_pulse: 'Pulse',
-      dock_nights: 'Nächte',
-      dock_sound: 'Sound',
-      dock_pass: 'Pass',
-      hero_tag: 'Göttinger Studierenden-Rave-Kollektiv. Roher Sound, geheime Off-Locations, null Kompromisse.',
-      hero_hold: 'LOGO HALTEN FÜR DROP',
-      hero_charging: 'DROP LÄDT...',
-      hero_dropped: 'FREQUENZ FREIGESCHALTET',
-      cta_pass: 'Rave Pass holen',
-      cta_nights: 'Nächste Nächte',
-      next_ritual: 'NÄCHSTES RITUAL // GÖTTINGEN',
-      cd_days: 'TAGE',
-      cd_hrs: 'STD',
-      cd_min: 'MIN',
-      cd_sec: 'SEK',
-      nights_eyebrow: 'KOMMENDE NÄCHTE',
-      nights_title: 'Göttingen Bei Nacht.',
-      nights_sub: 'Kuratierte Studi-Nächte in versteckten Industriehallen & rohen Clubräumen. Tippe für Timetable & Location-Drop.',
-      status_selling: 'LETZTE TICKETS',
-      status_open: 'TICKETS LIVE',
-      status_soon: 'SECRET DROP',
-      event_cta: 'Details ansehen',
-      code_eyebrow: 'DER MONO KODEX',
-      manifesto: [
-        ['Kein', ''], ['Blitzlicht.', 'accent'], ['Keine', ''], ['VIP-Bereiche.', ''],
-        ['Gemacht', 'cyan'], ['von', ''], ['Göttinger', 'cyan'], ['Studierenden,', ''],
-        ['für', ''], ['alle,', ''], ['die', ''], ['zwischen', ''], ['130', 'cyan'],
-        ['und', ''], ['142', 'cyan'], ['BPM', 'accent'], ['die', ''], ['Zeit', 'accent'], ['vergessen.', '']
+      page_title: 'MONO // Göttingen',
+      fx_prefix: 'OPTIK //',
+      fx_modes: ['SEIDE', 'PULS', 'GLÜHEN', 'ENERGIE'],
+      sound_off: 'TON',
+      hero_hold: 'LOGO FÜR BASS-EFFEKT HALTEN',
+      hero_charging: 'BASS BAUT SICH AUF...',
+      hero_dropped: 'BASS AUSGELÖST',
+      hero_tag: 'Studierenden-Partys in Göttingen. Unsere erste Party kommt sehr bald.',
+      hero_cta: 'Event & Tickets',
+      hero_foot_left: 'MONO 01 // GÖTTINGEN',
+      hero_foot_right: 'Nächstes Event ↓',
+      marquee: [
+        'MONO GÖTTINGEN',
+        'ERSTE PARTY KOMMT BALD',
+        'STUDIERENDEN-NÄCHTE',
+        'PURE MUSIK · KEIN BLITZLICHT',
+        'GÖTTINGEN BEI NACHT',
+        'LIMITIERTE TICKETS'
       ],
-      stat_students: 'Göttinger Studis',
-      stat_bpm: 'BPM Bereich',
-      stat_nights: 'Ausverkaufte Nächte',
-      stat_local: 'Unabhängig & Roh',
-      sound_eyebrow: 'RESIDENT FREQUENZ',
-      sound_title: 'Sound-Architektur.',
-      sound_sub: 'Tippe auf einen Resident, um seinen Live-BPM-Groove zu starten und den Hintergrund im Takt pulsieren zu lassen.',
-      pass_eyebrow: 'DIGITALER RAVE PASS',
-      pass_title: 'Dein MONO Pass.',
-      pass_sub: 'Erstelle deinen holografischen Studi-Pass für den schnellen Einlass oder teile ihn direkt in deiner Instagram Story.',
-      lbl_name: 'Dein Name / Instagram Handle',
-      ph_name: 'z.B. @lena.goe',
-      lbl_event: 'Nacht wählen',
-      lbl_tier: 'Ticket-Stufe',
-      btn_download: 'Story Pass laden (PNG)',
-      signal_eyebrow: 'GEHEIMER LOCATION DROP',
-      signal_title: 'Verbinde Dich Mit Dem Signal.',
-      signal_sub: 'Die Koordinaten droppen 3 Stunden vor Einlass. Trag dich in die Göttinger Studi-Liste für Secret-Pins & Early Birds ein.',
-      lbl_email: 'Uni-Mail oder Instagram',
-      ph_email: 'name@stud.uni-goettingen.de',
-      lbl_vibe: 'Dein Sound',
-      btn_signal: 'Auf Die Liste',
-      signal_ok: 'SIGNAL AKTIV // Du stehst auf der Göttinger Drop-Liste. Koordinaten kommen 3h vor Doors.',
-      sheet_timetable: 'TIMETABLE',
-      sheet_mint: 'Pass für diese Nacht erstellen',
-      toast_fx: 'VISUELLER MODUS:',
-      toast_sound_on: 'LIVE 132 BPM AUDIO AN',
-      toast_sound_off: 'AUDIO STUMM',
-      toast_pass_saved: 'MONO PASS GESPEICHERT'
+      ev_eyebrow: 'NÄCHSTES EVENT',
+      ev_heading: 'Unsere erste Party kommt bald.',
+      ev: {
+        vol: 'MONO 01',
+        status: 'SEHR BALD',
+        dateBadge: 'DATUM BALD',
+        bpm: '130 — 140 BPM',
+        kicker: 'ERSTE AUSGABE · GÖTTINGEN',
+        title: 'ERÖFFNUNGSNACHT',
+        desc: 'Unsere allererste Studierenden-Party in Göttingen. Druckvoller Club-Sound, starkes Licht und eine unvergessliche Nacht.',
+        when_k: 'DATUM',
+        when_v: 'Sehr bald',
+        where_k: 'ORT',
+        where_v: 'Göttingen',
+        entry_k: 'EINLASS',
+        entry_v: 'Ab 18 · Studi-Ausweis',
+        music_k: 'MUSIK',
+        music_v: 'Techno · House · Groove',
+        price_from: 'TICKETS AB',
+        price_val: '8 €',
+        buy_btn: 'Ticket kaufen'
+      },
+      sheet_eyebrow: 'MONO 01 · GÖTTINGEN',
+      sheet_title: 'Tickets kaufen',
+      sheet_done_title: 'Ticket bereit',
+      tiers: [
+        { id: 'early', name: 'Frühbucher', sub: 'Begrenztes erstes Kontingent · Ab 18 mit Studi-Ausweis', price: 8 },
+        { id: 'student', name: 'Studierenden-Ticket', sub: 'Regulärer Studi-Eintritt · Ab 18 mit Studi-Ausweis', price: 10 },
+        { id: 'regular', name: 'Reguläres Ticket', sub: 'Allgemeiner Eintritt · Ab 18', price: 14 }
+      ],
+      qty_label: 'Anzahl',
+      buyer_name: 'Vollständiger Name',
+      buyer_name_ph: 'Lena Weber',
+      buyer_email: 'E-Mail-Adresse',
+      buyer_email_ph: 'name@stud.uni-goettingen.de',
+      total_label: 'Gesamt',
+      buy_confirm: 'Ticket sichern',
+      success_msg: 'Dein Ticket ist fertig! Speichere es direkt auf deinem Handy – wir informieren dich per E-Mail, sobald Datum und Ort feststehen.',
+      rcpt_name: 'NAME',
+      rcpt_qty: 'TICKETS',
+      rcpt_date: 'DATUM',
+      rcpt_date_val: 'Sehr bald',
+      rcpt_code: 'TICKET-CODE',
+      rcpt_note: 'AB 18 · GÖTTINGEN · MONO 01',
+      btn_save_ticket: 'Ticket speichern (PNG)',
+      toast_fx: 'HINTERGRUND:',
+      toast_sound_on: 'TON AN',
+      toast_sound_off: 'TON AUS',
+      toast_ticket_saved: 'TICKET GESPEICHERT'
     },
+
     tr: {
-      nav_nights: 'Geceler',
-      nav_code: 'Manifesto',
-      nav_sound: 'Ses',
-      nav_pass: 'Pass',
-      nav_signal: 'Sinyal',
-      dock_pulse: 'Nabız',
-      dock_nights: 'Geceler',
-      dock_sound: 'Ses',
-      dock_pass: 'Pass',
-      hero_tag: 'Göttingen öğrenci rave kolektifi. Endüstriyel ses mimarisi, gizli mekanlar, sıfır taviz.',
-      hero_hold: 'DROP İÇİN LOGOYA BASILI TUT',
+      page_title: 'MONO // Göttingen',
+      fx_prefix: 'EFEKT //',
+      fx_modes: ['İPEK', 'NABIZ', 'KOR', 'ENERJİ'],
+      sound_off: 'SES',
+      hero_hold: 'BAS EFEKTİ İÇİN LOGOYA BASILI TUT',
       hero_charging: 'BAS YÜKLENİYOR...',
-      hero_dropped: 'FREKANS AÇILDI',
-      cta_pass: 'Rave Pass Oluştur',
-      cta_nights: 'Yaklaşan Geceler',
-      next_ritual: 'SIRADAKİ RİTÜEL // GÖTTİNGEN',
-      cd_days: 'GÜN',
-      cd_hrs: 'SAAT',
-      cd_min: 'DAK',
-      cd_sec: 'SAN',
-      nights_eyebrow: 'YAKLAŞAN GECELER',
-      nights_title: 'Gece Yarısı Göttingen.',
-      nights_sub: 'Gizli endüstriyel depolarda ve ham kulüp odalarında öğrenci geceleri. Timetable ve mekan detayı için dokun.',
-      status_selling: 'SON BİLETLER',
-      status_open: 'SATIŞTA',
-      status_soon: 'GİZLİ KONUM',
-      event_cta: 'Geceyi İncele',
-      code_eyebrow: 'MONO MANİFESTOSU',
-      manifesto: [
-        ['Flaş', ''], ['yok.', 'accent'], ['VIP', ''], ['ayrımı', ''], ['yok.', ''],
-        ['Göttingen', 'cyan'], ['öğrencileri', 'cyan'], ['tarafından,', ''],
-        ['130', 'cyan'], ['ve', ''], ['142', 'cyan'], ['BPM', 'accent'],
-        ['arasında', ''], ['zamanı', 'accent'], ['unutanlar', ''], ['için', ''], ['kuruldu.', '']
+      hero_dropped: 'BAS PATLADI',
+      hero_tag: 'Göttingen’de öğrenci geceleri. İlk partimiz çok yakında.',
+      hero_cta: 'Etkinlik ve Bilet',
+      hero_foot_left: 'MONO 01 // GÖTTİNGEN',
+      hero_foot_right: 'Yaklaşan Etkinlik ↓',
+      marquee: [
+        'MONO GÖTTİNGEN',
+        'İLK PARTİMİZ ÇOK YAKINDA',
+        'ÖĞRENCİ GECELERİ',
+        'SAF MÜZİK · FLAŞSIZ ALAN',
+        'GECE YARISI GÖTTİNGEN',
+        'SINIRLI BİLET'
       ],
-      stat_students: 'Göttingen Öğrencisi',
-      stat_bpm: 'Ortalama BPM',
-      stat_nights: 'Sold-Out Gece',
-      stat_local: 'Bağımsız & Yeraltı',
-      sound_eyebrow: 'RESİDENT FREKANS',
-      sound_title: 'Ses Mimarisi.',
-      sound_sub: 'Canlı sentezlenen BPM ritmini başlatmak ve arka planı basla senkronize etmek için herhangi bir DJ’e dokun.',
-      pass_eyebrow: 'DİJİTAL RAVE PASS',
-      pass_title: 'MONO Pass’ini Yarat.',
-      pass_sub: 'Hızlı giriş için kişiselleştirilmiş holografik öğrenci kartını oluştur veya tek dokunuşla Instagram Story’de paylaş.',
-      lbl_name: 'İsmin / Instagram Kullanıcı Adın',
-      ph_name: 'örn. @haydar.goe',
-      lbl_event: 'Gece Seç',
-      lbl_tier: 'Giriş Tipi',
-      btn_download: 'Story Pass İndir (PNG)',
-      signal_eyebrow: 'GİZLİ KONUM SİNYALİ',
-      signal_title: 'Sinyale Bağlan.',
-      signal_sub: 'Mekan koordinatları kapılar açılmadan 3 saat önce düşer. Gizli depo pinleri ve erken biletler için Göttingen listesine katıl.',
-      lbl_email: 'Üni Maili veya Instagram',
-      ph_email: 'isim@stud.uni-goettingen.de',
-      lbl_vibe: 'Favori Frekansın',
-      btn_signal: 'Gizli Listeye Katıl',
-      signal_ok: 'SİNYAL KİLİTLENDİ // Göttingen gizli konum listesindesin. Koordinatlar kapıdan 3 saat önce gelecek.',
-      sheet_timetable: 'SAHNE PROGRAMI',
-      sheet_mint: 'Bu Gece İçin Pass Oluştur',
-      toast_fx: 'GÖRSEL MOD:',
-      toast_sound_on: 'CANLI 132 BPM SES AÇIK',
-      toast_sound_off: 'SES KAPATILDI',
-      toast_pass_saved: 'MONO PASS İNDİRİLDİ'
+      ev_eyebrow: 'YAKLAŞAN ETKİNLİK',
+      ev_heading: 'İlk Partimiz Çok Yakında.',
+      ev: {
+        vol: 'MONO 01',
+        status: 'ÇOK YAKINDA',
+        dateBadge: 'TARİH YAKINDA',
+        bpm: '130 — 140 BPM',
+        kicker: 'İLK GECE · GÖTTİNGEN',
+        title: 'AÇILIŞ GECESİ',
+        desc: 'Göttingen’deki ilk öğrenci partimiz. Güçlü ses sistemi, etkileyici ışık atmosferi ve sabaha kadar kesintisiz müzik.',
+        when_k: 'TARİH',
+        when_v: 'Çok yakında',
+        where_k: 'KONUM',
+        where_v: 'Göttingen',
+        entry_k: 'GİRİŞ',
+        entry_v: '18+ · Öğrenci Kimliği',
+        music_k: 'MÜZİK',
+        music_v: 'Techno · House · Groove',
+        price_from: 'BİLETLER',
+        price_val: '8 €’dan',
+        buy_btn: 'Bilet Al'
+      },
+      sheet_eyebrow: 'MONO 01 · GÖTTİNGEN',
+      sheet_title: 'Bilet Al',
+      sheet_done_title: 'Biletin Hazır',
+      tiers: [
+        { id: 'early', name: 'Erken Dönem', sub: 'Sınırlı ilk dönem · 18+ Öğrenci Kimliği', price: 8 },
+        { id: 'student', name: 'Öğrenci Bileti', sub: 'Standart öğrenci girişi · 18+ Öğrenci Kimliği', price: 10 },
+        { id: 'regular', name: 'Genel Giriş', sub: 'Genel katılım · 18+', price: 14 }
+      ],
+      qty_label: 'Adet',
+      buyer_name: 'Ad Soyad',
+      buyer_name_ph: 'Haydar Şahin',
+      buyer_email: 'E-posta',
+      buyer_email_ph: 'isim@stud.uni-goettingen.de',
+      total_label: 'Toplam',
+      buy_confirm: 'Bileti Al',
+      success_msg: 'Biletin hazır! Telefonuna kaydedebilirsin — kesin tarih ve mekan açıklandığında e-posta ile de haber vereceğiz.',
+      rcpt_name: 'AD SOYAD',
+      rcpt_qty: 'BİLET',
+      rcpt_date: 'TARİH',
+      rcpt_date_val: 'Çok yakında',
+      rcpt_code: 'BİLET KODU',
+      rcpt_note: '18+ · GÖTTİNGEN · MONO 01',
+      btn_save_ticket: 'Bileti İndir (PNG)',
+      toast_fx: 'ARKA PLAN:',
+      toast_sound_on: 'SES AÇIK',
+      toast_sound_off: 'SES KAPALI',
+      toast_ticket_saved: 'BİLET İNDİRİLDİ'
     }
   };
 
   /* ========================================================================
-     2. EVENTS & RESIDENTS DATA
-     ======================================================================== */
-  const EVENTS = [
-    {
-      id: 'vol04',
-      vol: 'VOL. 04',
-      title: 'THERMAL SHIFT',
-      date: 'SAT 16 JAN · 23:00',
-      bpm: '134 — 142 BPM',
-      venue: 'Secret Warehouse · Weststadt, Göttingen',
-      price: '€10 Student',
-      img: 'assets/event-thermal.jpg',
-      statusKey: 'status_selling',
-      statusClass: 'event-status--hot',
-      desc: {
-        en: 'Raw concrete acoustics, 360° boiler-style booth, custom cyan/crimson strobe array until sunrise.',
-        de: 'Rohe Beton-Akustik, 360°-Booth in der Raummitte, maßgeschneiderte Cyan/Crimson-Lichtshow bis morgens.',
-        tr: 'Ham beton akustik, 360° merkez kabin ve gün doğumuna kadar özel cyan/kızıl ışık mimarisi.'
-      },
-      timetable: [
-        ['23:00 — 01:00', 'NORA K. (Deep Warmup)'],
-        ['01:00 — 03:00', 'KARA [GÖ] (Hypnotic Groove)'],
-        ['03:00 — 05:00', 'VEXL (Peak Hard Groove)'],
-        ['05:00 — END', 'SØNDE (Closing Acid)']
-      ],
-      rules: ['NO FLASH', '18+ STUDENT ID', '360° BOOTH', 'AWARENESS TEAM']
-    },
-    {
-      id: 'vol05',
-      vol: 'VOL. 05',
-      title: 'CAMPUS AFTERHOURS',
-      date: 'FRI 06 FEB · 22:30',
-      bpm: '126 — 134 BPM',
-      venue: 'Zentralcampus District · Göttingen',
-      price: '€8 Early Bird',
-      img: 'assets/event-dj.jpg',
-      statusKey: 'status_open',
-      statusClass: 'event-status--open',
-      desc: {
-        en: 'Post-exam release ritual. Vinyl-heavy house, indie dance and rolling warehouse groove in an intimate basement.',
-        de: 'Klausurenphase vorbei. Vinyl-lastiger House, Indie Dance und treibender Groove im intimen Keller-Floor.',
-        tr: 'Sınav haftası sonrası deşarj gecesi. Plak ağırlıklı house, indie dance ve kesintisiz yeraltı groove.'
-      },
-      timetable: [
-        ['22:30 — 00:30', 'MONO COLLECTIVE (Vinyl B2B)'],
-        ['00:30 — 02:30', 'NORA K. (Indie Dance / House)'],
-        ['02:30 — 05:00', 'KARA [GÖ] (Rolling Groove)']
-      ],
-      rules: ['VINYL SET', 'STUDENT DISCOUNT', 'SAFE SPACE', 'LIMITED 350']
-    },
-    {
-      id: 'vol06',
-      vol: 'VOL. 06',
-      title: 'SUBTERRANEAN',
-      date: 'SAT 28 FEB · 23:59',
-      bpm: '138 — 145 BPM',
-      venue: 'Coordinates Drop 3h Prior · Göttingen',
-      price: 'TBA · Signal Only',
-      img: 'assets/event-lights.jpg',
-      statusKey: 'status_soon',
-      statusClass: 'event-status--soon',
-      desc: {
-        en: 'Our darkest winter chapter. High-velocity techno, heavy haze, minimal light—strictly for signal list members.',
-        de: 'Unser dunkelstes Winterkapitel. Schneller Techno, dichter Nebel, minimales Licht – nur über die Signal-Liste.',
-        tr: 'Kışın en karanlık bölümü. Yüksek tempolu techno, yoğun sis ve minimal ışık—yalnızca sinyal listesine açık.'
-      },
-      timetable: [
-        ['23:59 — 02:00', 'SECRET GUEST (Berlin)'],
-        ['02:00 — 04:30', 'VEXL × SØNDE (Live Hybrid)'],
-        ['04:30 — 07:00', 'MONO RESIDENTS (All Night)']
-      ],
-      rules: ['SIGNAL ONLY', 'DARK ROOM', 'NO CAMERAS', 'FUNCTION-ONE']
-    }
-  ];
-
-  const ARTISTS = [
-    {
-      key: 'kara',
-      name: 'KARA [GÖ]',
-      genre: 'Hypnotic Techno · Hard Groove',
-      bpm: '134 BPM',
-      bio: {
-        en: 'Göttingen resident & MONO co-founder. Known for relentless 4-deck percussion loops and icy warehouse tension.',
-        de: 'Göttinger Resident & MONO Mitgründerin. Bekannt für kompromisslose 4-Deck-Percussion und kühle Warehouse-Spannung.',
-        tr: 'Göttingen resident DJ ve MONO kurucu ortağı. 4-deck perküsyon döngüleri ve buz gibi depo gerilimiyle tanınır.'
-      }
-    },
-    {
-      key: 'vexl',
-      name: 'VEXL',
-      genre: 'Peak-Time Techno · Industrial',
-      bpm: '138 BPM',
-      bio: {
-        en: 'Relentless sub-bass pressure shaped in basement studios near Weender Straße. Pure 3AM warehouse velocity.',
-        de: 'Druckvoller Subbass aus Kellerstudios nahe der Weender Straße. Pure 3-Uhr-Nachts-Energie.',
-        tr: 'Weender Straße yakınlarındaki stüdyolardan doğan amansız sub-bas basıncı. Saf gece 03:00 hızı.'
-      }
-    },
-    {
-      key: 'nora',
-      name: 'NORA K.',
-      genre: 'Dark Disco · Indie Dance · House',
-      bpm: '128 BPM',
-      bio: {
-        en: 'Bridging analog synth nostalgia with modern club drive. Turns warmups into full-floor euphoria.',
-        de: 'Verbindet analoge Synth-Nostalgie mit modernem Club-Drive. Macht jedes Warmup zum Peak-Moment.',
-        tr: 'Analog synth nostaljisini modern kulüp enerjisiyle birleştirir. Açılış setlerini zirve anlara dönüştürür.'
-      }
-    },
-    {
-      key: 'sonde',
-      name: 'SØNDE',
-      genre: 'Acid · Fast Modular Rave',
-      bpm: '142 BPM',
-      bio: {
-        en: 'Hardware-driven acid squelches and hypnotic closing rituals engineered to push the sound system to its edge.',
-        de: 'Hardware-getriebene Acid-Lines und hypnotische Closing-Rituale bis an die Grenzen der Anlage.',
-        tr: 'Ses sistemini sınırlarına zorlayan donanım tabanlı acid dokuları ve hipnotik kapanış ritüelleri.'
-      }
-    }
-  ];
-
-  const FX_MODES = ['SILK', 'PULSE', 'THERMAL', 'OVERDRIVE'];
-
-  /* ========================================================================
-     3. GLOBAL STATE & ENGINE BOOT
+     2. STATE & ENGINES
      ======================================================================== */
   let currentLang = 'en';
   let currentFxMode = 0;
-  let activeArtistKey = null;
-  let activeEventSheet = EVENTS[0];
 
-  const passState = {
-    name: '@student.goe',
-    eventId: 'vol04',
-    tier: 'STUDENT PASS'
+  const checkout = {
+    tierIdx: 0,
+    qty: 1,
+    lastTicket: null
   };
 
   const canvas = document.getElementById('rave-canvas');
@@ -353,7 +242,7 @@
   const audio = new window.MonoAudioEngine();
 
   /* ========================================================================
-     4. TOAST HELPER
+     3. HELPERS
      ======================================================================== */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -362,11 +251,50 @@
     toastEl.textContent = msg;
     toastEl.classList.add('is-show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2100);
+  }
+
+  function formatPrice(amount) {
+    return currentLang === 'en' ? `€${amount}` : `${amount} €`;
+  }
+
+  function hashCode(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function buildQrSvg(seedStr) {
+    const size = 9;
+    let h = hashCode(seedStr);
+    const cells = [];
+    const isFinder = (r, c) =>
+      (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        let on = false;
+        if (isFinder(r, c)) {
+          const lr = r < 3 ? r : r - (size - 3);
+          const lc = c < 3 ? c : c - (size - 3);
+          on = !(lr === 1 && lc === 1);
+        } else {
+          h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+          on = (h & 3) !== 0;
+        }
+        if (on) {
+          cells.push(`<rect x="${c * 10}" y="${r * 10}" width="8.6" height="8.6" rx="1.2" fill="#03060e"/>`);
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${size * 10} ${size * 10}" xmlns="http://www.w3.org/2000/svg">${cells.join('')}</svg>`;
   }
 
   /* ========================================================================
-     5. CINEMATIC SHUTTER PRELOADER
+     4. PRELOADER & AUDIO-SHADER LOOP
      ======================================================================== */
   function runPreloader() {
     const preloader = document.getElementById('preloader');
@@ -387,51 +315,36 @@
       setTimeout(() => {
         heroEl.classList.add('is-entered');
         shader.triggerShockwave(0.5, 0.52);
-      }, 220);
-      setTimeout(() => preloader.remove(), 1150);
+      }, 200);
+      setTimeout(() => preloader.remove(), 1100);
     };
 
     preloader.addEventListener('click', finish);
 
     const step = () => {
       if (dismissed) return;
-      pct = Math.min(100, pct + Math.floor(Math.random() * 16 + 9));
+      pct = Math.min(100, pct + Math.floor(Math.random() * 18 + 10));
       pctEl.textContent = String(pct).padStart(2, '0') + '%';
       barEl.style.width = pct + '%';
       if (pct >= 100) {
-        setTimeout(finish, 140);
+        setTimeout(finish, 120);
       } else {
-        setTimeout(step, 70);
+        setTimeout(step, 65);
       }
     };
-    setTimeout(step, 80);
+    setTimeout(step, 70);
   }
 
-  /* ========================================================================
-     6. AUDIO <-> SHADER SYNC LOOP + LIVE SPECTRUM BARS
-     ======================================================================== */
   function startAudioVisualLoop() {
     const loop = () => {
-      const bass = audio.tickBass();
-      shader.setBass(bass);
-
-      if (activeArtistKey && audio.isPlaying) {
-        const bars = document.querySelectorAll(`.artist-row[data-key="${activeArtistKey}"] .spectrum-bars span`);
-        if (bars.length) {
-          const spec = audio.getSpectrum(bars.length);
-          bars.forEach((bar, i) => {
-            const h = Math.round(Math.max(14, spec[i] * 100));
-            bar.style.height = h + '%';
-          });
-        }
-      }
+      shader.setBass(audio.tickBass());
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   }
 
   /* ========================================================================
-     7. HERO INTERACTIVE PORTAL ("HOLD FOR DROP" + 3D TILT)
+     5. INTERACTIVE TRANSPARENT MONO LOGO PORTAL
      ======================================================================== */
   function initHeroPortal() {
     const portal = document.getElementById('hero-portal');
@@ -446,7 +359,6 @@
     let holdStart = 0;
     let holdRaf = null;
 
-    // 3D pointer tilt on desktop / touch drag
     portal.addEventListener('pointermove', (e) => {
       const r = portal.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
@@ -460,9 +372,31 @@
       if (!holding) card.style.transform = '';
     });
 
+    const triggerDrop = (autoAudio) => {
+      const rect = portal.getBoundingClientRect();
+      const nx = (rect.left + rect.width / 2) / window.innerWidth;
+      const ny = 1 - (rect.top + rect.height / 2) / window.innerHeight;
+      shader.triggerShockwave(nx, ny);
+
+      if (flashEl) {
+        flashEl.classList.add('is-active');
+        setTimeout(() => flashEl.classList.remove('is-active'), 110);
+      }
+      if (navigator.vibrate) navigator.vibrate([30, 40, 80]);
+      if (hintEl) hintEl.textContent = I18N[currentLang].hero_dropped;
+      setTimeout(() => {
+        if (hintEl) hintEl.textContent = I18N[currentLang].hero_hold;
+      }, 1500);
+
+      if (autoAudio && !audio.isPlaying) {
+        audio.start();
+        syncSoundButton();
+      }
+    };
+
     const updateHold = () => {
       if (!holding) return;
-      const progress = Math.min(1, (performance.now() - holdStart) / 1150);
+      const progress = Math.min(1, (performance.now() - holdStart) / 1100);
       shader.setHold(progress);
       if (chargeCircle) {
         chargeCircle.style.strokeDashoffset = String(circumference * (1 - progress));
@@ -489,78 +423,47 @@
       holding = false;
       cancelAnimationFrame(holdRaf);
       const elapsed = performance.now() - holdStart;
-      const triggered = autoDropped || elapsed > 380;
+      const triggered = autoDropped || elapsed > 360;
 
       portal.classList.remove('is-holding');
       card.style.transform = '';
       shader.setHold(0);
       if (chargeCircle) chargeCircle.style.strokeDashoffset = String(circumference);
-
       audio.stopRiser(triggered);
 
       if (triggered) {
-        const rect = portal.getBoundingClientRect();
-        const nx = (rect.left + rect.width / 2) / window.innerWidth;
-        const ny = 1 - (rect.top + rect.height / 2) / window.innerHeight;
-        shader.triggerShockwave(nx, ny);
-
-        // Flash & switch to high-energy pulse briefly
-        if (flashEl) {
-          flashEl.classList.add('is-active');
-          setTimeout(() => flashEl.classList.remove('is-active'), 110);
-        }
-        if (navigator.vibrate) navigator.vibrate([30, 40, 80]);
-        if (hintEl) hintEl.textContent = I18N[currentLang].hero_dropped;
-        setTimeout(() => {
-          if (hintEl) hintEl.textContent = I18N[currentLang].hero_hold;
-        }, 1600);
-
-        // Auto-start club audio if user held for full drop!
-        if (autoDropped && !audio.isPlaying) {
-          audio.start();
-          syncSoundButton();
-        }
+        triggerDrop(autoDropped);
       } else {
         if (hintEl) hintEl.textContent = I18N[currentLang].hero_hold;
       }
     };
 
     portal.addEventListener('pointerdown', startHold);
+    portal.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        audio.init();
+        audio.stopRiser(true);
+        triggerDrop(false);
+      }
+    });
     window.addEventListener('pointerup', () => releaseHold(false));
     window.addEventListener('pointercancel', () => releaseHold(false));
   }
 
   /* ========================================================================
-     8. LIVE COUNTDOWN TIMER (NEXT GÖTTINGEN RITUAL)
+     6. MARQUEE & SCROLL CHOREOGRAPHY
      ======================================================================== */
-  function initCountdown() {
-    // Always set target ~26 days ahead from visit so countdown stays vividly alive
-    const target = Date.now() + (26 * 24 * 60 * 60 + 11 * 3600 + 42 * 60) * 1000;
-    const dEl = document.getElementById('cd-d');
-    const hEl = document.getElementById('cd-h');
-    const mEl = document.getElementById('cd-m');
-    const sEl = document.getElementById('cd-s');
-
-    const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
-
-    const tick = () => {
-      const diff = Math.max(0, target - Date.now()) / 1000;
-      const d = Math.floor(diff / 86400);
-      const h = Math.floor((diff % 86400) / 3600);
-      const m = Math.floor((diff % 3600) / 60);
-      const s = Math.floor(diff % 60);
-      if (dEl) dEl.textContent = pad(d);
-      if (hEl) hEl.textContent = pad(h);
-      if (mEl) mEl.textContent = pad(m);
-      if (sEl) sEl.textContent = pad(s);
-    };
-    tick();
-    setInterval(tick, 1000);
+  function renderMarquee() {
+    const track = document.getElementById('marquee-track');
+    if (!track) return;
+    const items = I18N[currentLang].marquee;
+    const build = () => items.map((txt, idx) =>
+      `<span class="marquee-item ${idx % 2 === 1 ? 'marquee-item--dim' : ''}">${txt} <span class="marquee-dot"></span></span>`
+    ).join('');
+    track.innerHTML = build() + build();
   }
 
-  /* ========================================================================
-     9. VELOCITY-REACTIVE INFINITE MARQUEE + SCROLL CHOREOGRAPHY
-     ======================================================================== */
   function initScrollChoreography() {
     const rail = document.getElementById('scroll-rail-fill');
     const topbar = document.getElementById('topbar');
@@ -571,441 +474,183 @@
     let lastScrollY = window.scrollY;
     let smoothVel = 0;
 
-    // Velocity-driven marquee animation
-    const animateMarquee = () => {
+    const animate = () => {
       const currY = window.scrollY;
       const delta = currY - lastScrollY;
       lastScrollY = currY;
       smoothVel += (delta - smoothVel) * 0.1;
 
       if (marqueeTrack) {
-        const baseSpeed = 0.85;
-        marqueeX -= baseSpeed + Math.abs(smoothVel) * 0.18;
-        const halfWidth = marqueeTrack.scrollWidth / 2;
-        if (halfWidth > 0 && Math.abs(marqueeX) >= halfWidth) {
-          marqueeX += halfWidth;
-        }
-        const skew = Math.max(-7, Math.min(7, smoothVel * 0.16));
+        marqueeX -= 0.85 + Math.abs(smoothVel) * 0.16;
+        const half = marqueeTrack.scrollWidth / 2;
+        if (half > 0 && Math.abs(marqueeX) >= half) marqueeX += half;
+        const skew = Math.max(-6, Math.min(6, smoothVel * 0.14));
         marqueeTrack.style.transform = `translate3d(${marqueeX}px, 0, 0) skewX(${skew}deg)`;
       }
 
-      // Subtle hero display scale on scroll
       if (heroTitle && currY < window.innerHeight) {
         const ratio = currY / window.innerHeight;
-        heroTitle.style.transform = `translateY(${ratio * 28}px) scale(${1 - ratio * 0.08})`;
+        heroTitle.style.transform = `translateY(${ratio * 24}px) scale(${1 - ratio * 0.08})`;
       }
 
-      requestAnimationFrame(animateMarquee);
+      requestAnimationFrame(animate);
     };
-    requestAnimationFrame(animateMarquee);
+    requestAnimationFrame(animate);
 
-    // Scroll progress bar, topbar glass, manifesto word-by-word lighting
     const onScroll = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       const prog = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
       if (rail) rail.style.width = prog + '%';
       if (topbar) topbar.classList.toggle('is-scrolled', window.scrollY > 36);
-
-      // Keep PULSE highlighted whenever near top of viewport
-      if (window.scrollY < 180) {
-        document.querySelectorAll('[data-nav-link]').forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('data-nav-link') === 'hero');
-        });
-      }
-
-      // Word-by-word illumination in Manifesto
-      const mBox = document.getElementById('manifesto-box');
-      if (mBox) {
-        const rect = mBox.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const p = Math.max(0, Math.min(1, (vh * 0.92 - rect.top) / (rect.height + vh * 0.18)));
-        const words = mBox.querySelectorAll('.m-word');
-        const litCount = Math.ceil(p * words.length);
-        words.forEach((w, idx) => {
-          w.classList.toggle('is-lit', idx < litCount);
-        });
-      }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Intersection Observer for reveals & animated stat counters
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          if (entry.target.classList.contains('stats-row')) {
-            animateStats();
-          }
           revealObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
-
-    // Active section highlight for Desktop Nav + Mobile Bottom Dock
-    const sections = document.querySelectorAll('section[data-nav]');
-    const navObs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('data-nav');
-          document.querySelectorAll('[data-nav-link]').forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('data-nav-link') === id);
-          });
-        }
-      });
-    }, { rootMargin: '-38% 0px -48% 0px' });
-
-    sections.forEach((s) => navObs.observe(s));
-  }
-
-  let statsAnimated = false;
-  function animateStats() {
-    if (statsAnimated) return;
-    statsAnimated = true;
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const target = Number(el.getAttribute('data-count'));
-      const suffix = el.getAttribute('data-suffix') || '';
-      const prefix = el.getAttribute('data-prefix') || '';
-      const start = performance.now();
-      const dur = 1200;
-
-      const step = (now) => {
-        const t = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const val = Math.round(target * eased);
-        el.textContent = prefix + val.toLocaleString('en-US') + suffix;
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
   }
 
   /* ========================================================================
-     10. RENDER EVENTS DECK + BOTTOM SHEET DRAWER
+     7. SINGLE UPCOMING EVENT CARD + TICKET CHECKOUT MODAL
      ======================================================================== */
-  function renderEvents() {
-    const deck = document.getElementById('events-deck');
-    const dotsWrap = document.getElementById('deck-dots');
-    if (!deck) return;
+  function renderEventCard() {
+    const wrap = document.getElementById('featured-event-wrap');
+    if (!wrap) return;
+    const ev = I18N[currentLang].ev;
 
-    const dict = I18N[currentLang];
-    deck.innerHTML = EVENTS.map((ev, idx) => `
-      <article class="event-card" data-event-id="${ev.id}" tabindex="0" role="button" aria-label="${ev.title}">
-        <div class="event-card__media">
-          <img class="event-card__img" src="${ev.img}" alt="${ev.title} — MONO Göttingen" loading="${idx === 0 ? 'eager' : 'lazy'}" />
-          <div class="event-card__scrim"></div>
-          <div class="event-card__top">
+    wrap.innerHTML = `
+      <article class="featured-event">
+        <div class="featured-event__media">
+          <img class="featured-event__img" src="assets/event-thermal.jpg" alt="MONO 01 — ${ev.title}" />
+          <div class="featured-event__scrim"></div>
+          <div class="featured-event__top">
             <span class="event-vol">${ev.vol}</span>
-            <span class="event-status ${ev.statusClass}">${dict[ev.statusKey]}</span>
+            <span class="event-status">${ev.status}</span>
           </div>
-          <div class="event-card__date-overlay">
-            <span class="event-date">${ev.date}</span>
+          <div class="featured-event__overlay-foot">
+            <span class="event-date">${ev.dateBadge}</span>
             <span class="event-bpm">${ev.bpm}</span>
           </div>
         </div>
-        <div class="event-card__body">
-          <h3 class="event-card__title">${ev.title}</h3>
-          <p class="event-card__venue">${ev.venue}</p>
-          <p class="event-card__desc">${ev.desc[currentLang]}</p>
-          <div class="event-card__foot">
-            <span class="event-price">${ev.price}</span>
-            <span class="event-cta-link">
-              ${dict.event_cta}
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
-            </span>
+
+        <div class="featured-event__body">
+          <div class="featured-event__heading">
+            <span class="featured-event__kicker">${ev.kicker}</span>
+            <h3 class="featured-event__title">${ev.title}</h3>
+            <p class="featured-event__desc">${ev.desc}</p>
+          </div>
+
+          <div class="featured-event__specs">
+            <div class="spec-cell">
+              <span class="spec-cell__k">${ev.when_k}</span>
+              <span class="spec-cell__v">${ev.when_v}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__k">${ev.where_k}</span>
+              <span class="spec-cell__v">${ev.where_v}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__k">${ev.entry_k}</span>
+              <span class="spec-cell__v">${ev.entry_v}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell__k">${ev.music_k}</span>
+              <span class="spec-cell__v">${ev.music_v}</span>
+            </div>
+          </div>
+
+          <div class="featured-event__cta-row">
+            <div class="featured-event__price-block">
+              <span class="featured-event__price-label">${ev.price_from}</span>
+              <span class="featured-event__price">${ev.price_val}</span>
+            </div>
+            <button type="button" class="btn btn--crimson" id="open-ticket-btn">
+              ${ev.buy_btn}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
       </article>
+    `;
+
+    document.getElementById('open-ticket-btn').addEventListener('click', openTicketSheet);
+  }
+
+  function renderTicketOptions() {
+    const wrap = document.getElementById('ticket-options');
+    if (!wrap) return;
+    const tiers = I18N[currentLang].tiers;
+
+    wrap.innerHTML = tiers.map((t, idx) => `
+      <button type="button" class="ticket-option ${checkout.tierIdx === idx ? 'is-selected' : ''}" data-tier-idx="${idx}">
+        <div>
+          <div class="ticket-option__name">${t.name}</div>
+          <div class="ticket-option__sub">${t.sub}</div>
+        </div>
+        <span class="ticket-option__price">${formatPrice(t.price)}</span>
+      </button>
     `).join('');
 
-    if (dotsWrap) {
-      dotsWrap.innerHTML = EVENTS.map((_, i) =>
-        `<span class="deck-dot ${i === 0 ? 'is-active' : ''}" data-dot="${i}"></span>`
-      ).join('');
-    }
-
-    deck.querySelectorAll('.event-card').forEach((card) => {
-      const open = () => {
-        const id = card.getAttribute('data-event-id');
-        const found = EVENTS.find((e) => e.id === id);
-        if (found) openEventSheet(found);
-      };
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          open();
-        }
+    wrap.querySelectorAll('.ticket-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        checkout.tierIdx = Number(btn.getAttribute('data-tier-idx'));
+        renderTicketOptions();
+        updateCheckoutTotal();
       });
     });
 
-    // Update mobile carousel dots on swipe
-    deck.onscroll = () => {
-      const cards = deck.querySelectorAll('.event-card');
-      const center = deck.scrollLeft + deck.clientWidth / 2;
-      let closest = 0;
-      let minDist = Infinity;
-      cards.forEach((c, idx) => {
-        const cCenter = c.offsetLeft + c.offsetWidth / 2;
-        const d = Math.abs(center - cCenter);
-        if (d < minDist) {
-          minDist = d;
-          closest = idx;
-        }
-      });
-      document.querySelectorAll('.deck-dot').forEach((dot, idx) => {
-        dot.classList.toggle('is-active', idx === closest);
-      });
-    };
+    updateCheckoutTotal();
   }
 
-  function openEventSheet(ev) {
-    activeEventSheet = ev;
-    const backdrop = document.getElementById('sheet-backdrop');
+  function updateCheckoutTotal() {
+    const tier = I18N[currentLang].tiers[checkout.tierIdx] || I18N[currentLang].tiers[0];
+    document.getElementById('qty-val').textContent = String(checkout.qty);
+    document.getElementById('checkout-total').textContent = formatPrice(tier.price * checkout.qty);
+  }
+
+  function openTicketSheet() {
     const dict = I18N[currentLang];
+    document.getElementById('sheet-eyebrow').textContent = dict.sheet_eyebrow;
+    document.getElementById('sheet-title').textContent = dict.sheet_title;
+    document.getElementById('ticket-form').classList.remove('is-hidden');
+    document.getElementById('ticket-success').classList.add('is-hidden');
+    renderTicketOptions();
 
-    document.getElementById('sheet-vol').textContent = `${ev.vol} · ${ev.date}`;
-    document.getElementById('sheet-title').textContent = ev.title;
-    document.getElementById('sheet-venue').textContent = ev.venue;
-    document.getElementById('sheet-img').src = ev.img;
-    document.getElementById('sheet-img').alt = ev.title;
-    document.getElementById('sheet-desc').textContent = ev.desc[currentLang];
-    document.getElementById('sheet-tt-label').textContent = dict.sheet_timetable;
-
-    document.getElementById('sheet-timetable').innerHTML = ev.timetable.map(([t, act]) => `
-      <div class="tt-row"><span>${t}</span><span>${act}</span></div>
-    `).join('');
-
-    document.getElementById('sheet-rules').innerHTML = ev.rules.map((r) => `
-      <span class="rule-tag">${r}</span>
-    `).join('');
-
-    document.getElementById('sheet-mint-btn').textContent = dict.sheet_mint;
-
-    backdrop.classList.add('is-open');
+    document.getElementById('sheet-backdrop').classList.add('is-open');
     document.body.classList.add('no-scroll');
   }
 
-  function closeEventSheet() {
-    const backdrop = document.getElementById('sheet-backdrop');
-    backdrop.classList.remove('is-open');
+  function closeTicketSheet() {
+    document.getElementById('sheet-backdrop').classList.remove('is-open');
     document.body.classList.remove('no-scroll');
   }
 
-  /* ========================================================================
-     11. RENDER MANIFESTO WORDS
-     ======================================================================== */
-  function renderManifesto() {
-    const el = document.getElementById('manifesto-text');
-    if (!el) return;
-    const words = I18N[currentLang].manifesto;
-    el.innerHTML = words.map(([text, cls]) => {
-      const mod = cls === 'accent' ? ' m-word--accent' : (cls === 'cyan' ? ' m-word--cyan' : '');
-      return `<span class="m-word${mod}">${text}</span>`;
-    }).join('');
-
-    // Re-evaluate illumination immediately
-    window.dispatchEvent(new Event('scroll'));
-  }
-
-  /* ========================================================================
-     12. RENDER INTERACTIVE AUDIO-SYNCED LINEUP
-     ======================================================================== */
-  function renderLineup() {
-    const wrap = document.getElementById('lineup-list');
-    if (!wrap) return;
-
-    wrap.innerHTML = ARTISTS.map((a, idx) => {
-      const isOpen = activeArtistKey === a.key;
-      const bars = new Array(16).fill('<span></span>').join('');
-      return `
-        <div class="artist-row ${isOpen ? 'is-active' : ''}" data-key="${a.key}">
-          <button class="artist-row__trigger" type="button" aria-expanded="${isOpen}">
-            <span class="artist-row__idx">0${idx + 1}</span>
-            <span class="artist-row__main">
-              <span class="artist-row__name">${a.name}</span>
-              <span class="artist-row__genre">${a.genre}</span>
-            </span>
-            <span class="artist-row__right">
-              <span class="artist-bpm-tag">${a.bpm}</span>
-              <span class="artist-play-icon" aria-hidden="true">
-                ${isOpen
-                  ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>'
-                  : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>'
-                }
-              </span>
-            </span>
-          </button>
-          <div class="artist-row__panel">
-            <div class="artist-row__inner">
-              <div class="artist-row__content">
-                <p class="artist-bio">${a.bio[currentLang]}</p>
-                <div class="spectrum-bars" aria-hidden="true">${bars}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    wrap.querySelectorAll('.artist-row__trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const row = btn.closest('.artist-row');
-        const key = row.getAttribute('data-key');
-        if (activeArtistKey === key && audio.isPlaying) {
-          activeArtistKey = null;
-          audio.stop();
-        } else {
-          activeArtistKey = key;
-          audio.setPreset(key);
-          shader.triggerShockwave(0.5, 0.5);
-        }
-        syncSoundButton();
-        renderLineup();
-      });
-    });
-  }
-
-  /* ========================================================================
-     13. HOLOGRAPHIC MONO PASS STUDIO + QR + PNG STORY DOWNLOAD
-     ======================================================================== */
-  function hashCode(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return h >>> 0;
-  }
-
-  function buildQrSvg(seedStr) {
-    const size = 9;
-    let h = hashCode(seedStr);
-    const cells = [];
-
-    // Finder squares in 3 corners
-    const isFinder = (r, c) =>
-      (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
-
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        let on = false;
-        if (isFinder(r, c)) {
-          const lr = r < 3 ? r : r - (size - 3);
-          const lc = c < 3 ? c : c - (size - 3);
-          on = !(lr === 1 && lc === 1);
-        } else {
-          h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
-          on = (h & 3) !== 0;
-        }
-        if (on) {
-          cells.push(`<rect x="${c * 10}" y="${r * 10}" width="8.6" height="8.6" rx="1.2" fill="#03060e"/>`);
-        }
-      }
-    }
-    return `<svg viewBox="0 0 ${size * 10} ${size * 10}" xmlns="http://www.w3.org/2000/svg">${cells.join('')}</svg>`;
-  }
-
-  function updatePassPreview() {
-    const ev = EVENTS.find((e) => e.id === passState.eventId) || EVENTS[0];
-    const cleanName = (passState.name || '@student.goe').trim().toUpperCase().slice(0, 22);
-    const seed = `${cleanName}-${ev.id}-${passState.tier}`;
-    const serialHex = hashCode(seed).toString(16).toUpperCase().slice(0, 4).padStart(4, '0');
-    const serial = `MNO-GÖ-${ev.vol.replace('VOL. ', '')}-${serialHex}`;
-
-    document.getElementById('pass-ev-title').textContent = `${ev.vol} // ${ev.title}`;
-    document.getElementById('pass-holder').textContent = cleanName || 'GUEST';
-    document.getElementById('pass-date').textContent = ev.date;
-    document.getElementById('pass-tier-badge').textContent = passState.tier;
-    document.getElementById('pass-serial').textContent = serial;
-    document.getElementById('pass-qr').innerHTML = buildQrSvg(serial);
-  }
-
-  function initPassStudio() {
-    const nameInput = document.getElementById('pass-name-input');
-    const evChips = document.getElementById('pass-event-chips');
-    const tierChips = document.getElementById('pass-tier-chips');
-    const card = document.getElementById('holo-pass');
-    const foil = document.getElementById('holo-foil');
-    const dlBtn = document.getElementById('pass-download-btn');
-
-    if (nameInput) {
-      nameInput.addEventListener('input', (e) => {
-        passState.name = e.target.value || '@student.goe';
-        updatePassPreview();
-      });
-    }
-
-    if (evChips) {
-      evChips.querySelectorAll('.chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          evChips.querySelectorAll('.chip').forEach((c) => c.classList.remove('is-selected'));
-          chip.classList.add('is-selected');
-          passState.eventId = chip.getAttribute('data-ev');
-          updatePassPreview();
-        });
-      });
-    }
-
-    if (tierChips) {
-      tierChips.querySelectorAll('.chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          tierChips.querySelectorAll('.chip').forEach((c) => c.classList.remove('is-selected'));
-          chip.classList.add('is-selected');
-          passState.tier = chip.getAttribute('data-tier');
-          updatePassPreview();
-        });
-      });
-    }
-
-    // 3D holographic foil tilt
-    if (card) {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
-        if (foil) {
-          foil.style.transform = `translate(${x * 35}px, ${y * 35}px) rotate(${x * 35}deg)`;
-        }
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
-        if (foil) foil.style.transform = '';
-      });
-    }
-
-    // Export high-res PNG Pass for Instagram Stories!
-    if (dlBtn) {
-      dlBtn.addEventListener('click', exportPassPng);
-    }
-
-    updatePassPreview();
-  }
-
-  function exportPassPng() {
-    const ev = EVENTS.find((e) => e.id === passState.eventId) || EVENTS[0];
-    const holder = (passState.name || '@student.goe').trim().toUpperCase().slice(0, 22);
-    const serial = document.getElementById('pass-serial').textContent;
+  function exportTicketPng() {
+    const t = checkout.lastTicket;
+    if (!t) return;
+    const dict = I18N[currentLang];
 
     const c = document.createElement('canvas');
     c.width = 900;
     c.height = 1320;
     const ctx = c.getContext('2d');
 
-    // Deep obsidian thermal-silk gradient backdrop
     const bg = ctx.createLinearGradient(0, 0, 900, 1320);
     bg.addColorStop(0, '#040917');
-    bg.addColorStop(0.45, '#07223d');
-    bg.addColorStop(0.75, '#0d1429');
+    bg.addColorStop(0.5, '#07223d');
     bg.addColorStop(1, '#02050c');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 900, 1320);
 
-    // Electric cyan & thermal crimson glows
     const g1 = ctx.createRadialGradient(200, 220, 20, 200, 220, 480);
     g1.addColorStop(0, 'rgba(66, 200, 232, 0.5)');
     g1.addColorStop(1, 'transparent');
@@ -1018,27 +663,29 @@
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, 900, 1320);
 
-    // Border frame
     ctx.strokeStyle = 'rgba(244, 247, 252, 0.28)';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.roundRect(44, 44, 812, 1232, 46);
     ctx.stroke();
 
-    const finishRender = (logoImg) => {
-      // Draw circular MONO logo
-      if (logoImg) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(150, 165, 58, 70, 0, 0, Math.PI * 2);
-        ctx.fillStyle = '#f5f5f7';
-        ctx.fill();
-        ctx.clip();
-        ctx.drawImage(logoImg, 86, 85, 128, 165);
-        ctx.restore();
-      }
+    const drawRest = (logoImg) => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(150, 165, 58, 72, 0, 0, Math.PI * 2);
+      const aura = ctx.createRadialGradient(150, 155, 8, 150, 165, 76);
+      aura.addColorStop(0, 'rgba(220, 245, 255, 0.54)');
+      aura.addColorStop(0.65, 'rgba(66, 200, 232, 0.2)');
+      aura.addColorStop(1, 'rgba(6, 13, 27, 0.35)');
+      ctx.fillStyle = aura;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.clip();
+      if (logoImg) ctx.drawImage(logoImg, 96, 94, 108, 146);
+      ctx.restore();
 
-      // Header text
       ctx.fillStyle = '#f5f7fb';
       ctx.font = '800 58px sans-serif';
       ctx.fillText('MONO', 236, 168);
@@ -1047,22 +694,20 @@
       ctx.font = '600 22px monospace';
       ctx.fillText('GÖTTINGEN // 51.5413° N', 238, 206);
 
-      // Tier pill
-      ctx.fillStyle = 'rgba(234, 54, 79, 0.85)';
+      ctx.fillStyle = 'rgba(234, 54, 79, 0.9)';
       ctx.beginPath();
-      ctx.roundRect(96, 290, 270, 52, 26);
+      ctx.roundRect(96, 290, 340, 52, 26);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 22px monospace';
-      ctx.fillText(passState.tier, 124, 324);
+      const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
+      ctx.fillText(t.tierName.toLocaleUpperCase(locale), 124, 324);
 
-      // Event Title
       ctx.fillStyle = '#f5f7fb';
-      ctx.font = '800 66px sans-serif';
-      ctx.fillText(ev.vol, 96, 445);
-      ctx.fillText(ev.title, 96, 522);
+      ctx.font = '800 62px sans-serif';
+      ctx.fillText(dict.ev.vol, 96, 445);
+      ctx.fillText(dict.ev.title, 96, 520);
 
-      // Divider
       ctx.strokeStyle = 'rgba(255,255,255,0.22)';
       ctx.setLineDash([10, 10]);
       ctx.beginPath();
@@ -1071,35 +716,31 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Metadata fields
       ctx.fillStyle = 'rgba(215, 228, 246, 0.6)';
       ctx.font = '600 20px monospace';
-      ctx.fillText('PASS HOLDER', 96, 650);
-      ctx.fillText('DATE & DOORS', 96, 780);
-      ctx.fillText('LOCATION', 96, 910);
+      ctx.fillText(dict.rcpt_name, 96, 650);
+      ctx.fillText(dict.rcpt_qty, 96, 780);
+      ctx.fillText(dict.rcpt_date, 96, 910);
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 38px monospace';
-      ctx.fillText(holder, 96, 704);
-      ctx.fillText(ev.date, 96, 834);
-      ctx.font = '600 26px monospace';
-      ctx.fillText(ev.venue, 96, 956);
+      ctx.fillText(t.holder.toLocaleUpperCase(locale), 96, 704);
+      ctx.fillText(`${t.qty} × ${formatPrice(t.unitPrice)} (${formatPrice(t.total)})`, 96, 834);
+      ctx.fillText(dict.rcpt_date_val.toLocaleUpperCase(locale), 96, 964);
 
-      // Bottom serial & QR box
       ctx.fillStyle = '#a4ecfc';
       ctx.font = '700 28px monospace';
-      ctx.fillText(serial, 96, 1130);
-      ctx.fillStyle = 'rgba(215, 228, 246, 0.6)';
-      ctx.font = '600 20px monospace';
-      ctx.fillText('NO FLASH · 18+ STUDENT ID · @MONO.GOETTINGEN', 96, 1178);
+      ctx.fillText(t.code, 96, 1130);
+      ctx.fillStyle = 'rgba(215, 228, 246, 0.65)';
+      ctx.font = '600 19px monospace';
+      ctx.fillText(dict.rcpt_note, 96, 1178);
 
-      // Procedural QR block on bottom right
       ctx.fillStyle = '#f5f7fb';
       ctx.beginPath();
       ctx.roundRect(654, 1044, 150, 150, 16);
       ctx.fill();
 
-      let h = hashCode(serial);
+      let h = hashCode(t.code);
       const cell = 14;
       for (let r = 0; r < 9; r++) {
         for (let col = 0; col < 9; col++) {
@@ -1121,35 +762,36 @@
       }
 
       const link = document.createElement('a');
-      link.download = `MONO-${ev.id.toUpperCase()}-PASS.png`;
+      link.download = `MONO-01-TICKET-${t.code}.png`;
       link.href = c.toDataURL('image/png');
       link.click();
-      showToast(I18N[currentLang].toast_pass_saved);
+      showToast(dict.toast_ticket_saved);
       shader.triggerShockwave(0.5, 0.5);
     };
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => finishRender(img);
-    img.onerror = () => finishRender(null);
-    img.src = 'assets/mono-logo.jpg';
+    img.onload = () => drawRest(img);
+    img.onerror = () => drawRest(null);
+    img.src = 'assets/mono-logo.png';
   }
 
   /* ========================================================================
-     14. CONTROLS, SIGNAL FORM & LANGUAGE SWITCHER
+     8. CONTROLS & LANGUAGE SWITCHER
      ======================================================================== */
   function syncSoundButton() {
     const btn = document.getElementById('sound-toggle');
     const lbl = document.getElementById('sound-label');
     if (!btn) return;
     btn.classList.toggle('is-playing', audio.isPlaying);
-    if (lbl) lbl.textContent = audio.isPlaying ? `${audio.bpm} BPM` : 'SOUND';
+    if (lbl) lbl.textContent = audio.isPlaying ? `${audio.bpm} BPM` : I18N[currentLang].sound_off;
   }
 
   function applyLanguage(lang) {
     currentLang = lang;
     const dict = I18N[lang];
     document.documentElement.lang = lang;
+    document.title = dict.page_title;
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -1165,101 +807,105 @@
       b.classList.toggle('is-active', b.getAttribute('data-lang') === lang);
     });
 
-    renderEvents();
-    renderManifesto();
-    renderLineup();
+    const fxLabel = document.getElementById('fx-mode-label');
+    if (fxLabel) fxLabel.textContent = dict.fx_modes[currentFxMode];
+
+    syncSoundButton();
+    renderMarquee();
+    renderEventCard();
+    renderTicketOptions();
   }
 
   function initControls() {
-    // Language switcher
     document.querySelectorAll('.lang-switch button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyLanguage(btn.getAttribute('data-lang'));
-      });
+      btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
     });
 
-    // Live Audio toggle
-    const soundBtn = document.getElementById('sound-toggle');
-    if (soundBtn) {
-      soundBtn.addEventListener('click', () => {
-        const playing = audio.toggle();
-        if (!playing) {
-          activeArtistKey = null;
-          renderLineup();
-        }
-        syncSoundButton();
-        showToast(playing ? I18N[currentLang].toast_sound_on : I18N[currentLang].toast_sound_off);
-      });
-    }
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      const playing = audio.toggle();
+      syncSoundButton();
+      showToast(playing ? I18N[currentLang].toast_sound_on : I18N[currentLang].toast_sound_off);
+    });
 
-    // Visual FX mode switcher
-    const fxBtn = document.getElementById('fx-toggle');
-    const fxLabel = document.getElementById('fx-mode-label');
-    if (fxBtn) {
-      fxBtn.addEventListener('click', () => {
-        currentFxMode = (currentFxMode + 1) % FX_MODES.length;
-        shader.setMode(currentFxMode);
-        shader.triggerShockwave(0.5, 0.3);
-        if (fxLabel) fxLabel.textContent = FX_MODES[currentFxMode];
-        showToast(`${I18N[currentLang].toast_fx} ${FX_MODES[currentFxMode]}`);
-      });
-    }
+    document.getElementById('fx-toggle').addEventListener('click', () => {
+      currentFxMode = (currentFxMode + 1) % 4;
+      shader.setMode(currentFxMode);
+      shader.triggerShockwave(0.5, 0.3);
+      const name = I18N[currentLang].fx_modes[currentFxMode];
+      document.getElementById('fx-mode-label').textContent = name;
+      showToast(`${I18N[currentLang].toast_fx} ${name}`);
+    });
 
-    // Bottom sheet controls
+    // Ticket modal controls
     const backdrop = document.getElementById('sheet-backdrop');
-    document.getElementById('sheet-close').addEventListener('click', closeEventSheet);
+    document.getElementById('sheet-close').addEventListener('click', closeTicketSheet);
     backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeEventSheet();
+      if (e.target === backdrop) closeTicketSheet();
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeEventSheet();
+      if (e.key === 'Escape') closeTicketSheet();
     });
 
-    document.getElementById('sheet-mint-btn').addEventListener('click', () => {
-      if (activeEventSheet) {
-        passState.eventId = activeEventSheet.id;
-        document.querySelectorAll('#pass-event-chips .chip').forEach((c) => {
-          c.classList.toggle('is-selected', c.getAttribute('data-ev') === activeEventSheet.id);
-        });
-        updatePassPreview();
-      }
-      closeEventSheet();
-      document.getElementById('pass').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('qty-minus').addEventListener('click', () => {
+      checkout.qty = Math.max(1, checkout.qty - 1);
+      updateCheckoutTotal();
     });
 
-    // Signal / Secret Location Drop Form
-    const signalForm = document.getElementById('signal-form');
-    const signalConfirm = document.getElementById('signal-confirm');
-    const vibeChips = document.querySelectorAll('#vibe-chips .chip');
-
-    vibeChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('is-selected');
-      });
+    document.getElementById('qty-plus').addEventListener('click', () => {
+      checkout.qty = Math.min(6, checkout.qty + 1);
+      updateCheckoutTotal();
     });
 
-    if (signalForm) {
-      signalForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const contact = document.getElementById('signal-contact').value.trim();
-        if (!contact) return;
-        signalConfirm.textContent = I18N[currentLang].signal_ok;
-        signalConfirm.classList.add('is-visible');
-        shader.triggerShockwave(0.5, 0.5);
-        signalForm.reset();
-      });
-    }
+    document.getElementById('ticket-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('buyer-name').value.trim();
+      const email = document.getElementById('buyer-email').value.trim();
+      if (!name || !email) return;
+
+      const dict = I18N[currentLang];
+      const tier = dict.tiers[checkout.tierIdx] || dict.tiers[0];
+      const total = tier.price * checkout.qty;
+      const hex = hashCode(`${name}-${email}-${Date.now()}`).toString(16).toUpperCase().slice(0, 4).padStart(4, '0');
+      const code = `MNO-01-${hex}`;
+
+      checkout.lastTicket = {
+        holder: name,
+        email,
+        tierName: tier.name,
+        qty: checkout.qty,
+        unitPrice: tier.price,
+        total,
+        code
+      };
+
+      const locale = currentLang === 'tr' ? 'tr-TR' : (currentLang === 'de' ? 'de-DE' : 'en-US');
+      document.getElementById('sheet-title').textContent = dict.sheet_done_title;
+      document.getElementById('success-msg').textContent = dict.success_msg;
+      document.getElementById('receipt-tier').textContent = tier.name.toLocaleUpperCase(locale);
+      document.getElementById('receipt-name').textContent = name;
+      document.getElementById('receipt-qty').textContent = `${checkout.qty} × ${formatPrice(tier.price)}`;
+      document.getElementById('receipt-date').textContent = dict.rcpt_date_val;
+      document.getElementById('receipt-code').textContent = code;
+      document.getElementById('receipt-note').textContent = dict.rcpt_note;
+      document.getElementById('receipt-qr').innerHTML = buildQrSvg(code);
+
+      document.getElementById('ticket-form').reset();
+      checkout.qty = 1;
+      document.getElementById('ticket-form').classList.add('is-hidden');
+      document.getElementById('ticket-success').classList.remove('is-hidden');
+      shader.triggerShockwave(0.5, 0.5);
+    });
+
+    document.getElementById('download-ticket-btn').addEventListener('click', exportTicketPng);
   }
 
   /* ========================================================================
-     15. BOOTSTRAP
+     9. BOOTSTRAP
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     applyLanguage('en');
     initControls();
     initHeroPortal();
-    initCountdown();
-    initPassStudio();
     initScrollChoreography();
     startAudioVisualLoop();
     runPreloader();
